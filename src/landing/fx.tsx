@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
+import Lenis from "lenis";
 import { motion } from "motion/react";
 
 /**
@@ -17,6 +18,31 @@ export const EASE = [0.16, 1, 0.3, 1] as const;
 /** Smooth-scrolls to a section by its id. Landing.tsx supplies the real one. */
 export const GoContext = createContext<(id: string) => void>(() => {});
 export const useGo = () => useContext(GoContext);
+
+/**
+ * Smooth, weighted scrolling for a whole page. Left off for people who ask
+ * for reduced motion. Returns the scroller so a page can jump to a section.
+ */
+export function useLenis() {
+  const lenis = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const instance = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    lenis.current = instance;
+    let frame = requestAnimationFrame(function loop(time) {
+      instance.raf(time);
+      frame = requestAnimationFrame(loop);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      instance.destroy();
+      lenis.current = null;
+    };
+  }, []);
+
+  return lenis;
+}
 
 const VIEW = { once: true, margin: "0px 0px -10% 0px" } as const;
 

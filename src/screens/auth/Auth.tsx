@@ -119,7 +119,11 @@ export function Auth({ mode: initial }: { mode: Mode }) {
           </TextField>
         </div>
 
-        {mode === "login" ? <Press className="sm-link onb-forgot">Forgot password?</Press> : null}
+        {mode === "login" ? (
+          <Press className="sm-link onb-forgot" onPress={() => nav.go("forgot-password")}>
+            Forgot password?
+          </Press>
+        ) : null}
 
         <Press
           className={`sm-btn sm-btn--primary ${mode === "login" ? "mt-2" : "mt-5"}`}

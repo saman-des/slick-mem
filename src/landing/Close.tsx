@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 
 import { Check, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { Link } from "react-router";
 import { siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 
 import { Auth } from "../screens/auth/Auth.tsx";
@@ -276,7 +277,8 @@ export function Download() {
 
 /* ---- Footer ---- */
 
-const COLUMNS: { title: string; links: { label: string; to?: string }[] }[] = [
+/** `to` scrolls to a section of the landing page; `path` opens another page. */
+const COLUMNS: { title: string; links: { label: string; to?: string; path?: string }[] }[] = [
   {
     title: "Product",
     links: [
@@ -292,7 +294,11 @@ const COLUMNS: { title: string; links: { label: string; to?: string }[] }[] = [
   },
   {
     title: "Legal",
-    links: [{ label: "Privacy Policy" }, { label: "Terms of Service" }, { label: "Security" }],
+    links: [
+      { label: "Privacy Policy", path: "/privacy" },
+      { label: "Terms of Service", path: "/terms" },
+      { label: "Security", path: "/security" },
+    ],
   },
 ];
 
@@ -327,7 +333,12 @@ export function Footer() {
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h4>{col.title}</h4>
-              {col.links.map((link) => (
+              {col.links.map((link) =>
+                link.path ? (
+                  <Link key={link.label} to={link.path}>
+                    {link.label}
+                  </Link>
+                ) : (
                 <a
                   key={link.label}
                   href={link.to ? `#${link.to}` : "#top"}
@@ -338,7 +349,8 @@ export function Footer() {
                 >
                   {link.label}
                 </a>
-              ))}
+                ),
+              )}
             </nav>
           ))}
         </div>

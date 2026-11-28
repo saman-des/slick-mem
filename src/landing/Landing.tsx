@@ -3,8 +3,8 @@ import "lenis/dist/lenis.css";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import Lenis from "lenis";
 import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
+import { useLocation } from "react-router";
 import { siWhatsapp } from "simple-icons";
 
 import { Silk } from "../screens/auth/art.tsx";
@@ -19,7 +19,7 @@ import { Bento } from "./Bento.tsx";
 import { APPS, Logo } from "./brands.tsx";
 import { Download, Faq, Footer, Pricing } from "./Close.tsx";
 import { Device } from "./Device.tsx";
-import { EASE, GoContext, Reveal, Words, useGo, usePhase, useTyped } from "./fx.tsx";
+import { EASE, GoContext, Reveal, Words, useGo, useLenis, usePhase, useTyped } from "./fx.tsx";
 import "./landing.css";
 import { Compare, Integrations, Promises } from "./More.tsx";
 import { Showcase } from "./Showcase.tsx";
@@ -43,7 +43,8 @@ const LINKS = [
   ["faq", "FAQ"],
 ] as const;
 
-function Nav() {
+/** The top bar. Also used on the Privacy, Terms and Security pages. */
+export function Nav() {
   const go = useGo();
   const [stuck, setStuck] = useState(false);
   const [active, setActive] = useState("top");
@@ -279,23 +280,8 @@ function AppsStrip() {
 }
 
 export function Landing() {
-  const lenis = useRef<Lenis | null>(null);
-
-  // Smooth, weighted scrolling. Left off for people who ask for reduced motion.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instance = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
-    lenis.current = instance;
-    let frame = requestAnimationFrame(function loop(time) {
-      instance.raf(time);
-      frame = requestAnimationFrame(loop);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      instance.destroy();
-      lenis.current = null;
-    };
-  }, []);
+  const lenis = useLenis();
+  const { hash } = useLocation();
 
   const go = useCallback((id: string) => {
     const el = document.getElementById(id);
@@ -307,6 +293,22 @@ export function Landing() {
   useEffect(() => {
     document.title = "SlickMemory: one memory for everyone you know";
   }, []);
+
+  // Arriving from another page with a section in the address (for example /#pricing): go there.
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (!id) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (lenis.current) lenis.current.scrollTo(el, { offset: -72, immediate: true });
+      else el.scrollIntoView({ block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [hash, lenis]);
 
   return (
     <MotionConfig reducedMotion="user">
