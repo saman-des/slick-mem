@@ -183,8 +183,8 @@
 /* The tick sits on the ring itself, like a moon in orbit. */
 .set-seal__tick {
   position: absolute;
-  top: 76px;
-  left: 256px;
+  top: 95px;
+  left: 218px;
   display: grid;
   place-items: center;
   width: 46px;
