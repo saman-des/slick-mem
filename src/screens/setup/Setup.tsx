@@ -288,11 +288,11 @@ export function SetupApps() {
 
 /* ---- 4. Building the memory ---- */
 
+// Three people, each sitting exactly on the outer ring: the far one smallest, the near one largest.
 const FOUND = [
-  { ...people[0], x: 56, y: 150, size: 46, at: 8 },
-  { ...people[1], x: 298, y: 96, size: 38, at: 26 },
-  { ...others[0], x: 246, y: 214, size: 54, at: 44 },
-  { ...others[1], x: 92, y: 78, size: 34, at: 62 },
+  { ...people[0], x: 50, y: 186, size: 46, at: 8 },
+  { ...people[1], x: 297, y: 84, size: 38, at: 26 },
+  { ...others[0], x: 247, y: 199, size: 54, at: 44 },
 ];
 
 const SOURCES = [

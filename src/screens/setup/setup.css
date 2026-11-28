@@ -180,10 +180,11 @@
   height: 176px;
   margin: 2px auto 10px;
 }
+/* The tick sits on the ring itself, like a moon in orbit. */
 .set-seal__tick {
   position: absolute;
-  top: 108px;
-  left: 232px;
+  top: 76px;
+  left: 256px;
   display: grid;
   place-items: center;
   width: 46px;
@@ -429,14 +430,14 @@
 .set-nudges {
   position: relative;
   flex: none;
-  height: 262px;
-  margin: 22px 0 14px;
+  height: 282px;
+  margin: 22px 0 10px;
 }
 .sm .set-nudge {
   position: absolute;
   right: 0;
   left: 0;
-  top: calc(var(--i) * 78px);
+  top: calc(var(--i) * 78px + var(--gap, 0px));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -446,6 +447,10 @@
   opacity: calc(1 - var(--i) * 0.24);
   transform: scale(calc(1 - var(--i) * 0.045));
   transform-origin: 50% 0;
+}
+/* The front one is taller, so the two behind it start a little lower. */
+.sm .set-nudge:nth-child(n + 2) {
+  --gap: 20px;
 }
 .set-nudge .set-choice__text b {
   font-size: 15px;
