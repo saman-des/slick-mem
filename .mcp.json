@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "heroui-react": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@heroui/react-mcp@latest"]
+    },
+    "heroui-native": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@heroui/native-mcp@latest"]
+    }
+  }
+}

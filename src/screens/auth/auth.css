@@ -1,0 +1,378 @@
+/*
+  First-run screens: splash, welcome, sign up, log in, email code.
+  They share the lit-glass language in home.css (buttons, icons, glass) and add
+  the artwork framing and form pieces here. Everything is scoped under .onb.
+*/
+
+.onb {
+  /* Text fields stay softly squared here: a full pill reads as a button, not a place to type. */
+  --r-field: 18px;
+  --font: "Manrope Variable";
+  --bg: #01030c;
+  --blue: #2c68ff;
+  --blue-hi: #8cb8ff;
+  --blue-deep: #1440e6;
+}
+
+/* Buttons are taller here: these screens are all about one decision. */
+.sm.onb .sm-btn {
+  width: 100%;
+  height: 56px;
+  font-size: 16px;
+  gap: 10px;
+}
+.sm.onb .sm-btn[data-disabled="true"] {
+  opacity: 0.45;
+  filter: saturate(0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* ---- Artwork framing ---- */
+.onb-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 60% at 50% 0%, transparent 30%, rgb(1 3 12 / 0.55) 100%),
+    linear-gradient(to bottom, rgb(1 3 12 / 0.5) 0%, transparent 22%, transparent 62%, rgb(1 3 12 / 0.86) 100%);
+}
+/* Light behind the planet: a soft halo all round, or a bright rim along a horizon. */
+.onb-rim {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(200 225 255 / 0.22),
+    0 0 70px 4px rgb(60 130 255 / 0.55),
+    0 30px 60px -20px rgb(0 0 0 / 0.7);
+}
+.onb-rim--horizon {
+  box-shadow:
+    0 -1.5px 0 0 rgb(225 240 255 / 0.85),
+    0 -8px 26px 0 rgb(120 180 255 / 0.7),
+    0 -30px 90px 6px rgb(44 104 255 / 0.5);
+}
+.onb-topfade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 440px;
+  background: linear-gradient(to bottom, rgb(1 3 12 / 0.25) 0%, rgb(1 3 12 / 0.72) 55%, var(--bg) 100%);
+}
+
+/* ---- Mark and wordmark ---- */
+.onb-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  background: radial-gradient(120% 120% at 30% 12%, #b9d6ff 0%, #5a96ff 26%, #2c68ff 54%, #1338c9 84%, #0b2596 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.7),
+    inset 0 -10px 18px -6px rgb(6 20 100 / 0.7),
+    inset 0 0 0 1px rgb(200 225 255 / 0.3),
+    0 18px 40px -10px rgb(30 80 255 / 0.85),
+    0 0 60px -6px rgb(60 130 255 / 0.55);
+}
+.onb-mark svg {
+  filter: drop-shadow(0 2px 3px rgb(4 16 90 / 0.5));
+}
+.onb-word {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Splash loading line: a soft light travelling along a track. */
+.onb-load {
+  position: relative;
+  width: 132px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+}
+.onb-load span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0), #fff 60%, #cfe3ff);
+  box-shadow: 0 0 12px rgb(160 205 255 / 0.9);
+  animation: onb-load 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes onb-load {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+
+/* ---- Welcome scene: people in orbit ---- */
+.onb-scene {
+  position: relative;
+  width: 390px;
+  height: 322px;
+  flex: none;
+  margin: 0 auto;
+}
+/* One person on the orbit: the avatar is centred exactly on its point of the ring. */
+.onb-sat {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.onb-sat .onb-orbiter {
+  transform: translate(-50%, -50%);
+}
+/* What they are waiting on: a small lit badge on the avatar's lower right. */
+.onb-pip {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #16245e 0%, #0a1030 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(200 225 255 / 0.4),
+    0 0 0 1.5px rgb(190 215 255 / 0.5),
+    0 6px 12px -4px rgb(0 0 0 / 0.8);
+}
+/* The avatar's bright ring. */
+.onb-orbiter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(170 205 255 / 0.4));
+  box-shadow: 0 14px 28px -10px rgb(0 0 0 / 0.75), 0 0 24px -4px rgb(120 180 255 / 0.7);
+}
+
+/* The words and buttons sit on the dark lower half of the screen. */
+.onb-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px 6px;
+}
+.onb-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.onb-lede {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.76);
+  text-wrap: pretty;
+}
+.onb-lede b {
+  color: #fff;
+  font-weight: 600;
+}
+.onb-legal {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.onb-legal u {
+  color: rgb(255 255 255 / 0.78);
+  text-underline-offset: 3px;
+}
+
+/* ---- Forms ---- */
+.onb-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.onb-or::before,
+.onb-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 0.12);
+}
+.sm .onb-field {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+.sm .onb-label {
+  padding-left: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+/* The field is a well pressed into the surface, so it reads as "type here". */
+.sm .onb-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-field);
+  outline: none;
+  background: rgb(255 255 255 / 0.055);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1px 0 rgb(255 255 255 / 0.06);
+  color: #fff;
+  font: 500 16px/1 var(--font), system-ui, sans-serif;
+  caret-color: var(--blue-hi);
+  transition: box-shadow 200ms var(--ease-out), background 200ms;
+}
+.sm .onb-input::placeholder {
+  color: var(--ink-3);
+}
+.sm .onb-input:focus,
+.sm .onb-input[data-focused="true"] {
+  background: rgb(120 165 255 / 0.1);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.45),
+    inset 0 0 0 1.5px var(--blue-hi),
+    0 0 0 4px rgb(44 104 255 / 0.28);
+}
+.onb-social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.onb-pass {
+  position: relative;
+}
+/* Show or hide the password: sits inside the field, at its right edge. */
+.sm .onb-eye {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-icon);
+  background: transparent;
+}
+.sm .onb-eye[data-hovered="true"],
+.sm .onb-eye[data-pressed="true"] {
+  background: rgb(255 255 255 / 0.08);
+}
+.sm .onb-forgot {
+  align-self: flex-end;
+  height: 40px;
+  padding: 0 4px;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 14px;
+  font-weight: 600;
+}
+.sm .onb-passkey {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  height: 44px;
+  gap: 8px;
+  padding: 0 14px;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.onb-swap {
+  margin-top: auto;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.sm .onb-swap__link {
+  display: inline-flex;
+  width: auto;
+  height: 44px;
+  padding: 0 4px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(140 184 255 / 0.7);
+  text-underline-offset: 4px;
+}
+
+/* Round lit badge behind the envelope on the code screen. */
+.onb-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgb(170 205 255 / 0.3) 0%, rgb(90 125 255 / 0.1) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(225 238 255 / 0.5),
+    inset 0 0 0 1px rgb(170 200 255 / 0.14),
+    0 16px 32px -14px rgb(30 80 255 / 0.7);
+}
+
+/* ---- Six-digit code ---- */
+.sm .onb-otp {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  margin-top: 30px;
+}
+.sm .onb-otp .input-otp__group {
+  display: flex;
+  gap: 8px;
+}
+.sm .onb-otp .input-otp__slot {
+  width: 46px;
+  height: 60px;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.055);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1px 0 rgb(255 255 255 / 0.06);
+  color: #fff;
+  font: 700 24px/1 var(--font), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: box-shadow 200ms var(--ease-out), background 200ms;
+}
+.sm .onb-otp .input-otp__slot[data-filled="true"] {
+  background: rgb(120 165 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(200 225 255 / 0.22),
+    inset 0 0 0 1px rgb(140 184 255 / 0.4);
+}
+.sm .onb-otp .input-otp__slot[data-active="true"] {
+  background: rgb(120 165 255 / 0.12);
+  box-shadow:
+    inset 0 0 0 1.5px var(--blue-hi),
+    0 0 0 4px rgb(44 104 255 / 0.28);
+}
+.sm .onb-otp .input-otp__separator {
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.3);
+}
+.sm .onb-otp .input-otp__slot-value {
+  color: #fff;
+  font: 700 24px/1 var(--font), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sm .onb-otp .input-otp__caret {
+  background: var(--blue-hi);
+}

@@ -1,0 +1,581 @@
+######## FLOW: A | Sign in & first run
+=== SCREEN 1 | Welcome / sign in
+ ◆ | SlickMemory
+ Everything you and your business know, in one place.
+ One memory of every person and company across your apps — and an AI that can do anything with it, with your permission.
+ Next: choose Personal, Work or both, then connect 2–3 apps.
+ [REQUIREMENTS]
+ * Passkey, Apple, Google or email sign-in
+ * New-device check before any space opens
+ * Choose Personal, Work or both
+ * Connect 2–3 apps; first people appear
+ ---> next
+=== SCREEN 2 | Personal Home
+ Personal | Work | AM
+ Good morning, Alex
+ ⌕ Ask or tell me to do anything…
+ Gmail, WhatsApp, Calendar, Drive, Contacts · 5 apps
+ 3 events | Today
+ $412 | Money Radar
+ Stripe Thu | Career
+ People who need you today
+ J | Jordan | You promised the trip photos · WhatsApp | | [Promise
+ M | Mom | Birthday in 9 days · mentioned a cookbook | | [Date
+ P | Parkview Apts | Lease renewal due Dec 1 · Gmail | | [Reply
+ 2 drafts waiting for your OK | Review
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Personal/Work switch at top
+ * Search bar opens the Assistant
+ * Shortcuts: Today, Money Radar, Career
+ * People who need you today (promises, dates, replies)
+ * Drafts-waiting banner → Approvals
+
+
+######## FLOW: B | Personal assistant: plan, ask, act
+=== SCREEN 3 | Today Plan (scheduler)
+ Tuesday · Nov 24
+ Your plan for today
+ | 7:00 · Gym | Routine · 3rd time this week
+ | 12:30 · Lunch with Jordan | Ask about his new job · bring trip photos
+ | 3:00 · Free 2 hours | Suggested: Notion follow-up + Mom’s gift
+ | 19:00 · Family dinner | 25 min drive · leave by 6:30
+ Schedule with Priya?
+ You said “let’s grab coffee next week”. Thu 9 AM and Fri 4 PM are free for both.
+ Reminders
+ P | Pay rent | Due Dec 1 · Parkview Apts | | [Dec 1
+ M | Call Mom | Sunday 6 PM · weekly | | [Sun
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Morning plan from calendar + memory
+ * People-linked reminders (Jordan)
+ * Smart scheduling: free slots for both, invite after approval
+ * Recurring routines and reminders
+ ---> next
+=== SCREEN 4 | Assistant — do anything
+ Assistant [Personal
+ How’s Nvidia looking this week? If I still have cash in Schwab, buy $500.
+ Searched web · Schwab · your notes · 6 sources
+ NVDA is up this week after earnings beat estimates [Reuters]. Analysts flagged export rules as the main risk [WSJ].
+ You hold 12 shares, 9% of your portfolio. Your March note: “keep any one stock under 15%” [Notes].
+ Information only — not investment advice.
+ Order ready to review [Face ID
+ Buy NVDA · market | $500.00
+ Schwab ••4821 · cash | $2,140 available
+ After order | NVDA = 12% of portfolio
+ Sample data
+ ⌕ Ask or tell me to do anything…
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Any request, any domain, text or voice
+ * Web research + memory + apps in one answer, with sources
+ * Shows plan / order preview before acting
+ * Information only for finance — no personal advice
+ ---> next
+=== SCREEN 5 | Approve trade (Face ID)
+ ‹ Approve order
+ Buy $500 of NVDA
+ Order type | Market · fractional
+ Account | Schwab ••4821 (yours)
+ Estimated shares | ≈ 3.4
+ Requested | Today, in Assistant
+ Your limits · Investing pack
+ Per trade | $500 of $500
+ Today | $500 of $1,000
+ Approval valid for | 5 minutes
+ SlickMemory never holds your money.
+ Order goes to your own Schwab account. Prices can move before it fills. Not investment advice.
+ | Confirm with Face ID
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Exact order preview
+ * User limits per pack (per trade, per day)
+ * Approval + Face ID, valid 5 minutes
+ * Executed in the user’s own brokerage; logged
+
+
+######## FLOW: C | Domain packs: Money Radar & Career
+=== SCREEN 6 | Domain packs
+ Packs
+ Ready-made skills, apps and safety limits for each part of life. Ask about anything — packs just make it faster.
+ ⌕ Search packs
+ On
+ $ | Money Radar | Owed to you · subscriptions · refunds | | [On
+ C | Career | Job tracker · intros · interview briefs | | [On
+ I | Investing | Schwab · trades need Face ID · $500 limit | | [On
+ Add
+ T | Travel | Book flights & hotels with approval | | [Add
+ H | Home & bills | Rent, utilities, repairs | | [Soon
+ + | Health & fitness | Appointments, workouts | | [Soon
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Pack directory: on / add / coming soon
+ * Turning on a pack connects its apps and sets default limits
+ * Users can still ask anything outside packs
+ ---> next
+=== SCREEN 7 | Money Radar
+ ‹ Money Radar
+ Found for you this month | $412 | Sample data · 4 items
+ Owed to you
+ J | Jordan · $120 | Concert tickets · “I’ll pay you back” · 3 wks | | [Remind
+ L | Lisa (logo client) · $250 | Invoice sent Oct 30 · no reply | | [Chase
+ You’re losing
+ G | Gym membership · $42/mo | No check-ins since August | | [Cancel
+ You could earn
+ S | Sam: “do you still do photos?” | WhatsApp, Sun · draft offer ready | | [Reply
+ Free plan: shows the total + 1 item. Pro unlocks all.
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Owed to you, losing, could earn
+ * “Found this month” total
+ * Drafted reminder / cancel / reply for each item
+ * Free: total + 1 item; Pro: everything
+ ---> next
+=== SCREEN 8 | Career pack
+ ‹ Career
+ 9 | applied
+ 3 | interviewing
+ 1 | offer
+ Tracked from Gmail automatically · Sample data
+ Interview brief · Stripe [Thu 2 PM
+ With Dana Lee (Eng Manager). Round 1 covered payments APIs. You told the recruiter you want to lead a team. Ask about the Q1 roadmap.
+ Warm intro available
+ Priya Shah works at Figma — you met at a design meetup in May. Draft ask ready.
+ Needs you
+ N | Notion · follow up | Applied 12 days ago · no reply | | [Nudge
+ B | Brag doc · 4 new wins | From Slack & email this month | | [Saved
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Job tracker filled from email
+ * Interview brief from memory
+ * Warm intros from your network
+ * Follow-up nudges; brag doc from wins
+
+
+######## FLOW: D | People memory
+=== SCREEN 9 | People & companies
+ People
+ ⌕ Search 1,284 people & companies
+ [All | [Clients | [Vendors | [Needs reply
+ 3 possible duplicates to review | Review
+ Recent
+ M | Maria R. | Buyer · WhatsApp, Gmail · 3d ago | | [Reply
+ A | Acme Supplies | Vendor · 4 people · INV-4502 open | | [Promise
+ H | The Hendersons | Sellers · QuickBooks, Gmail | | [Unpaid
+ R | Raj Patel | Acme Supplies · WhatsApp
+ S | Sam Lee | Teammate · agent | | [Team
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Search + filters
+ * Auto-created from every app
+ * Duplicate review banner
+ ---> next
+=== SCREEN 10 | Profile — Maria R.
+ ‹ Profile
+ MR | Maria R. | Buyer · client since Aug
+ [WhatsApp | [Gmail | [Calendar | [HubSpot
+ What we know
+ Looking for a 3-bed near Oak St, budget ~$650K, pre-approved. Prefers WhatsApp, evenings.
+ From 14 messages · 2 calls · 1 email — tap a fact to see its source
+ [Open promise
+ Show 12 Oak St on Tuesday — no reply sent yet
+ Timeline
+ Nov 19 · WhatsApp | Can we see Oak St Tuesday after 5?
+ Nov 12 · Gmail | Pre-approval letter attached
+ Nov 2 · Calendar | Showing — 44 Pine Ave with Sam
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * “What we know” with a source for every fact
+ * Channels, open promises, timeline
+ * Review draft / assign from a promise
+ ---> next
+=== SCREEN 11 | Add people / review matches
+ ‹ Add people
+ How people get in
+ C | Import contacts | Phone, Google or Outlook
+ @ | From your apps | Anyone you email, message, meet or invoice
+ + | Add manually | Name, email, phone, company
+ Review matches
+ Same person?
+ Maria Rodriguez | Gmail · maria.r@…
+ Maria R. | WhatsApp · +1 512…
+ Why: same company thread and shared address. A name alone never links people.
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Import contacts, from apps, or manual
+ * Same verified email/phone → auto link
+ * Similar name + shared thread/address → user confirms
+ * Name alone never links; merge can be undone
+
+
+######## FLOW: E | Work: company brain & approvals
+=== SCREEN 12 | Work Home — company brain
+ Personal | Work | BR
+ Brightside Realty · company brain
+ Everything the business knows
+ ⌕ Ask the company anything…
+ 1,284 | people & cos
+ 7 | apps
+ 5 | need attention
+ Owner Brief | AI Team | Campaign
+ Caught from your apps
+ [Dropped follow-up
+ Maria R. asked for a showing Tuesday. Nobody replied.
+ WhatsApp · assigned to Sam · draft ready
+ [Unpaid · 21 days
+ Hendersons owe $2,400 staging fee
+ QuickBooks + Gmail · reminder drafted
+ Sample data
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Company counts and items caught from apps
+ * Shortcuts: Owner Brief, AI Team, Campaign
+ * Every item opens the person or the draft
+ ---> next
+=== SCREEN 13 | Ask the company
+ ‹ Ask the company [Work
+ What did we agree with Acme on pricing, and do we owe them anything?
+ Searched 7 apps · used 4 sources
+ 5% discount on orders over $5K, agreed with Raj on Nov 4 [WhatsApp].
+ INV-4502 for $3,950 is open, due Dec 12 [QuickBooks]. Under $5K, so no discount.
+ You promised to confirm the Oak St order by Friday — today [Gmail].
+ [WhatsApp · Nov 4 | [QuickBooks · INV-4502 | [Gmail · Nov 18
+ ⌕ Ask about anyone or anything…
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Answers across all Work apps with sources
+ * Actions from the answer: draft, open profile
+ ---> next
+=== SCREEN 14 | Owner Brief
+ Saturday · Nov 22
+ Your brief
+ Sample data
+ Money [2
+ | Hendersons · $2,400 overdue 21 days | Reminder drafted · QuickBooks
+ | Acme INV-4502 · $3,950 due Dec 12 | No discount applies
+ People waiting on you [2
+ | Maria R. · showing request | Sam owns it · draft ready
+ | Acme · order confirmation | You promised by Friday
+ Team [1
+ | Sam closed 2 follow-ups yesterday | Avg reply 3h 10m
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Daily brief: money, people waiting, team
+ * Push at a time the owner picks
+ ---> next
+=== SCREEN 15 | Approvals
+ Approvals
+ Nothing is sent until you approve the exact text below.
+ WhatsApp → Maria R. [Work
+ Hi Maria — Tuesday at 5:30 works for 12 Oak St. Sam will meet you there. Bring your pre-approval letter.
+ Why | Promise from Nov 19 message
+ Rule | Ask before sending
+ Sends as | Brightside WhatsApp Business
+ Also waiting
+ H | Email → Hendersons | Payment reminder · $2,400 | | [Ask
+ A | Email → Acme Supplies | Order confirmation · Oak St | | [Ask
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Exact text shown before sending
+ * Why (source), rule, sending account
+ * Edit, approve or reject
+
+
+######## FLOW: F | Work: AI team & Workflow Studio (n8n-style)
+=== SCREEN 16 | AI Team (Work)
+ AI Team
+ AI teammates work beside your staff, on company memory, within your approval rules.
+ L | Lead Responder | WhatsApp leads · replies in 5 min · 14 today | | [Working
+ F | Follow-up Agent | Chases quiet clients · 3 drafts waiting | | [Ask
+ B | Bookkeeping Assistant | QuickBooks · reminders only | | [Working
+ S | Scheduler | Books showings · paused by owner | | [Paused
+ Lead Responder · settings
+ Tools | WhatsApp, HubSpot, Calendar
+ Memory | Clients & leads only
+ Autonomy | Reply alone · booking = ask
+ Hands off to | Sam Lee (human)
+ Hours | 8 AM – 9 PM
+ Sample data
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * AI teammates from templates or plain words
+ * Per teammate: tools, memory scope, autonomy, hours
+ * Hand-off to a human; pause anytime
+ ---> next
+=== SCREEN 17 | Workflows
+ Workflows
+ [Active 4 | [Drafts 2 | [Failed 1
+ 312 of 2,000 runs used this month · Business plan
+ 1 | New lead → reply → HubSpot | WhatsApp trigger · 14 runs today | | [Live
+ 2 | Overdue invoice chaser | Every day 9 AM · 3 runs | | [Live
+ 3 | Weekly owner report | Mondays 7 AM · Email | | [Live
+ 4 | Review request after closing | Deal won → wait 3 days → ask | | [1 failed
+ Start from a template
+ Lead follow-up | Invoice chaser | Review requests | Social post from listing
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * List of live, draft and failed workflows
+ * Runs used vs plan limit
+ * Template gallery: install in one tap
+ ---> next
+=== SCREEN 18 | Describe a workflow (AI builds it)
+ ‹ New workflow
+ Describe it
+ “When a new buyer lead messages on WhatsApp, reply within 5 minutes, add them to HubSpot and offer showing times.”
+ SlickMemory built this
+ | When · new WhatsApp message from unknown number | Trigger
+ | Check memory · new lead or existing client? | If client → hand to assigned agent
+ | Lead Responder drafts a reply | Uses listing + budget mentioned
+ | Create contact + deal in HubSpot | Action app
+ | Offer 3 showing times from Calendar | Booking needs owner approval
+ [Test run passed | [Owner: Alex
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Describe it → AI builds the node graph
+ * Open on the canvas to edit (17b, desktop)
+ * Test run before turning on
+ ---> next
+=== SCREEN 19 | Node settings — AI Agent
+ ‹ AI Agent · Qualify lead
+ Goal
+ Read the new message, decide if this is a buyer, seller or renter, pull budget and area, and draft a reply in our tone.
+ Model | SlickMemory default
+ Tools it may use | Memory search, Calendar, Listings
+ Memory scope | Leads & clients only
+ Output | type, budget, area, draft
+ Input from previous node
+ message.text: "Hi, looking for a 3 bed near Oak St, budget around 650"contact.phone: +1 512…
+ Test output
+ type: "buyer"budget: 650000area: "Oak St"draft: "Hi! Thanks for reaching out…"
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Per-node settings; AI Agent: goal, tools, memory scope, model, output
+ * See input from the previous node
+ * Test one step with sample or pinned data
+ ---> next
+=== SCREEN 20 | Run history — one execution
+ ‹ Run #1,204 · 2:14 PM
+ [Succeeded | [4.2 s | [Trigger: WhatsApp
+ | WhatsApp · new message | 0.1 s · 1 item
+ | Memory · find person | 0.3 s · not found → new lead
+ | AI Agent · qualify lead | 2.8 s · buyer, $650K, Oak St
+ | If · buyer? | true branch
+ | HubSpot · create deal | 0.6 s · deal #8812
+ | Approval · send reply | Approved by Sam · 0.4 s
+ Failed yesterday
+ ! | Run #1,187 · HubSpot | Rate limit · retried 3× · then OK | | [Retried
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Every run with per-node status, data and time
+ * Retries with backoff, error branch, alert owner
+ * Re-run from the failed node
+
+
+######## FLOW: F2 | Work: multi-agent teams (Supervisor + specialists)
+=== SCREEN 25 | Build an AI team (AI proposes)
+ ‹ New AI team
+ Describe the job
+ “I run a marketing agency. Acme Coffee needs SEO and social media.”
+ SlickMemory suggests this team
+ You (owner) | Approves strategy & anything public
+ Supervisor | Strategy · assigns · reviews work
+ SEO agent | Keywords · briefs · rankings
+ Social agent | Calendar · posts · replies
+ Client memory | Acme Coffee · brand voice, goals
+ Apps | Search Console, WordPress, Instagram, LinkedIn
+ Limits | 10 posts/week · no paid ads
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Describe the job; AI proposes a team
+ * Supervisor + specialists, each with role, tools, targets
+ * AI draws who reports to whom and who approves
+ * Customize before creating
+ ---> next
+=== SCREEN 26 | Team board — Acme Coffee
+ ‹ Acme Coffee team [Running
+ Supervisor · this week’s strategy
+ Win local search for “specialty coffee Austin”. Two blog posts, fix 6 product pages, 8 social posts around the new cold brew.
+ Approved by you · Mon
+ Work
+ S | SEO · blog brief “Best cold brew in Austin” | SEO agent → in Supervisor review | | [Review
+ M | Social · 5 Instagram posts | Sent back: “tone too formal” | | [Redo
+ S | SEO · 6 product page fixes | Approved by Supervisor | | [Done
+ M | Social · next week’s calendar | Waiting for you | | [You
+ Rankings (Search Console) | +4 spots avg
+ Instagram engagement | +12% vs last week
+ Sample data
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Supervisor sets weekly strategy (owner approves)
+ * Tasks by status: in review, sent back, waiting for you, done
+ * Results pulled from connected apps
+ ---> next
+=== SCREEN 27 | Supervisor review → your approval
+ ‹ Review · Instagram post
+ Cold brew photo
+ New cold brew just dropped. Smooth, bold, made for Austin summers. Come try it on us this Friday.
+ Supervisor
+ Approved. Matches brand voice and this week’s cold-brew push. Suggest posting Thu 7 PM when engagement peaks. [Approved by Supervisor
+ History
+ | Social agent drafted v1 | Mon 10:02
+ | Supervisor: “too formal, add the Friday offer” | Mon 10:05 · sent back
+ | Social agent drafted v2 | Mon 10:09
+ | Supervisor approved v2 | Mon 10:11
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Supervisor reviews, approves or sends back with feedback
+ * Full draft history
+ * Human gives final approval for anything public
+ ---> next
+=== SCREEN 28 | Customize an agent — SEO
+ ‹ SEO agent
+ Role | Search growth for Acme Coffee
+ Reports to | Supervisor
+ Can approve its own work | No
+ Targets | Top 3 for 5 local keywords
+ Tools
+ [Search Console | [WordPress | [Semrush | [+ Add tool
+ Memory | Acme brand voice, site, past posts
+ Autonomy | Draft only · publish = Supervisor + you
+ Schedule | Daily 8 AM + on request
+ Change by asking
+ “Also track competitors Brew & Co and Daily Grind.”
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Edit role, reporting line, tools, memory, autonomy, targets
+ * Change by asking in plain words
+ * Add or remove agents
+
+
+######## FLOW: 17b | Workflow Studio (desktop)
+=== SCREEN 17b | Workflow Studio (desktop web app · n8n-style)
+ (sidebar)
+ ◆ | SlickMemoryHome | Workflows | Executions | Templates | Credentials | AI Team
+ Add nodeTriggers | Apps (1,000+) | AI | Memory | Logic | Human | Code
+ Brightside Realty | 312 / 2,000 runs
+ New lead → reply → HubSpot
+ Live · v7 · owner Alex · runs as agent “Lead Responder”
+ WhatsApp | Trigger · new message
+ Memory | Find person by phone
+ AI Agent | Qualify lead · draft reply
+ If | type = buyer?
+ HubSpot | Create contact + deal
+ Calendar | Find 3 showing slots
+ Approval | Sam approves reply
+ Assign | Not a buyer → Sam
+ Error branch | Retry 3× → alert owner
+ Last runs
+ #1,204 · 2:14 PM | Succeeded · 4.2 s
+ #1,203 · 1:52 PM | Succeeded · 3.9 s
+ #1,187 · yesterday | Retried · OK
+ Selected: AI Agent
+ Memory scope | Leads & clients
+ Tools | Memory, Calendar, Listings
+ Risk | Draft only · send needs approval
+
+
+######## FLOW: 28b | Team Studio (desktop)
+=== SCREEN 28b | Team Studio (desktop) — the AI draws the team, you customize it
+ (sidebar)
+ ◆ | SlickMemoryHome | AI Teams | Workflows | Clients | Reports
+ Add to teamSupervisor | Specialist agent | Human approver | Approval rule | Shared memory
+ Agency workspace | 3 client teams
+ Acme Coffee · SEO + Social team
+ Drawn by SlickMemory from your request · drag to change reporting lines
+ You · Owner | Approves strategy & public posts
+ Supervisor | Strategy · assigns · reviews
+ SEO agent | Search Console · WordPress
+ Social agent | Instagram · LinkedIn
+ | assigns work | | sends work up for approval
+ Ask the AI to change the team
+ Add a Paid Ads agent under the Supervisor with a $500/month cap.
+ SlickMemory will add it to the graph for you to review.
+ Selected: Supervisor
+ Plans | Weekly, from Acme goals + results
+ Approves | SEO & Social work
+ Escalates to you | Strategy, anything public
+ Report | Every Monday
+ Team limits
+ Posts | 10 / week
+ Budget | $0 ads (none)
+ Kill switch | In Agent Control
+
+
+######## FLOW: G | App Hub & campaigns
+=== SCREEN 21 | App Hub
+ App Hub
+ Connect once. Memory apps feed your people; action apps let agents work for you — within your rules.
+ ⌕ Search 1,000+ apps
+ [Marketing | [Sales | [Finance | [Personal
+ [Starter kit
+ Marketing kit · 5 apps
+ Klaviyo, Meta Ads, Canva, Google Analytics, Mailchimp — connect in one step
+ Connected
+ G | Gmail | Memory · 2-way email · read + draft | | [On
+ W | WhatsApp Business | Memory · send needs approval | | [On
+ Marketing
+ K | Klaviyo | Action · email & SMS campaigns | | [Connect
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Memory apps vs action apps
+ * One-step kits (Marketing)
+ * 1,000+ apps via integration platform + vendor MCP
+ ---> next
+=== SCREEN 22 | Campaign from memory
+ ‹ New campaign
+ You asked
+ “Email past buyers who looked at 3-beds near Oak St about the new listing.”
+ Audience from memory42
+ Matched in memory | 58 people
+ No email consent | −12
+ Contacted in last 7 days | −4
+ Sample data
+ Draft · via Klaviyo [Personalized
+ Subject: A 3-bed on Oak St just listed, {first_name}
+ Each email mentions what they told us — budget, school, timeline. Unsubscribe link included.
+ Consent checked | CAN-SPAM · GDPR
+ Results written back | to each profile
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Audience built from memory
+ * Consent and recent-contact filters
+ * Personalised drafts; approve & schedule
+ * Results written back to each profile
+
+
+######## FLOW: H | Memory, other AIs & team
+=== SCREEN 23 | Memory — sources & other AIs
+ Memory
+ Where your memory comes from, and who can read it.
+ Sources
+ C | Contacts | 612 people · synced 2m ago | | [Live
+ G | Gmail | 4,210 threads · read + draft | | [Live
+ Q | QuickBooks | 88 customers · invoices | | [Live
+ H | HubSpot | Token expired | | [Fix
+ Use your memory in other AIs
+ ChatGPT, Claude and Gemini can read your memory through SlickMemory’s secure MCP connection — only the scopes you grant.
+ Claude | Personal · read only
+ ChatGPT | Not connected
+ Packs | App Hub | Team
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Source status: live, error, fix
+ * MCP access for ChatGPT, Claude, Gemini with scopes
+ * Links to Packs, App Hub, Team
+ ---> next
+=== SCREEN 24 | Team & access
+ ‹ Team & access
+ Brightside Realty · Work space
+ Personal memory is never visible to your team.
+ A | Alex Morgan | Owner · all access | | [Owner
+ S | Sam Lee | Agent · clients, WhatsApp | | [Agent
+ P | Priya K. | Bookkeeper · QuickBooks only | | [Finance
+ What Sam can see
+ Client profiles | Full
+ Invoices & amounts | Hidden
+ Send messages | Ask owner
+ (bottom nav) Home | Ask | People | Approvals | Memory
+ [REQUIREMENTS]
+ * Roles and field-level hiding
+ * Send rights per role
+ * Personal never visible to team

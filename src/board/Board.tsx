@@ -1,0 +1,510 @@
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+
+import { Button, Separator } from "@heroui/react";
+import { ChevronDown, ChevronRight, Eye, EyeOff, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Scan } from "lucide-react";
+import { Link } from "react-router";
+
+import { PhoneFrame } from "../components/PhoneFrame.tsx";
+import { links, sections } from "../data/board.tsx";
+import { Presenter } from "./Presenter.tsx";
+import { type BoardLayout, LABEL_H, PHONE, type Rect, computeLayout } from "./layout.ts";
+import { useViewport } from "./useViewport.ts";
+
+const PANEL_W = 248;
+const PANEL_INSET = PANEL_W + 24;
+const TOOLBAR_INSET = 76;
+
+/**
+ * The board: every section and screen on one canvas you can pan and zoom,
+ * with arrows showing how they connect.
+ */
+export function Board() {
+  useEffect(() => {
+    document.title = "SlickMemory design board";
+  }, []);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const worldRef = useRef<HTMLDivElement>(null);
+  // Screens hidden from the board, and sections folded shut in the panel. Both are remembered.
+  const [hidden, setHidden] = useState(() => loadIds(HIDDEN_KEY));
+  const [folded, setFolded] = useState(() => loadIds(FOLDED_KEY));
+
+  // The board lays out only what is visible, so hiding a screen closes the gap it leaves.
+  const layout = useMemo(() => {
+    const visible = sections
+      .map((section) => ({ ...section, screens: section.screens.filter((s) => !hidden.has(s.id)) }))
+      .filter((section) => section.screens.length > 0);
+    return computeLayout(visible, links);
+  }, [hidden]);
+
+  const [zoom, setZoom] = useState(100);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [presentingId, setPresentingId] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(() => window.innerWidth >= 768);
+
+  const present = useCallback((id: string) => {
+    // Ask the browser for real full screen too. If it says no, the view still fills the window.
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    setSelectedId(id);
+    setPresentingId(id);
+  }, []);
+
+  const closePresenter = useCallback(() => {
+    setPresentingId(null);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }, []);
+
+  /** Space the side panel and toolbar take, so framed content is never hidden under them. */
+  const insets = useCallback(() => {
+    const panelCovers = window.innerWidth < 768;
+    if (panelCovers) setPanelOpen(false);
+    return { left: panelOpen && !panelCovers ? PANEL_INSET : 0, bottom: TOOLBAR_INSET };
+  }, [panelOpen]);
+
+  const { view, interacted, zoomBy, zoomTo, fitRect, restore } = useViewport({
+    container: containerRef,
+    world: worldRef,
+    onZoom: (k) => setZoom(Math.round(k * 100)),
+    onTap: (target, count) => {
+      const screenId = target.closest("[data-screen-id]")?.getAttribute("data-screen-id");
+      if (screenId) {
+        setSelectedId(screenId);
+        if (count === 2) present(screenId);
+        return;
+      }
+      const sectionId = target.closest("[data-section-id]")?.getAttribute("data-section-id");
+      if (sectionId) {
+        jumpToSection(sectionId);
+        return;
+      }
+      setSelectedId(null);
+    },
+  });
+
+  const fitAll = useCallback(
+    (animate = true) => fitRect(layout.bounds, { insets: insets(), animate }),
+    [fitRect, insets, layout.bounds],
+  );
+
+  const jumpToSection = (id: string) => {
+    const section = layout.sections.find((s) => s.id === id);
+    if (!section) return;
+    const { x, y, w, h } = section.rect;
+    fitRect({ x: x - 24, y: y - 64, w: w + 48, h: h + 88 }, { insets: insets() });
+  };
+
+  const jumpToScreen = (id: string) => {
+    const screen = layout.screens.find((s) => s.id === id);
+    if (!screen) return;
+    setSelectedId(id);
+    fitRect(withLabel(screen.rect, 28), { insets: insets() });
+  };
+
+  const toggleHidden = (id: string) => {
+    setHidden((current) => {
+      const next = toggled(current, id);
+      saveIds(HIDDEN_KEY, next);
+      return next;
+    });
+    if (selectedId === id) setSelectedId(null);
+  };
+
+  const toggleFolded = (id: string) => {
+    setFolded((current) => {
+      const next = toggled(current, id);
+      saveIds(FOLDED_KEY, next);
+      return next;
+    });
+  };
+
+  /** The selected screen, or failing that the one nearest the middle of the view. */
+  const currentScreenId = useCallback(() => {
+    if (selectedId) return selectedId;
+    const el = containerRef.current;
+    if (!el || layout.screens.length === 0) return null;
+    const box = el.getBoundingClientRect();
+    const v = view.current;
+    const cx = (box.width / 2 - v.x) / v.k;
+    const cy = (box.height / 2 - v.y) / v.k;
+    let best = layout.screens[0];
+    let bestDistance = Number.POSITIVE_INFINITY;
+    for (const screen of layout.screens) {
+      const d = Math.hypot(screen.rect.x + screen.rect.w / 2 - cx, screen.rect.y + screen.rect.h / 2 - cy);
+      if (d < bestDistance) {
+        best = screen;
+        bestDistance = d;
+      }
+    }
+    return best.id;
+  }, [layout.screens, selectedId, view]);
+
+  const presentCurrent = useCallback(() => {
+    const id = currentScreenId();
+    if (id) present(id);
+  }, [currentScreenId, present]);
+
+  // First framing waits until the canvas has a real size (the window can start out tiny),
+  // then follows window resizes until the user moves the board themselves.
+  const ready = useRef(false);
+  useLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const boardInView = () => {
+      const box = el.getBoundingClientRect();
+      const v = view.current;
+      const b = layout.bounds;
+      const left = v.x + b.x * v.k;
+      const top = v.y + b.y * v.k;
+      return left < box.width && top < box.height && left + b.w * v.k > 0 && top + b.h * v.k > 0;
+    };
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width < 200 || height < 200) return;
+      const wide = width >= 768;
+      const frame = () =>
+        fitRect(layout.bounds, {
+          insets: { left: wide ? PANEL_INSET : 0, bottom: TOOLBAR_INSET },
+          animate: false,
+        });
+
+      if (!ready.current) {
+        ready.current = true;
+        setPanelOpen(wide);
+        if (!restore() || !boardInView()) frame();
+      } else if (!interacted.current) {
+        setPanelOpen(wide);
+        frame();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+    // Set up once; everything it reads is stable or a ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Leaving browser full screen (for example with Esc) also leaves the full-screen view.
+  useEffect(() => {
+    const onChange = () => {
+      if (!document.fullscreenElement) setPresentingId(null);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (presentingId) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable=true]")) return;
+      const mod = e.ctrlKey || e.metaKey;
+
+      if (e.code === "Digit1" && e.shiftKey) fitAll();
+      else if (e.code === "Digit2" && e.shiftKey && selectedId) jumpToScreen(selectedId);
+      else if (e.code === "Digit0" && (e.shiftKey || mod)) zoomTo(1);
+      else if (e.key === "+" || e.key === "=") zoomBy(1.25, undefined, true);
+      else if (e.key === "-" || e.key === "_") zoomBy(0.8, undefined, true);
+      else if (e.key.toLowerCase() === "f" && !mod) presentCurrent();
+      else if (e.key === "Escape") setSelectedId(null);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const selectedSectionId = layout.screens.find((s) => s.id === selectedId)?.sectionId ?? null;
+
+  return (
+    <div className="fixed inset-0 overflow-hidden">
+      <div ref={containerRef} className="board-canvas">
+        <div ref={worldRef} className="board-world">
+          <World layout={layout} selectedId={selectedId} selectedSectionId={selectedSectionId} />
+        </div>
+      </div>
+
+      {panelOpen ? (
+        <aside
+          aria-label="Sections"
+          className="absolute bottom-3 left-3 top-3 z-10 flex flex-col rounded-2xl border border-border bg-surface shadow-[0_12px_32px_-12px_rgb(0_0_0/0.7)]"
+          style={{ width: PANEL_W }}
+        >
+          <div className="flex items-center gap-2 py-2 pl-4 pr-2">
+            <h1 className="flex-1 text-sm font-semibold">SlickMemory</h1>
+            <Button isIconOnly aria-label="Hide sections panel" size="sm" variant="ghost" onPress={() => setPanelOpen(false)}>
+              <PanelLeftClose className="size-4" />
+            </Button>
+          </div>
+          <Separator />
+
+          <nav aria-label="Jump to" className="device-scroll min-h-0 flex-1 px-2 py-3">
+            {sections.map((section) => {
+              const open = !folded.has(section.id);
+              const shown = section.screens.filter((s) => !hidden.has(s.id)).length;
+              const Caret = open ? ChevronDown : ChevronRight;
+
+              return (
+                <div key={section.id} className="mb-2">
+                  <div className="flex items-center">
+                    <button
+                      aria-expanded={open}
+                      aria-label={`${open ? "Collapse" : "Expand"} ${section.title}`}
+                      className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted outline-none transition-colors hover:bg-default hover:text-foreground focus-visible:bg-default"
+                      type="button"
+                      onClick={() => toggleFolded(section.id)}
+                    >
+                      <Caret aria-hidden="true" className="size-3.5" />
+                    </button>
+                    <button
+                      className={`${ROW} px-1.5 font-medium ${section.id === selectedSectionId ? "text-foreground" : "text-foreground/85"}`}
+                      type="button"
+                      onClick={() => jumpToSection(section.id)}
+                    >
+                      <span className="min-w-0 flex-1 truncate">{section.title}</span>
+                      <span className="tabular pr-1 text-xs font-normal text-muted">
+                        {shown === section.screens.length ? shown : `${shown}/${section.screens.length}`}
+                      </span>
+                    </button>
+                  </div>
+
+                  {open
+                    ? section.screens.map((screen) => {
+                        const isHidden = hidden.has(screen.id);
+                        const isSelected = screen.id === selectedId;
+                        const EyeIcon = isHidden ? EyeOff : Eye;
+
+                        return (
+                          <div key={screen.id} className="group relative">
+                            <button
+                              aria-current={isSelected ? "true" : undefined}
+                              className={`${ROW} pl-9 pr-9 ${
+                                isSelected ? "bg-accent-soft text-accent" : isHidden ? "text-muted/50" : "text-muted"
+                              }`}
+                              disabled={isHidden}
+                              type="button"
+                              onClick={() => jumpToScreen(screen.id)}
+                            >
+                              <span className="min-w-0 flex-1 truncate">{screen.title}</span>
+                            </button>
+                            <button
+                              aria-label={`${isHidden ? "Show" : "Hide"} ${screen.title}`}
+                              aria-pressed={isHidden}
+                              className={`absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-opacity hover:bg-default hover:text-foreground focus-visible:bg-default focus-visible:opacity-100 ${
+                                isHidden ? "text-muted opacity-100" : "text-muted opacity-0 group-hover:opacity-100"
+                              }`}
+                              type="button"
+                              onClick={() => toggleHidden(screen.id)}
+                            >
+                              <EyeIcon aria-hidden="true" className="size-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })
+                    : null}
+                </div>
+              );
+            })}
+          </nav>
+
+          <Separator />
+          <div className="flex flex-col gap-2 px-4 py-3 text-xs text-muted">
+            <Link
+              className="font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
+              to="/"
+            >
+              Landing page (website)
+            </Link>
+            <Link
+              className="font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
+              to="/studio/baseline"
+            >
+              Component baseline
+            </Link>
+          </div>
+        </aside>
+      ) : (
+        <div className="absolute left-3 top-3 z-10 rounded-xl border border-border bg-surface p-1 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.7)]">
+          <Button isIconOnly aria-label="Show sections panel" size="sm" variant="ghost" onPress={() => setPanelOpen(true)}>
+            <PanelLeftOpen className="size-4" />
+          </Button>
+        </div>
+      )}
+
+      <div
+        aria-label="Board controls"
+        className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-border bg-surface p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.7)]"
+        role="toolbar"
+      >
+        <Button isIconOnly aria-label="Zoom out" size="sm" variant="ghost" onPress={() => zoomBy(0.8, undefined, true)}>
+          <Minus className="size-4" />
+        </Button>
+        <Button
+          aria-label={`Zoom ${zoom} percent. Reset to 100 percent`}
+          className="tabular w-[58px] px-0"
+          size="sm"
+          variant="ghost"
+          onPress={() => zoomTo(1)}
+        >
+          {zoom}%
+        </Button>
+        <Button isIconOnly aria-label="Zoom in" size="sm" variant="ghost" onPress={() => zoomBy(1.25, undefined, true)}>
+          <Plus className="size-4" />
+        </Button>
+        <Separator className="mx-1 h-5" orientation="vertical" />
+        <Button aria-label="Fit all sections in view" size="sm" variant="ghost" onPress={() => fitAll()}>
+          <Scan className="size-4" />
+          <span className="max-sm:hidden">Fit all</span>
+        </Button>
+        <Separator className="mx-1 h-5" orientation="vertical" />
+        <Button isDisabled={layout.screens.length === 0} size="sm" variant="secondary" onPress={presentCurrent}>
+          <Maximize className="size-4" />
+          Full screen
+        </Button>
+      </div>
+
+      {presentingId ? (
+        <Presenter id={presentingId} screens={layout.screens} onClose={closePresenter} onNavigate={present} />
+      ) : null}
+    </div>
+  );
+}
+
+const ROW =
+  "flex min-h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] outline-none transition-colors duration-150 enabled:hover:bg-default focus-visible:bg-default";
+
+const HIDDEN_KEY = "sm-board-hidden";
+const FOLDED_KEY = "sm-board-folded";
+
+function loadIds(key: string): Set<string> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return new Set(Array.isArray(saved) ? saved.filter((v): v is string => typeof v === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveIds(key: string, ids: Set<string>) {
+  try {
+    localStorage.setItem(key, JSON.stringify([...ids]));
+  } catch {
+    // Storage can be unavailable; the choice still holds until the page reloads.
+  }
+}
+
+function toggled(ids: Set<string>, id: string) {
+  const next = new Set(ids);
+  if (!next.delete(id)) next.add(id);
+  return next;
+}
+
+function withLabel(rect: Rect, margin: number): Rect {
+  return {
+    x: rect.x - margin,
+    y: rect.y - LABEL_H - margin,
+    w: rect.w + margin * 2,
+    h: rect.h + LABEL_H + margin * 2,
+  };
+}
+
+interface WorldProps {
+  layout: BoardLayout;
+  selectedId: string | null;
+  selectedSectionId: string | null;
+}
+
+/** Everything drawn on the canvas. Memoised so panning and zooming never re-render it. */
+const World = memo(function World({ layout, selectedId, selectedSectionId }: WorldProps) {
+  const isActive = (id: string) => id === selectedId || id === selectedSectionId;
+
+  return (
+    <>
+      {layout.sections.map((section) => (
+        <Fragment key={section.id}>
+          <div
+            className="absolute rounded-[44px] border border-border bg-surface/55"
+            style={{ left: section.rect.x, top: section.rect.y, width: section.rect.w, height: section.rect.h }}
+          />
+          <div
+            className={`board-label cursor-pointer pb-2.5 text-sm font-semibold ${
+              section.id === selectedSectionId ? "text-foreground" : "text-foreground/75"
+            }`}
+            data-section-id={section.id}
+            style={{
+              left: section.rect.x + 6,
+              top: section.rect.y,
+              maxWidth: `calc(var(--k) * ${section.rect.w - 12}px)`,
+            }}
+          >
+            {section.title}
+          </div>
+        </Fragment>
+      ))}
+
+      <svg aria-hidden="true" className="pointer-events-none absolute left-0 top-0 size-px overflow-visible">
+        {layout.links.map((link) => {
+          const active = isActive(link.from) || isActive(link.to) ? "true" : undefined;
+          return (
+            <g key={link.key}>
+              <path className="board-link" d={link.d} data-active={active} />
+              <g
+                style={{
+                  transform: `translate(${link.tip.x}px, ${link.tip.y}px) rotate(${link.tip.angle}deg) scale(var(--inv))`,
+                }}
+              >
+                <path className="board-link" d="M-9,-5.5 L0,0 L-9,5.5" data-active={active} />
+              </g>
+            </g>
+          );
+        })}
+      </svg>
+
+      {layout.links.map((link) =>
+        link.label ? (
+          <div
+            key={link.key}
+            className="absolute whitespace-nowrap rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted"
+            style={{
+              left: link.mid.x,
+              top: link.mid.y,
+              transform: "translate(-50%, -50%) scale(var(--inv))",
+            }}
+          >
+            {link.label}
+          </div>
+        ) : null,
+      )}
+
+      {layout.screens.map((screen) => {
+        const selected = screen.id === selectedId;
+        return (
+          <Fragment key={screen.id}>
+            <div
+              className={`board-label pb-3 text-[13px] ${selected ? "font-medium text-accent" : "text-muted"}`}
+              data-screen-id={screen.id}
+              style={{
+                left: screen.rect.x + 20,
+                top: screen.rect.y,
+                maxWidth: `calc(var(--k) * ${PHONE.w - 40}px)`,
+              }}
+            >
+              {screen.title}
+            </div>
+            <div
+              className="board-screen"
+              data-screen-id={screen.id}
+              data-selected={selected ? "true" : undefined}
+              style={{ left: screen.rect.x, top: screen.rect.y, width: screen.rect.w, height: screen.rect.h }}
+            >
+              {/* On the board a screen is a picture: no clicks or focus land inside it. */}
+              <div inert className="pointer-events-none">
+                {screen.element ?? <PhoneFrame />}
+              </div>
+            </div>
+          </Fragment>
+        );
+      })}
+    </>
+  );
+});
