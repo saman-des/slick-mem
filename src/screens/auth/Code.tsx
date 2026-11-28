@@ -8,7 +8,7 @@ import { PhoneFrame } from "../../components/PhoneFrame.tsx";
 import "../home/home.css";
 import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
-import { Silk } from "./art.tsx";
+import { SilkStill } from "./art.tsx";
 import "./auth.css";
 import { BackButton, LogoMark } from "./parts.tsx";
 
@@ -30,7 +30,7 @@ export function Code({ flow = "signup" }: { flow?: keyof typeof FLOW }) {
     <PhoneFrame
       backdrop={
         <>
-          <Silk dim={0.55} style={{ height: 420, inset: "0 0 auto 0" }} />
+          <SilkStill dim={0.55} style={{ height: 420, inset: "0 0 auto 0" }} />
           <div className="onb-topfade" />
           <div className="sm-grain" />
         </>

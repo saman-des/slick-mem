@@ -30,6 +30,35 @@ export function Silk({ style, dim = 1 }: { style?: CSSProperties; dim?: number }
 }
 
 /**
+ * The same silk as a still picture (public/art/silk.jpg, a frame of the shader
+ * above). Use this wherever the silk is only a quiet glow behind a form.
+ *
+ * Why it exists: a browser allows about 16 live shaders on one page, and
+ * switches off the oldest ones beyond that. The board shows every screen at
+ * once, so only the screens where the movement matters (Splash, Welcome, the
+ * "done" and "building" screens) keep the live <Silk />.
+ */
+export function SilkStill({ style, dim = 1 }: { style?: CSSProperties; dim?: number }) {
+  return (
+    <img
+      alt=""
+      draggable={false}
+      src="/art/silk.jpg"
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "top",
+        opacity: dim,
+        ...style,
+      }}
+    />
+  );
+}
+
+/**
  * A grainy, airbrushed planet. The shader paints the surface; the round edge is
  * a plain CSS circle so it stays perfectly smooth, with a rim of light behind it.
  * `horizon` fades the planet into the dark below its upper edge.

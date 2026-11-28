@@ -9,7 +9,7 @@ import { siGmail, siGooglecalendar, siGoogledrive, siWhatsapp } from "simple-ico
 
 import { useBoardNav } from "../../board/nav.tsx";
 import { PhoneFrame } from "../../components/PhoneFrame.tsx";
-import { Planet, Silk } from "../auth/art.tsx";
+import { Planet, Silk, SilkStill } from "../auth/art.tsx";
 import "../auth/auth.css";
 import { BackButton, LogoMark } from "../auth/parts.tsx";
 import { others, people } from "../home/data.ts";
@@ -57,7 +57,7 @@ function Shell({
       backdrop={
         backdrop ?? (
           <>
-            <Silk dim={0.5} style={{ height: 380, inset: "0 0 auto 0" }} />
+            <SilkStill dim={0.5} style={{ height: 380, inset: "0 0 auto 0" }} />
             <div className="onb-topfade" />
             <div className="sm-grain" />
           </>
