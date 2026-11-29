@@ -1,12 +1,57 @@
-import { Link, useParams } from "react-router";
+import { useEffect, useMemo, useState } from "react";
 
+import { ChevronLeft, ChevronRight, List } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router";
+
+import { BoardNavContext } from "../board/nav.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { sections } from "../data/board.tsx";
 
-/** One screen on its own at true size, for a direct link: /studio/s/<screen id>. */
+/** The phone, frame included, as the screens draw it. */
+const FRAME = { w: 410, h: 864 };
+const BAR = 52;
+
+/** How much to shrink the phone so the whole screen fits the window. Never enlarges it. */
+function useFit() {
+  const measure = () => {
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    return Math.min(1, (window.innerWidth - 8) / FRAME.w, (height - BAR - 12) / FRAME.h);
+  };
+  const [k, setK] = useState(measure);
+
+  useEffect(() => {
+    const update = () => setK(measure());
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return k;
+}
+
+/**
+ * One screen on its own: /studio/s/<screen id>.
+ *
+ * The screen is live here: its buttons move to the next screen, so a whole
+ * flow can be clicked through like the real app. The bar on top goes back to
+ * the list and steps to the previous or next screen. This is also how the
+ * designs are viewed on a phone.
+ */
 export function Solo() {
   const { id } = useParams();
-  const screen = sections.flatMap((s) => s.screens).find((s) => s.id === id);
+  const navigate = useNavigate();
+  const k = useFit();
+  const all = useMemo(() => sections.flatMap((s) => s.screens), []);
+  const index = all.findIndex((s) => s.id === id);
+  const screen = all[index];
+  const nav = useMemo(() => ({ live: true, go: (target: string) => navigate(`/studio/s/${target}`) }), [navigate]);
+
+  useEffect(() => {
+    document.title = screen ? `${screen.title} · SlickMemory designs` : "SlickMemory designs";
+  }, [screen]);
 
   if (!screen) {
     return (
@@ -19,9 +64,48 @@ export function Solo() {
     );
   }
 
+  const prev = all[index - 1];
+  const next = all[index + 1];
+  const step = "grid size-10 place-items-center rounded-full outline-none active:bg-default focus-visible:bg-default";
+
   return (
-    <main className="flex min-h-dvh items-start justify-center bg-black p-3">
-      {screen.element ?? <PhoneFrame />}
-    </main>
+    <div className="flex min-h-dvh flex-col bg-black text-foreground">
+      <header className="flex shrink-0 items-center gap-1 px-2" style={{ height: BAR }}>
+        <Link aria-label="All screens" className={step} to="/studio">
+          <List aria-hidden="true" className="size-5" />
+        </Link>
+        <p className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
+          {screen.title}
+          <span className="ml-2 font-normal text-muted">
+            {index + 1} of {all.length}
+          </span>
+        </p>
+        {prev ? (
+          <Link aria-label={`Previous: ${prev.title}`} className={step} to={`/studio/s/${prev.id}`}>
+            <ChevronLeft aria-hidden="true" className="size-5" />
+          </Link>
+        ) : (
+          <span className="size-10" />
+        )}
+        {next ? (
+          <Link aria-label={`Next: ${next.title}`} className={step} to={`/studio/s/${next.id}`}>
+            <ChevronRight aria-hidden="true" className="size-5" />
+          </Link>
+        ) : (
+          <span className="size-10" />
+        )}
+      </header>
+
+      <main className="flex flex-1 items-start justify-center overflow-hidden pb-3">
+        <div style={{ width: FRAME.w * k, height: FRAME.h * k }}>
+          <div style={{ width: FRAME.w, height: FRAME.h, transform: `scale(${k})`, transformOrigin: "0 0" }}>
+            {/* The key gives each screen a fresh start, so typed text and toggles do not carry over. */}
+            <BoardNavContext.Provider key={screen.id} value={nav}>
+              {screen.element ?? <PhoneFrame />}
+            </BoardNavContext.Provider>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }

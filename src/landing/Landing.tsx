@@ -24,6 +24,7 @@ import "./landing.css";
 import { Compare, Integrations, Promises } from "./More.tsx";
 import { Showcase } from "./Showcase.tsx";
 import { Steps } from "./Steps.tsx";
+import { WaitlistProvider, useWaitlist } from "./Waitlist.tsx";
 
 /**
  * The SlickMemory landing page (a website, not an app screen).
@@ -126,6 +127,7 @@ function AskCard() {
 
 function Hero() {
   const go = useGo();
+  const joinWaitlist = useWaitlist();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const skyY = useTransform(scrollYProgress, [0, 1], [0, 160]);
@@ -165,8 +167,8 @@ function Hero() {
           next step. Nothing goes out until you approve it.
         </motion.p>
         <motion.div className="lp-hero__cta" {...rise(0.7)}>
-          <Press className="sm-btn sm-btn--primary" onPress={() => go("download")}>
-            Download the app
+          <Press className="sm-btn sm-btn--primary" onPress={joinWaitlist}>
+            Join the waitlist
           </Press>
           <Press className="sm-btn sm-btn--dark" onPress={() => go("how")}>
             See how it works
@@ -314,6 +316,7 @@ export function Landing() {
     <MotionConfig reducedMotion="user">
       <GoContext.Provider value={go}>
         <div className="sm lp">
+          <WaitlistProvider>
           <Nav />
           <main>
             <Hero />
@@ -329,6 +332,7 @@ export function Landing() {
             <Download />
           </main>
           <Footer />
+          </WaitlistProvider>
         </div>
       </GoContext.Provider>
     </MotionConfig>
