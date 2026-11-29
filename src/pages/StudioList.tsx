@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { sections } from "../data/board.tsx";
+import { shownSections as sections } from "../data/visible.ts";
 
 /**
  * The design board, for phones.

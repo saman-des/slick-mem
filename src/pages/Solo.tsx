@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router";
 
 import { BoardNavContext } from "../board/nav.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
-import { sections } from "../data/board.tsx";
+import { shownSections as sections } from "../data/visible.ts";
 
 /** The phone, frame included, as the screens draw it. */
 const FRAME = { w: 410, h: 864 };

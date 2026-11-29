@@ -5,7 +5,8 @@ import { ChevronDown, ChevronRight, Eye, EyeOff, Maximize, Minus, PanelLeftClose
 import { Link } from "react-router";
 
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
-import { links, sections } from "../data/board.tsx";
+import { links } from "../data/board.tsx";
+import { CAN_HIDE, SAVED_HIDDEN, saveHidden, shownSections as sections } from "../data/visible.ts";
 import { Presenter } from "./Presenter.tsx";
 import { type BoardLayout, LABEL_H, PHONE, type Rect, computeLayout } from "./layout.ts";
 import { useViewport } from "./useViewport.ts";
@@ -26,7 +27,24 @@ export function Board() {
   const containerRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   // Screens hidden from the board, and sections folded shut in the panel. Both are remembered.
-  const [hidden, setHidden] = useState(() => loadIds(HIDDEN_KEY));
+  // The hidden list is kept in the project (see data/visible.ts); on the hosted site those
+  // screens are already gone, so there is nothing left to hide.
+  const [hidden, setHidden] = useState(() => new Set(CAN_HIDE ? SAVED_HIDDEN : []));
+
+  // One-time move: a hidden list this browser saved the old way is copied into the project.
+  useEffect(() => {
+    if (!CAN_HIDE) return;
+    const old = loadIds(HIDDEN_KEY);
+    if (old.size === 0) return;
+    const merged = new Set([...SAVED_HIDDEN, ...old]);
+    setHidden(merged);
+    saveHidden(merged);
+    try {
+      localStorage.removeItem(HIDDEN_KEY);
+    } catch {
+      // Nothing to clean up if storage is unavailable.
+    }
+  }, []);
   const [folded, setFolded] = useState(() => loadIds(FOLDED_KEY));
 
   // The board lays out only what is visible, so hiding a screen closes the gap it leaves.
@@ -103,7 +121,7 @@ export function Board() {
   const toggleHidden = (id: string) => {
     setHidden((current) => {
       const next = toggled(current, id);
-      saveIds(HIDDEN_KEY, next);
+      saveHidden(next);
       return next;
     });
     if (selectedId === id) setSelectedId(null);
@@ -287,6 +305,7 @@ export function Board() {
                             >
                               <span className="min-w-0 flex-1 truncate">{screen.title}</span>
                             </button>
+                            {CAN_HIDE ? (
                             <button
                               aria-label={`${isHidden ? "Show" : "Hide"} ${screen.title}`}
                               aria-pressed={isHidden}
@@ -298,6 +317,7 @@ export function Board() {
                             >
                               <EyeIcon aria-hidden="true" className="size-3.5" />
                             </button>
+                            ) : null}
                           </div>
                         );
                       })
