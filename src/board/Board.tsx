@@ -1,7 +1,7 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { Button, Separator } from "@heroui/react";
-import { ChevronDown, ChevronRight, Eye, EyeOff, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Scan } from "lucide-react";
+import { ChevronDown, ChevronRight, Eye, EyeOff, Globe, LayoutGrid, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Scan } from "lucide-react";
 import { Link } from "react-router";
 
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
@@ -328,18 +328,16 @@ export function Board() {
           </nav>
 
           <Separator />
-          <div className="flex flex-col gap-2 px-4 py-3 text-xs text-muted">
-            <Link
-              className="font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
-              to="/"
-            >
-              Landing page (website)
+          <div className="flex flex-col gap-0.5 p-2">
+            <Link className={`${ROW} text-muted hover:text-foreground`} to="/">
+              <Globe aria-hidden="true" className="size-3.5" />
+              <span className="min-w-0 flex-1 truncate">Landing page</span>
+              <ChevronRight aria-hidden="true" className="size-3.5 opacity-60" />
             </Link>
-            <Link
-              className="font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
-              to="/studio/baseline"
-            >
-              Component baseline
+            <Link className={`${ROW} text-muted hover:text-foreground`} to="/studio/baseline">
+              <LayoutGrid aria-hidden="true" className="size-3.5" />
+              <span className="min-w-0 flex-1 truncate">Component baseline</span>
+              <ChevronRight aria-hidden="true" className="size-3.5 opacity-60" />
             </Link>
           </div>
         </aside>
@@ -391,7 +389,7 @@ export function Board() {
 }
 
 const ROW =
-  "flex min-h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] outline-none transition-colors duration-150 enabled:hover:bg-default focus-visible:bg-default";
+  "flex min-h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] outline-none transition-colors duration-150 enabled:hover:bg-default [a&]:hover:bg-default focus-visible:bg-default";
 
 const HIDDEN_KEY = "sm-board-hidden";
 const FOLDED_KEY = "sm-board-folded";

@@ -128,7 +128,7 @@ export function Auth({ mode: initial }: { mode: Mode }) {
         <Press
           className={`sm-btn sm-btn--primary ${mode === "login" ? "mt-2" : "mt-5"}`}
           isDisabled={!ready}
-          onPress={() => nav.go(mode === "signup" ? "email-code" : "home-d")}
+          onPress={() => nav.go(mode === "signup" ? "email-code" : "home-a")}
         >
           {copy.action}
         </Press>

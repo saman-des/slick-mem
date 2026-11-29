@@ -32,7 +32,7 @@ import "./setup.css";
  */
 
 const STEPS = ["setup-space", "setup-promise", "setup-apps", "setup-building", "setup-notify"] as const;
-const AFTER = "home-d";
+const AFTER = "home-a";
 
 function Shell({
   step,
