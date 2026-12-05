@@ -47,8 +47,8 @@ const vars = (back1: string, back2: string, front1: string, front2: string, ligh
 const TONES: Record<Tone, CSSProperties> = {
   /** On dark surfaces: blue back, bright frosted front. */
   brand: vars("#a6caff", "#2c68ff", "#ffffffe0", "#dce8ff94"),
-  /** The open tab: mostly white, with a soft wash of the brand blue in the back layer. */
-  tint: vars("#c4d9ff", "#5f8fffd9", "#fffffff5", "#e3edffb8"),
+  /** The open tab: brand blue in the back layer, a bright front with a hint of blue. */
+  tint: vars("#8fb8ff", "#2c68ff", "#d4e3fff2", "#9dbfffb8"),
   /** On blue surfaces (orb, primary button): white on white. */
   mono: vars("#ffffffb0", "#ffffff6b", "#fffffff5", "#ffffffb8"),
   /** On white surfaces: navy. */
