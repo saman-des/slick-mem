@@ -5,9 +5,8 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 
 import { Auth } from "../screens/auth/Auth.tsx";
-import { Code } from "../screens/auth/Code.tsx";
-import { HomeA } from "../screens/home/HomeA.tsx";
-import { HomeB } from "../screens/home/HomeB.tsx";
+import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { SetupFound, SetupPromise } from "../screens/setup/Setup.tsx";
 import { Device } from "./Device.tsx";
 import { Reveal, Words } from "./fx.tsx";
 
@@ -16,30 +15,29 @@ import { Reveal, Words } from "./fx.tsx";
  * right. The highlighted line fills a progress bar, then the next one takes
  * over. Clicking a line jumps straight to it.
  *
- * The phone shows the real screens from the board. They are the current
- * explorations, so swap them here as the final screens get designed.
+ * The phone shows the real screens from the board, so it updates as they do.
  */
 
 const ITEMS: { title: string; text: string; screen: ReactNode }[] = [
   {
-    title: "Your day, people first",
-    text: "Open the app and see who is waiting on you, why, and the one thing to do about it.",
-    screen: <HomeA />,
+    title: "A brief, not an empty box",
+    text: "Open the app and see what Slick got ready overnight, one decision per card.",
+    screen: <HomeBrief />,
   },
   {
-    title: "Suggestions you can act on",
-    text: "The assistant offers the next step. It happens only if you say so.",
-    screen: <HomeB />,
+    title: "It knows your life in minutes",
+    text: "Connect two or three apps and Slick shows you what it found, before you ask for anything.",
+    screen: <SetupFound />,
   },
   {
-    title: "Sign in your way",
-    text: "Apple, Google or your phone number. No password to remember.",
+    title: "A promise before you start",
+    text: "Your memory lives on your phone, only you hold the key, and nothing happens without your OK.",
+    screen: <SetupPromise />,
+  },
+  {
+    title: "No password to remember",
+    text: "Sign up with Apple, Google or your phone number. A short code by text confirms it is you.",
     screen: <Auth mode="signup" />,
-  },
-  {
-    title: "Checked before you are in",
-    text: "A short code sent by text confirms it is really you.",
-    screen: <Code />,
   },
 ];
 
@@ -54,7 +52,7 @@ export function Showcase() {
         <div className="lp-show__copy">
           <Words className="lp-h2" text={"Made for the two minutes\nyou actually have"} />
           <Reveal delay={0.1}>
-            <p className="lp-lede">Most visits are short: check who needs a reply, approve a draft, ask one question.</p>
+            <p className="lp-lede">Most visits are short: read the brief, make a few calls, get on with your day.</p>
           </Reveal>
           <Reveal className="lp-show__list" delay={0.2}>
             {ITEMS.map((item, i) => (

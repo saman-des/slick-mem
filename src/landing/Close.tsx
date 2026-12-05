@@ -8,12 +8,13 @@ import { siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 import { Auth } from "../screens/auth/Auth.tsx";
 import { LogoMark, Wordmark } from "../screens/auth/parts.tsx";
 import { Welcome } from "../screens/auth/Welcome.tsx";
-import { HomeD } from "../screens/home/HomeD.tsx";
+import { HomeBrief } from "../screens/home/HomeBrief.tsx";
 import { Glass, type GlassName } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
-import { FakeQr, Logo, StoreBadge } from "./brands.tsx";
+import { Logo, StoreBadge } from "./brands.tsx";
 import { Device } from "./Device.tsx";
 import { EASE, Reveal, Words, useGo } from "./fx.tsx";
+import { GetSlick } from "./Waitlist.tsx";
 
 /* ---- Pricing ---- */
 
@@ -28,6 +29,8 @@ const PLANS: {
   features: string[];
   cta: string;
   featured?: boolean;
+  /** Not available yet: shown, but it cannot be chosen. */
+  later?: boolean;
 }[] = [
   {
     name: "Free",
@@ -35,9 +38,9 @@ const PLANS: {
     monthly: 0,
     yearly: 0,
     unit: "forever",
-    blurb: "Try it on your own life, at your own pace.",
-    features: ["Personal space", "Connect up to 3 apps", "People memory with sources", "Approve every draft"],
-    cta: "Download free",
+    blurb: "Hire Slick for your own life, at your own pace.",
+    features: ["Your memory, on your phone", "Connect up to 3 apps", "The daily Brief", "You approve every action"],
+    cta: "Get Slick free",
   },
   {
     name: "Pro",
@@ -45,20 +48,21 @@ const PLANS: {
     monthly: 10,
     yearly: 8,
     unit: "per month",
-    blurb: "For people with a lot of people to keep up with.",
-    features: ["Everything in Free", "Unlimited apps", "Daily plan and reminders", "Packs like Money Radar and Travel", "Ask by voice"],
+    blurb: "For a full life with a lot to keep moving.",
+    features: ["Everything in Free", "Unlimited apps", "All 33 packs", "Approve from your lock screen", "Weekly time-back card"],
     cta: "Get Pro",
     featured: true,
   },
   {
-    name: "Business",
+    name: "Work",
     icon: "team",
     monthly: 30,
     yearly: 24,
     unit: "per person, per month",
-    blurb: "For small teams that share clients and promises.",
-    features: ["Everything in Pro", "Work space for your team", "Team approvals and access", "AI teammates and workflows", "Owner brief"],
-    cta: "Talk to us",
+    blurb: "Slick for small teams. We are building this next.",
+    features: ["Everything in Pro", "A shared space for your team", "Team approvals and access", "Kept apart from your personal life"],
+    cta: "Coming later",
+    later: true,
   },
 ];
 
@@ -72,7 +76,7 @@ export function Pricing() {
         <header className="lp-head">
           <Words className="lp-h2" text={"Simple plans.\nStart free."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">Begin on your own for nothing. Upgrade when you want more apps, or bring your team.</p>
+            <p className="lp-lede">Begin for nothing. Upgrade when you want more apps and every pack.</p>
           </Reveal>
           <Reveal delay={0.2}>
             <div aria-label="Billing" className="sm-switch lp-bill" data-value={yearly ? "work" : "personal"} role="group">
@@ -91,13 +95,14 @@ export function Pricing() {
             const price = yearly ? plan.yearly : plan.monthly;
             return (
               <Reveal key={plan.name} className="lp-plan" delay={i * 0.1}>
-                <div className="lp-plan__inner" data-featured={plan.featured || undefined}>
+                <div className="lp-plan__inner" data-featured={plan.featured || undefined} data-later={plan.later || undefined}>
                   <div className="lp-plan__top">
                     <span className="lp-plan__icon">
                       <Glass name={plan.icon} size={24} tone={plan.featured ? "mono" : "brand"} />
                     </span>
                     <h3>{plan.name}</h3>
                     {plan.featured ? <em className="lp-plan__flag">Recommended</em> : null}
+                    {plan.later ? <em className="lp-plan__flag lp-plan__flag--quiet">Later</em> : null}
                   </div>
                   <p className="lp-plan__price">
                     <span className="lp-plan__num">
@@ -118,6 +123,7 @@ export function Pricing() {
                   <p className="lp-plan__blurb">{plan.blurb}</p>
                   <Press
                     className={`sm-btn ${plan.featured ? "sm-btn--primary" : "sm-btn--dark"} lp-plan__cta`}
+                    isDisabled={plan.later}
                     onPress={() => go("download")}
                   >
                     {plan.cta}
@@ -142,7 +148,7 @@ export function Pricing() {
   );
 }
 
-/* ---- Questions ---- */
+/* ---- Questions. Hidden for now: not on the page. ---- */
 
 const FAQ = [
   {
@@ -232,24 +238,16 @@ export function Download() {
       <span aria-hidden="true" className="lp-download__glow" />
       <div className="lp-wrap">
         <header className="lp-head">
-          <Words className="lp-h2" text={"Your people,\nin your pocket"} />
+          <Words className="lp-h2" text={"Hire Slick.\nIt's free."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">Download SlickMemory, connect your first app, and see who needs you today.</p>
+            <p className="lp-lede">Set up in two minutes. Your memory starts building on your phone.</p>
           </Reveal>
           <Reveal className="lp-get" delay={0.25}>
+            <GetSlick />
             <div className="lp-get__stores">
               <StoreBadge store="apple" />
               <StoreBadge store="google" />
               <p>Free to start. iPhone and Android.</p>
-            </div>
-            <div className="lp-get__qr">
-              <span>
-                <FakeQr size={104} />
-              </span>
-              <p>
-                <b>On a computer?</b>
-                Point your phone camera at the code.
-              </p>
             </div>
           </Reveal>
         </header>
@@ -261,7 +259,7 @@ export function Download() {
           </motion.div>
           <motion.div className="lp-fan__mid" style={{ y: midY }}>
             <Device className="lp-phone--mid">
-              <HomeD />
+              <HomeBrief />
             </Device>
           </motion.div>
           <motion.div className="lp-fan__side" style={{ x: rightX, y: sideY, rotate: rightR }}>
@@ -284,8 +282,9 @@ const COLUMNS: { title: string; links: { label: string; to?: string; path?: stri
     links: [
       { label: "How it works", to: "how" },
       { label: "Features", to: "features" },
-      { label: "Apps", to: "apps" },
+      { label: "Packs", to: "packs" },
       { label: "Pricing", to: "pricing" },
+      { label: "Privacy", to: "privacy" },
     ],
   },
   {
@@ -321,7 +320,7 @@ export function Footer() {
               <LogoMark size={34} />
               <Wordmark size={19} />
             </span>
-            <p>One memory for everyone you know, and an assistant that asks before it acts.</p>
+            <p>Your personal secretary. Remembers your life, does the legwork, asks before it acts.</p>
             <div className="lp-foot__social">
               {SOCIALS.map((s) => (
                 <a key={s.name} aria-label={s.name} href="#top" onClick={(e) => e.preventDefault()}>

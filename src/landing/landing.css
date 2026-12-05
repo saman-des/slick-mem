@@ -2314,3 +2314,509 @@
     max-width: 300px;
   }
 }
+
+/* =====================================================================
+   Direction 2 additions
+   ===================================================================== */
+
+/* ---- "Get Slick": one field for a phone number or an email ---- */
+.lp-get-slick {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.lp-hero__get {
+  width: 100%;
+  margin-top: 6px;
+}
+.lp-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 480px);
+  height: 64px;
+  padding: 7px 7px 7px 26px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px var(--hair),
+    0 22px 46px -24px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: box-shadow 220ms var(--ease-out);
+}
+.lp-field:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1.5px rgb(140 185 255 / 0.85),
+    0 22px 54px -20px rgb(44 104 255 / 0.75);
+}
+.lp-field[data-error] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1.5px rgb(255 140 140 / 0.8),
+    0 22px 46px -24px rgb(0 0 0 / 0.9);
+}
+.lp-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 16px/1 var(--font), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.lp-field input::placeholder {
+  color: var(--ink-3);
+}
+.sm.lp .lp-field .sm-btn {
+  flex: none;
+  height: 50px;
+  padding: 0 26px;
+  font-size: 15.5px;
+}
+.lp-field--done {
+  justify-content: center;
+  gap: 12px;
+  padding: 7px 24px 7px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+}
+.lp-field--done i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #6aa6ff, #2459f5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 4px 12px -4px rgb(44 104 255 / 0.9);
+  color: #fff;
+}
+.lp-field__err {
+  color: #ffb1b1;
+  font-size: 13px;
+}
+.lp-get .lp-get-slick {
+  flex: 1 0 100%;
+}
+
+/* ---- Hero cards ---- */
+.lp-float__icon,
+.lp-row__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px var(--hair);
+}
+.lp-row__logo {
+  width: 36px;
+  height: 36px;
+}
+.lp-float__card > .lp-draft__btns {
+  margin-top: 12px;
+}
+
+/* ---- Feature card 1: say it once ---- */
+.lp-say {
+  min-height: 176px;
+}
+.lp-say__facts {
+  display: grid;
+  gap: 7px;
+}
+.lp-say__facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.lp-say__facts li > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lp-say__facts small {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+.lp-say__pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Feature card 2: one memory ---- */
+.lp-mem {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 350px);
+}
+.lp-mem__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+  text-align: left;
+}
+.lp-mem__stack {
+  width: 100%;
+  height: 172px;
+}
+
+/* ---- Feature card 3: the lock screen ---- */
+.lp-lock {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 360px);
+}
+.lp-lock__time {
+  background: linear-gradient(180deg, #fff 30%, rgb(170 200 255 / 0.75) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.lp-lock__date {
+  margin: 4px 0 14px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lp-lock .lp-draft {
+  width: 100%;
+  padding: 16px;
+}
+.lp-think--bare {
+  padding: 9px 2px;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---- Feature card 4: the week ---- */
+.lp-week {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 12px;
+  width: min(100%, 500px);
+  text-align: left;
+}
+.lp-week__lead {
+  display: grid;
+  align-content: end;
+  gap: 2px;
+  padding: 20px;
+  border-radius: 26px;
+  background: radial-gradient(130% 120% at 20% 0%, #6aa6ff 0%, #2d66ff 34%, #1436c4 70%, #0a1f86 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(170 205 255 / 0.4),
+    0 24px 60px -24px rgb(44 104 255 / 0.8);
+}
+.lp-week__lead small {
+  align-self: start;
+  margin-bottom: auto;
+  padding-bottom: 34px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.lp-week__lead b {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.lp-week__lead span {
+  font-size: 14px;
+  opacity: 0.88;
+}
+.lp-week__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lp-week__stats li {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px var(--hair);
+}
+.lp-week__stats b {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.lp-week__stats span {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+/* ---- Control: what runs alone, what always asks ---- */
+.lp-control .lp-compare__side h3 small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lp-control .lp-compare__side li {
+  padding: 10px 0;
+}
+.lp-control .lp-compare__side li > span:first-child {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.lp-control .lp-compare__side li[data-off] > span:first-child {
+  color: var(--ink-3);
+}
+.lp-toggle {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.5),
+    inset 0 0 0 1px var(--hair);
+}
+.lp-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #cfd9ee);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+  opacity: 0.6;
+}
+.lp-toggle[data-on] {
+  background: linear-gradient(180deg, #2459f5, #5a96ff);
+  box-shadow:
+    inset 0 2px 4px rgb(4 16 90 / 0.6),
+    inset 0 0 0 1px rgb(170 205 255 / 0.4),
+    0 0 14px -2px rgb(44 104 255 / 0.8);
+}
+.lp-toggle[data-on]::after {
+  left: 19px;
+  opacity: 1;
+}
+
+/* ---- Packs ---- */
+.lp-asks {
+  margin: -18px 0 34px;
+}
+.lp-asks .lp-marquee__track {
+  animation-duration: 56s;
+}
+.lp-asks__cell {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  margin-right: 12px;
+  padding: 0 20px 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px var(--hair);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.lp-packs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.lp-pack {
+  padding: 20px 20px 22px;
+  text-align: left;
+}
+.lp-pack > * {
+  position: relative;
+}
+.lp-pack__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.lp-pack__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(120% 120% at 30% 12%, #8cb8ff 0%, #3f7dff 40%, #1c46d6 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -6px 10px -4px rgb(6 20 100 / 0.6),
+    0 10px 22px -10px rgb(44 104 255 / 0.9);
+  color: #fff;
+}
+.lp-card.lp-pack h3 {
+  font-size: 17px;
+}
+.lp-card.lp-pack h3 + p {
+  font-size: 14px;
+}
+.lp-cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.lp-cats .lp-src {
+  height: 30px;
+  padding: 0 13px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lp-cats .lp-src--lit {
+  background: linear-gradient(180deg, #5a96ff, #2459f5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  color: #fff;
+}
+
+/* ---- Privacy: the link under the six promises ---- */
+.lp-after {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+.lp-textlink {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.045));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px var(--hair);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: filter 200ms;
+}
+.lp-textlink:hover {
+  filter: brightness(1.25);
+}
+
+/* ---- Pricing: the plan that is not available yet ---- */
+.lp-plan__inner[data-later] {
+  opacity: 0.62;
+}
+.lp-plan__flag--quiet {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
+}
+
+@media (max-width: 1000px) {
+  .lp-packs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .lp-field {
+    height: 58px;
+    padding-left: 20px;
+  }
+  .lp-field input {
+    font-size: 15px;
+  }
+  .sm.lp .lp-field .sm-btn {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 14.5px;
+  }
+  .lp-week {
+    grid-template-columns: 1fr;
+  }
+  .lp-week__lead small {
+    padding-bottom: 10px;
+  }
+  .lp-week__lead b {
+    font-size: 32px;
+  }
+  .lp-week__stats li {
+    padding: 10px 14px;
+  }
+  .lp-week__stats b {
+    font-size: 19px;
+  }
+  .lp-packs {
+    gap: 10px;
+  }
+  .lp-pack {
+    padding: 16px;
+  }
+  .lp-pack__top {
+    margin-bottom: 14px;
+  }
+  .lp-pack__top .lp-src {
+    display: none;
+  }
+  .lp-say__facts small {
+    display: none;
+  }
+  .lp-lock__time {
+    font-size: 38px;
+  }
+}
+
+/* The lock-screen card is shorter than a draft: no room kept for typing. */
+.lp-lock .lp-draft__body {
+  min-height: 0;
+  margin: 10px 0 12px;
+}
+.lp-lock .lp-draft__foot {
+  min-height: 32px;
+}
+.lp-lock__time {
+  font-size: 40px;
+}
+.lp-lock__date {
+  margin-bottom: 12px;
+}

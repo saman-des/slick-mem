@@ -7,6 +7,7 @@ import { Reveal, Words } from "./fx.tsx";
 
 /**
  * "How it works": three steps, each with a small drawing that keeps moving.
+ * Slick speaks first, you decide, you get your time back.
  *
  * The drawings are made here from a few simple pieces (slabs seen from above
  * at an angle), so they stay sharp at any size and match the app's blue.
@@ -92,18 +93,18 @@ function Spark({ path, dur, begin = 0 }: { path: string; dur: number; begin?: nu
   );
 }
 
-/** The placeholder logo, lying flat on a slab. */
+/** Slick's face, lying flat on a slab. */
 function FlatMark() {
   return (
     <g>
-      <circle fill="none" opacity="0.55" r="25" stroke="#fff" strokeWidth="2.6" />
-      <circle fill="#fff" r="13" />
-      <circle cx="25" cy="0" fill="#fff" r="4.6" />
+      <circle fill="#fff" r="22" />
+      <rect fill="#1d4fe8" height="15" rx="3.2" width="6.4" x="-10" y="-7.5" />
+      <rect fill="#1d4fe8" height="15" rx="3.2" width="6.4" x="3.6" y="-7.5" />
     </g>
   );
 }
 
-/* ---- 1. Connect: your apps become layers of one stack ---- */
+/* ---- 1. Slick speaks first: work from your apps, gathered into one brief ---- */
 function ArtConnect() {
   const apps = [
     { icon: siGmail, x: 62, y: 92, to: "M62 92 C 100 96, 120 112, 150 126" },
@@ -141,64 +142,44 @@ function ArtConnect() {
   );
 }
 
-/* ---- 2. Remember: every person is linked to one memory ---- */
-function ArtRemember() {
-  const c = { x: 180, y: 158 };
-  const d = 96;
-  const nodes = [
-    { x: c.x - d, y: c.y - d / 2, photo: "/avatars/jordan.jpg", back: true },
-    { x: c.x + d, y: c.y - d / 2, photo: "/avatars/maya.jpg", back: true },
-    { x: c.x - d, y: c.y + d / 2, photo: "/avatars/lisa.jpg", back: false },
-    { x: c.x + d, y: c.y + d / 2, photo: "/avatars/sam.jpg", back: false },
+/* ---- 3. Time back: the minutes add up, week after week ---- */
+function ArtTime() {
+  const still = useReducedMotion();
+  const bars = [
+    { cx: 84, base: 190, h: 18 },
+    { cx: 132, base: 214, h: 36 },
+    { cx: 180, base: 238, h: 56 },
   ];
-  const floor = 20;
-
-  const node = (n: (typeof nodes)[number], i: number) => (
-    <g key={n.photo} className="lp-bob" style={bob(i * 0.45, 7)}>
-      <Slab a={20} cx={n.x} cy={n.y} t={16} />
-      <clipPath id={`lp-face-${i}`}>
-        <circle cx={n.x} cy={n.y - 34} r="17" />
-      </clipPath>
-      <image
-        clipPath={`url(#lp-face-${i})`}
-        height="34"
-        href={n.photo}
-        preserveAspectRatio="xMidYMid slice"
-        width="34"
-        x={n.x - 17}
-        y={n.y - 51}
-      />
-      <circle cx={n.x} cy={n.y - 34} r="17" stroke="rgb(220 235 255 / 0.75)" strokeWidth="1.5" />
-    </g>
-  );
+  const flow = "M180 172 C 206 150, 232 138, 262 126";
 
   return (
     <svg className="lp-art" fill="none" viewBox="0 0 360 300">
       <Paints />
-      <ellipse cx="180" cy="186" fill="url(#lp-pool)" rx="160" ry="70" />
-      {nodes.map((n, i) => {
-        const path = `M${n.x} ${n.y + floor} L${c.x} ${c.y + floor}`;
-        return (
-          <g key={n.photo}>
-            <path d={path} stroke="rgb(140 170 255 / 0.36)" strokeLinecap="round" strokeWidth="1.2" />
-            <Spark begin={i * 0.55} dur={2.2} path={path} />
-          </g>
-        );
-      })}
-      {nodes.filter((n) => n.back).map((n) => node(n, nodes.indexOf(n)))}
-      <g className="lp-bob lp-glow" style={bob(0.2, 9)}>
-        <Slab a={30} cx={c.x} cy={c.y} t={26} tone="lit">
-          <g transform="scale(0.72)">
-            <FlatMark />
-          </g>
+      <ellipse cx="180" cy="232" fill="url(#lp-pool)" rx="156" ry="56" />
+      <path d={flow} stroke="rgb(140 170 255 / 0.3)" strokeDasharray="3 5" strokeLinecap="round" />
+      <Spark dur={2.4} path={flow} />
+      <g className="lp-bob lp-glow" style={bob(0, 10)}>
+        <Slab a={32} cx={270} cy={120} t={11} tone="lit">
+          <circle fill="none" r="23" stroke="#fff" strokeWidth="3.2" />
+          <line stroke="#fff" strokeLinecap="round" strokeWidth="3.6" x1="0" x2="0" y1="0" y2="-13" />
+          <line stroke="#fff" strokeLinecap="round" strokeWidth="3.2" x1="0" x2="15" y1="0" y2="0">
+            {still ? null : (
+              <animateTransform attributeName="transform" dur="7s" from="0" repeatCount="indefinite" to="360" type="rotate" />
+            )}
+          </line>
+          <circle fill="#fff" r="3" />
         </Slab>
       </g>
-      {nodes.filter((n) => !n.back).map((n) => node(n, nodes.indexOf(n)))}
+      {bars.map((bar, i) => (
+        <g key={bar.cx} className="lp-bob" style={bob(i * 0.4, 4 + i * 2)}>
+          <Slab a={18} cx={bar.cx} cy={bar.base - bar.h} t={bar.h} tone={i === 2 ? "lit" : "wire"} />
+        </g>
+      ))}
     </svg>
   );
 }
 
-/* ---- 3. Approve: drafts wait, one gets your yes ---- */
+/* ---- 2. Decide: things wait ready, one gets your yes ---- */
 function ArtApprove() {
   const lines = (color: string, write = false) =>
     [-26, -13, 0, 13].map((y, i) => (
@@ -246,22 +227,22 @@ function ArtApprove() {
 
 const STEPS = [
   {
-    no: "1. Connect",
-    title: "Connect your apps",
-    text: "Start with two or three: email, chat, calendar. SlickMemory only reads what you allow.",
+    no: "1. Brief",
+    title: "Slick speaks first",
+    text: "Open the app to a brief, not an empty box. What's done, what's next, and what needs you.",
     art: <ArtConnect />,
   },
   {
-    no: "2. Remember",
-    title: "It builds your memory",
-    text: "Promises, dates and replies are gathered into one page per person. Every fact shows where it came from.",
-    art: <ArtRemember />,
+    no: "2. Decide",
+    title: "You decide in one tap",
+    text: "Every card is one decision. Tap to send, pay or book, or skip it. Nothing moves until you do.",
+    art: <ArtApprove />,
   },
   {
-    no: "3. Approve",
-    title: "You say yes, it acts",
-    text: "It drafts the reply, the reminder or the order. You see the exact words before anything goes out.",
-    art: <ArtApprove />,
+    no: "3. Time back",
+    title: "You get your time back",
+    text: "Slick counts the minutes it saves you. Every week you see exactly how much.",
+    art: <ArtTime />,
   },
 ];
 
@@ -270,9 +251,11 @@ export function Steps() {
     <section className="lp-section" id="how">
       <div className="lp-wrap">
         <header className="lp-head">
-          <Words className="lp-h2" text={"From scattered apps\nto one clear memory"} />
+          <Words className="lp-h2" text={"Chat apps wait for a question.\nSlick walks in with the work done."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">Three steps and a few minutes. There is nothing to file, tag or organise yourself.</p>
+            <p className="lp-lede">
+              Every morning Slick tells you what it handled and what needs you. You make the calls. Slick does the rest.
+            </p>
           </Reveal>
         </header>
         <div className="lp-steps">

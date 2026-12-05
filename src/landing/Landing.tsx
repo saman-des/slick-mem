@@ -5,26 +5,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
 import { useLocation } from "react-router";
-import { siWhatsapp } from "simple-icons";
 
 import { Silk } from "../screens/auth/art.tsx";
 import "../screens/auth/auth.css";
 import { LogoMark, Wordmark } from "../screens/auth/parts.tsx";
-import { draft, people } from "../screens/home/data.ts";
 import "../screens/home/home.css";
-import { HomeD } from "../screens/home/HomeD.tsx";
+import { HomeBrief } from "../screens/home/HomeBrief.tsx";
 import { Glass } from "../screens/home/icons.tsx";
-import { Disc, Press, Tag } from "../screens/home/parts.tsx";
+import { Press } from "../screens/home/parts.tsx";
 import { Bento } from "./Bento.tsx";
 import { APPS, Logo } from "./brands.tsx";
-import { Download, Faq, Footer, Pricing } from "./Close.tsx";
+import { Download, Footer, Pricing } from "./Close.tsx";
 import { Device } from "./Device.tsx";
 import { EASE, GoContext, Reveal, Words, useGo, useLenis, usePhase, useTyped } from "./fx.tsx";
 import "./landing.css";
-import { Compare, Integrations, Promises } from "./More.tsx";
+import { Control, Packs, Promises } from "./More.tsx";
 import { Showcase } from "./Showcase.tsx";
 import { Steps } from "./Steps.tsx";
-import { WaitlistProvider, useWaitlist } from "./Waitlist.tsx";
+import { GetSlick } from "./Waitlist.tsx";
 
 /**
  * The SlickMemory landing page (a website, not an app screen).
@@ -39,9 +37,9 @@ import { WaitlistProvider, useWaitlist } from "./Waitlist.tsx";
 const LINKS = [
   ["how", "How it works"],
   ["features", "Features"],
-  ["apps", "Apps"],
+  ["packs", "Packs"],
   ["pricing", "Pricing"],
-  ["faq", "FAQ"],
+  ["privacy", "Privacy"],
 ] as const;
 
 /** The top bar. Also used on the Privacy, Terms and Security pages. */
@@ -95,7 +93,7 @@ export function Nav() {
           ))}
         </nav>
         <Press className="sm-btn sm-btn--primary lp-btn-sm" onPress={() => go("download")}>
-          Download app
+          Get the app
         </Press>
       </div>
     </header>
@@ -104,7 +102,7 @@ export function Nav() {
 
 /* ---- Hero ---- */
 
-const QUESTIONS = ["What did I promise Jordan?", "When is Maya's birthday?", "Who am I waiting on this week?"];
+const QUESTIONS = ["Plan Mom's 60th under $500", "Why did my electric bill go up?", "Find a time for the dentist"];
 const QUESTION_TIMES = QUESTIONS.map(() => 3600);
 
 function AskCard() {
@@ -126,16 +124,12 @@ function AskCard() {
 }
 
 function Hero() {
-  const go = useGo();
-  const joinWaitlist = useWaitlist();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const skyY = useTransform(scrollYProgress, [0, 1], [0, 160]);
   const phoneY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const nearY = useTransform(scrollYProgress, [0, 1], [0, -190]);
   const farY = useTransform(scrollYProgress, [0, 1], [0, -110]);
-  const jordan = people[0];
-  const maya = people[1];
 
   const rise = (delay: number) => ({
     initial: { opacity: 0, y: 26, filter: "blur(10px)" },
@@ -159,23 +153,18 @@ function Hero() {
       <div className="lp-wrap lp-hero__copy">
         <motion.p className="lp-chip" {...rise(0.05)}>
           <Glass name="assistant" size={16} />
-          An assistant that asks before it acts
+          Your personal secretary
         </motion.p>
-        <Words now as="h1" className="lp-h1" delay={0.15} text={"One memory for\neveryone you know"} />
+        <Words now as="h1" className="lp-h1" delay={0.15} text={"Ask for anything.\nSlick gets it ready."} />
         <motion.p className="lp-lede" {...rise(0.55)}>
-          SlickMemory reads the apps you already use, remembers who said what and what you promised, and drafts the
-          next step. Nothing goes out until you approve it.
+          Slick remembers your life and does the legwork across your apps. Nothing goes out, gets paid or gets booked
+          until you say yes.
         </motion.p>
-        <motion.div className="lp-hero__cta" {...rise(0.7)}>
-          <Press className="sm-btn sm-btn--primary" onPress={joinWaitlist}>
-            Join the waitlist
-          </Press>
-          <Press className="sm-btn sm-btn--dark" onPress={() => go("how")}>
-            See how it works
-          </Press>
+        <motion.div className="lp-hero__get" {...rise(0.7)}>
+          <GetSlick />
         </motion.div>
         <motion.p className="lp-hero__note" {...rise(0.8)}>
-          Free to start. iPhone and Android.
+          Free to start. Your memory stays on your phone, and we never sell it.
         </motion.p>
       </div>
 
@@ -189,7 +178,7 @@ function Hero() {
         <motion.div className="lp-stage__phone" style={{ y: phoneY }}>
           <motion.div animate={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 140 }} transition={{ duration: 1.3, delay: 0.45, ease: EASE }}>
             <Device className="lp-phone--hero">
-              <HomeD />
+              <HomeBrief />
             </Device>
           </motion.div>
         </motion.div>
@@ -200,17 +189,18 @@ function Hero() {
           <motion.div {...pop(1.0)}>
             <div className="lp-float__card sm-glass lp-drift">
               <div className="lp-float__row">
-                <Disc initials={jordan.initials} name={jordan.name} photo={jordan.photo} size={42} tone={jordan.tone} />
+                <span className="lp-float__icon">
+                  <Glass name="money" size={22} />
+                </span>
                 <span className="lp-row__text">
-                  <b>
-                    {jordan.name} <Tag kind="promise" />
-                  </b>
-                  <span>{jordan.reason}</span>
+                  <b>Pay rent, $1,200</b>
+                  <span>Due Friday · Chase ••4471</span>
                 </span>
               </div>
-              <p className="lp-float__src">
-                <Logo color="brand" icon={siWhatsapp} size={12} /> From WhatsApp, Tuesday
-              </p>
+              <div className="lp-draft__btns">
+                <span className="lp-mini lp-mini--primary">Approve</span>
+                <span className="lp-mini">Not yet</span>
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -219,11 +209,11 @@ function Hero() {
           <motion.div {...pop(1.15)}>
             <div className="lp-float__card sm-glass lp-drift" style={{ animationDelay: "-2s" }}>
               <p className="lp-float__top">
-                <Glass name="mail" size={18} /> Draft to {draft.to}
+                <Glass name="mail" size={18} /> Reply draft · JT
               </p>
-              <p className="lp-float__quote">Hi, I'd like to renew the lease for another 12 months at the current rate.</p>
+              <p className="lp-float__quote">Hey JT, deck attached. Happy to walk through it Friday.</p>
               <div className="lp-draft__btns">
-                <span className="lp-mini lp-mini--primary">Approve</span>
+                <span className="lp-mini lp-mini--primary">Send</span>
                 <span className="lp-mini">Edit</span>
               </div>
             </div>
@@ -242,12 +232,12 @@ function Hero() {
           <motion.div {...pop(1.45)}>
             <div className="lp-float__card sm-glass lp-drift" style={{ animationDelay: "-1s" }}>
               <div className="lp-float__row">
-                <Disc initials={maya.initials} name={maya.name} photo={maya.photo} size={42} tone={maya.tone} />
+                <span className="lp-float__icon">
+                  <Glass name="phone" size={22} />
+                </span>
                 <span className="lp-row__text">
-                  <b>
-                    {maya.name} <Tag kind="date" />
-                  </b>
-                  <span>Birthday in 9 days</span>
+                  <b>Blocked a spam call</b>
+                  <span>+1 415 •• 0192 · just now</span>
                 </span>
               </div>
             </div>
@@ -264,7 +254,7 @@ function AppsStrip() {
   return (
     <section className="lp-strip">
       <Reveal>
-        <p>Works with the apps you already use</p>
+        <p>Works across the apps you already use</p>
       </Reveal>
       <div aria-hidden="true" className="lp-marquee">
         <div className="lp-marquee__track">
@@ -293,7 +283,7 @@ export function Landing() {
   }, []);
 
   useEffect(() => {
-    document.title = "SlickMemory: one memory for everyone you know";
+    document.title = "SlickMemory: your personal secretary";
   }, []);
 
   // Arriving from another page with a section in the address (for example /#pricing): go there.
@@ -316,7 +306,6 @@ export function Landing() {
     <MotionConfig reducedMotion="user">
       <GoContext.Provider value={go}>
         <div className="sm lp">
-          <WaitlistProvider>
           <Nav />
           <main>
             <Hero />
@@ -324,15 +313,13 @@ export function Landing() {
             <Steps />
             <Bento />
             <Showcase />
-            <Compare />
-            <Integrations />
+            <Control />
+            <Packs />
             <Pricing />
             <Promises />
-            <Faq />
             <Download />
           </main>
           <Footer />
-          </WaitlistProvider>
         </div>
       </GoContext.Provider>
     </MotionConfig>
