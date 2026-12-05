@@ -434,3 +434,33 @@
     0 24px 60px -12px rgb(44 104 255 / 0.9);
   color: #1d4fe8;
 }
+
+/* ---- Phone number field: the country code sits inside the field, on the left ---- */
+.onb-phone {
+  position: relative;
+}
+.onb-code {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 56px;
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.sm .onb-phone .onb-input {
+  padding-left: 72px;
+  font-variant-numeric: tabular-nums;
+}
+.onb-hint {
+  margin-top: 10px;
+  padding-left: 4px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}

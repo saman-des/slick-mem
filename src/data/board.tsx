@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 
 import { Auth } from "../screens/auth/Auth.tsx";
 import { Code } from "../screens/auth/Code.tsx";
-import { ForgotPassword, NewPassword, PasswordUpdated } from "../screens/auth/Reset.tsx";
 import { Splash } from "../screens/auth/Splash.tsx";
 import { Welcome } from "../screens/auth/Welcome.tsx";
 import { HomeA } from "../screens/home/HomeA.tsx";
 import { HomeB } from "../screens/home/HomeB.tsx";
 import { HomeC } from "../screens/home/HomeC.tsx";
+import { HomeBrief } from "../screens/home/HomeBrief.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
-import { SetupApps, SetupBuilding, SetupNotify, SetupPromise, SetupSpace } from "../screens/setup/Setup.tsx";
+import { SetupApps, SetupBuilding, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
 export interface BoardScreen {
   /** Unique across the whole board. */
@@ -43,28 +43,29 @@ export const sections: BoardSection[] = [
       { id: "splash", title: "Splash", element: <Splash /> },
       { id: "welcome", title: "Welcome", element: <Welcome /> },
       { id: "sign-up", title: "Sign up", element: <Auth mode="signup" /> },
-      { id: "email-code", title: "Email code", element: <Code /> },
+      { id: "text-code", title: "Text code", element: <Code /> },
       { id: "log-in", title: "Log in", element: <Auth mode="login" /> },
-      { id: "forgot-password", title: "Forgot password", element: <ForgotPassword /> },
-      { id: "reset-code", title: "Reset code", element: <Code flow="reset" /> },
-      { id: "new-password", title: "New password", element: <NewPassword /> },
-      { id: "password-updated", title: "Password updated", element: <PasswordUpdated /> },
+      { id: "login-code", title: "Log in code", element: <Code flow="login" /> },
     ],
   },
   {
     id: "first-time-setup",
     title: "First-time setup",
     screens: [
-      { id: "setup-space", title: "1 · Choose a space", element: <SetupSpace /> },
-      { id: "setup-promise", title: "2 · The promise", element: <SetupPromise /> },
-      { id: "setup-apps", title: "3 · Connect apps", element: <SetupApps /> },
-      { id: "setup-building", title: "4 · Building memory", element: <SetupBuilding /> },
-      { id: "setup-notify", title: "5 · Notifications", element: <SetupNotify /> },
+      { id: "setup-promise", title: "1 · The promise", element: <SetupPromise /> },
+      { id: "setup-apps", title: "2 · Connect apps", element: <SetupApps /> },
+      { id: "setup-building", title: "3 · Building memory", element: <SetupBuilding /> },
+      { id: "setup-notify", title: "4 · Notifications", element: <SetupNotify /> },
     ],
   },
   {
+    id: "home-brief-section",
+    title: "Home · the Brief",
+    screens: [{ id: "home-brief", title: "Brief", element: <HomeBrief /> }],
+  },
+  {
     id: "home-explorations",
-    title: "Home · four directions",
+    title: "Home · earlier directions",
     screens: [
       { id: "home-a", title: "A · Horizon", element: <HomeA /> },
       { id: "home-b", title: "B · Halo", element: <HomeB /> },
@@ -78,15 +79,11 @@ export const sections: BoardSection[] = [
 export const links: BoardLink[] = [
   { from: "splash", to: "welcome" },
   { from: "welcome", to: "sign-up" },
-  { from: "sign-up", to: "email-code" },
-  { from: "log-in", to: "forgot-password" },
-  { from: "forgot-password", to: "reset-code" },
-  { from: "reset-code", to: "new-password" },
-  { from: "new-password", to: "password-updated" },
-  { from: "setup-space", to: "setup-promise" },
+  { from: "sign-up", to: "text-code" },
+  { from: "log-in", to: "login-code" },
   { from: "setup-promise", to: "setup-apps" },
   { from: "setup-apps", to: "setup-building" },
   { from: "setup-building", to: "setup-notify" },
   { from: "getting-in", to: "first-time-setup", label: "after sign-up" },
-  { from: "first-time-setup", to: "home-explorations" },
+  { from: "first-time-setup", to: "home-brief-section" },
 ];

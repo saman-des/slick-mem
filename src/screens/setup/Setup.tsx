@@ -19,20 +19,19 @@ import { Disc, Press } from "../home/parts.tsx";
 import "./setup.css";
 
 /**
- * First-time setup: the five screens between "account created" and Home.
+ * First-time setup: the four screens between "account created" and Home.
  *
- *   1. SetupSpace     Personal, Work or both
- *   2. SetupPromise   the rules the assistant works by
- *   3. SetupApps      connect the first few apps
- *   4. SetupBuilding  the wait while the memory is built
- *   5. SetupNotify    allow notifications
+ *   1. SetupPromise   the promise about your data
+ *   2. SetupApps      connect the first few apps
+ *   3. SetupBuilding  the wait while the memory is built
+ *   4. SetupNotify    allow notifications
  *
- * Every screen has the same top row (back, five progress marks, skip) and one
+ * Every screen has the same top row (back, four progress marks, skip) and one
  * main button at the bottom, so the next step is always in the same place.
  */
 
-const STEPS = ["setup-space", "setup-promise", "setup-apps", "setup-building", "setup-notify"] as const;
-const AFTER = "home-a";
+const STEPS = ["setup-promise", "setup-apps", "setup-building", "setup-notify"] as const;
+const AFTER = "home-brief";
 
 function Shell({
   step,
@@ -41,7 +40,7 @@ function Shell({
   children,
   footer,
 }: {
-  /** 1 to 5. */
+  /** 1 to 4. */
   step: number;
   /** Where the back arrow goes. */
   back: string;
@@ -84,73 +83,13 @@ function Shell({
   );
 }
 
-/* ---- 1. Personal, Work or both ---- */
-
-type SpaceChoice = "personal" | "work" | "both";
-
-const CHOICES: { id: SpaceChoice; title: string; text: string; icons: GlassName[] }[] = [
-  { id: "personal", title: "Personal", text: "Family, friends, home and money.", icons: ["people"] },
-  { id: "work", title: "Work", text: "Clients, your team, the company.", icons: ["team"] },
-  { id: "both", title: "Both", text: "Two spaces, always kept apart.", icons: ["people", "team"] },
-];
-
-export function SetupSpace() {
-  const nav = useBoardNav();
-  const [choice, setChoice] = useState<SpaceChoice>("personal");
-
-  return (
-    <Shell
-      back="email-code"
-      footer={
-        <>
-          <p className="set-note">
-            <Glass name="eyeOff" size={16} tone="dim" />
-            Your team never sees your Personal space.
-          </p>
-          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-promise")}>
-            Continue
-          </Press>
-        </>
-      }
-      step={1}
-    >
-      <h1 className="onb-title mt-7">How will you use SlickMemory?</h1>
-      <p className="onb-lede">Pick one to start. You can add the other any time.</p>
-
-      <div aria-label="Space" className="set-choices" role="group">
-        {CHOICES.map((c) => (
-          <Press
-            key={c.id}
-            aria-pressed={choice === c.id}
-            className="set-choice"
-            data-on={choice === c.id || undefined}
-            onPress={() => setChoice(c.id)}
-          >
-            <span className="set-choice__icon" data-pair={c.icons.length > 1 || undefined}>
-              {c.icons.map((name) => (
-                <Glass key={name} name={name} size={c.icons.length > 1 ? 21 : 26} tone={choice === c.id ? "mono" : "brand"} />
-              ))}
-            </span>
-            <span className="set-choice__text">
-              <b>{c.title}</b>
-              <span>{c.text}</span>
-            </span>
-            <i aria-hidden="true" className="set-radio">
-              <Check className="size-3.5" strokeWidth={3.4} />
-            </i>
-          </Press>
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
 /* ---- 2. The promise ---- */
 
 const PROMISES: { icon: GlassName; title: string; text: string }[] = [
-  { icon: "approvals", title: "You approve every action", text: "You see the exact words, amount or order first." },
-  { icon: "eye", title: "Every fact shows its source", text: "Tap any detail to see where it came from." },
-  { icon: "people", title: "Personal stays personal", text: "Your team never sees your Personal space." },
+  { icon: "lock", title: "Memory lives on this phone", text: "Encrypted. Not on our servers." },
+  { icon: "key", title: "Only you hold the key", text: "Backups we can't read." },
+  { icon: "eyeOff", title: "Never sold, never trained on", text: "Your data isn't ours." },
+  { icon: "approvals", title: "Nothing happens without your OK", text: "Money, messages and bookings wait for you." },
 ];
 
 export function SetupPromise() {
@@ -158,7 +97,7 @@ export function SetupPromise() {
 
   return (
     <Shell
-      back="setup-space"
+      back="text-code"
       footer={
         <>
           <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-apps")}>
@@ -167,7 +106,7 @@ export function SetupPromise() {
           <Press className="sm-link set-quiet">Read the privacy policy</Press>
         </>
       }
-      step={2}
+      step={1}
     >
       <div aria-hidden="true" className="set-seal">
         <svg className="absolute inset-0" fill="none" height="176" viewBox="0 0 342 176" width="342">
@@ -182,8 +121,8 @@ export function SetupPromise() {
         </span>
       </div>
 
-      <h1 className="onb-title">Nothing happens without your yes</h1>
-      <p className="onb-lede">Before you connect anything, here is how SlickMemory works.</p>
+      <h1 className="onb-title">Your life stays yours</h1>
+      <p className="onb-lede">One promise before we start.</p>
 
       <ul className="set-promises">
         {PROMISES.map((p) => (
@@ -240,10 +179,10 @@ export function SetupApps() {
           </Press>
         </>
       }
-      step={3}
+      step={2}
     >
-      <h1 className="onb-title mt-7">Connect your first apps</h1>
-      <p className="onb-lede">Two or three is enough to start. SlickMemory only reads what you allow.</p>
+      <h1 className="onb-title mt-7">Pick what Slick can learn from</h1>
+      <p className="onb-lede">Two or three is enough to start. You can change it anytime.</p>
 
       <ul className="set-apps">
         {APPS.map((app) => {
@@ -348,13 +287,16 @@ export function SetupBuilding() {
       }
       footer={
         <>
-          <p className="set-note">You can keep going. It finishes in the background.</p>
+          <p className="set-note">
+            <Glass name="lock" size={16} tone="dim" />
+            Nothing leaves this phone.
+          </p>
           <Press className={`sm-btn ${done ? "sm-btn--primary" : "sm-btn--dark"}`} onPress={() => nav.go("setup-notify")}>
-            {done ? "See who needs you" : "Continue"}
+            Continue
           </Press>
         </>
       }
-      step={4}
+      step={3}
     >
       <div className="set-orbit-space" />
 
@@ -387,9 +329,9 @@ export function SetupBuilding() {
 /* ---- 5. Notifications ---- */
 
 const NUDGES = [
-  { title: "Jordan is waiting", text: "You promised the trip photos by tonight.", when: "now" },
-  { title: "Draft ready to approve", text: "Reply to Parkview Apts about the lease.", when: "9:02" },
-  { title: "Maya's birthday in 9 days", text: "She mentioned a cookbook.", when: "Mon" },
+  { title: "Rent is due Friday", text: "Pay $1,200 now?", when: "now" },
+  { title: "Reply ready for JT", text: "Send the Q4 deck? Tap to approve.", when: "9:02" },
+  { title: "Your 10K, week 4", text: "Rain Saturday. Run Sunday instead?", when: "Mon" },
 ];
 
 export function SetupNotify() {
@@ -401,14 +343,14 @@ export function SetupNotify() {
       footer={
         <>
           <Press className="sm-btn sm-btn--primary" onPress={() => nav.go(AFTER)}>
-            Turn on notifications
+            Allow notifications
           </Press>
           <Press className="sm-link set-quiet" onPress={() => nav.go(AFTER)}>
             Not now
           </Press>
         </>
       }
-      step={5}
+      step={4}
     >
       <div aria-hidden="true" className="set-nudges">
         {NUDGES.map((n, i) => (
@@ -423,9 +365,9 @@ export function SetupNotify() {
         ))}
       </div>
 
-      <h1 className="onb-title">Know the moment someone needs you</h1>
+      <h1 className="onb-title">Let Slick tap you on the shoulder</h1>
       <p className="onb-lede">
-        A nudge when a promise is due, a draft is ready or a date is coming up. Nothing else.
+        Only when something needs you: a bill due, a reply to approve, a check-in on a goal. Never ads.
       </p>
     </Shell>
   );

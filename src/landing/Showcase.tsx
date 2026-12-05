@@ -33,12 +33,12 @@ const ITEMS: { title: string; text: string; screen: ReactNode }[] = [
   },
   {
     title: "Sign in your way",
-    text: "Apple, Google, email or a passkey. Setting up takes about a minute.",
+    text: "Apple, Google or your phone number. No password to remember.",
     screen: <Auth mode="signup" />,
   },
   {
     title: "Checked before you are in",
-    text: "A short code sent to your email confirms it is really you.",
+    text: "A short code sent by text confirms it is really you.",
     screen: <Code />,
   },
 ];

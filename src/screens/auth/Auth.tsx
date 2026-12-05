@@ -6,7 +6,6 @@ import { Input, Label, TextField } from "@heroui/react";
 import { useBoardNav } from "../../board/nav.tsx";
 import { PhoneFrame } from "../../components/PhoneFrame.tsx";
 import "../home/home.css";
-import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import { SilkStill } from "./art.tsx";
 import "./auth.css";
@@ -17,17 +16,15 @@ type Mode = "signup" | "login";
 const COPY = {
   signup: {
     title: "Create your account",
-    lede: "It takes about a minute.",
-    action: "Create account",
-    passwordHint: "At least 8 characters",
+    lede: "No password and no forms. Just your number.",
+    next: "text-code",
     swapLead: "Already have an account?",
     swapAction: "Log in",
   },
   login: {
     title: "Welcome back",
-    lede: "Log in to pick up where you left off.",
-    action: "Log in",
-    passwordHint: "Your password",
+    lede: "Log in the same way you signed up.",
+    next: "login-code",
     swapLead: "New to SlickMemory?",
     swapAction: "Create an account",
   },
@@ -35,17 +32,15 @@ const COPY = {
 
 /**
  * Sign up and Log in. One layout, two wordings: Apple or Google for speed,
- * otherwise email and password. Signing up continues to the email code screen
- * to confirm the address; logging in goes straight in.
+ * otherwise a phone number. There is no password anywhere: the next screen
+ * asks for a code sent by text.
  */
 export function Auth({ mode: initial }: { mode: Mode }) {
   const nav = useBoardNav();
   const [mode, setMode] = useState<Mode>(initial);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [shown, setShown] = useState(false);
+  const [phone, setPhone] = useState("");
   const copy = COPY[mode];
-  const ready = /\S+@\S+\.\S+/.test(email) && password.length >= (mode === "signup" ? 8 : 1);
+  const ready = phone.replace(/\D/g, "").length >= 7;
 
   const swap = () => {
     const next = mode === "signup" ? "login" : "signup";
@@ -86,56 +81,19 @@ export function Auth({ mode: initial }: { mode: Mode }) {
           </Press>
         </div>
 
-        <Divider>or with your email</Divider>
+        <Divider>or with your phone number</Divider>
 
-        <div className="flex flex-col gap-4">
-          <TextField className="onb-field" name="email" type="email" value={email} onChange={setEmail}>
-            <Label className="onb-label">Email</Label>
-            <Input autoComplete="email" className="onb-input" inputMode="email" placeholder="you@example.com" />
-          </TextField>
+        <TextField className="onb-field onb-phone" name="phone" type="tel" value={phone} onChange={setPhone}>
+          <Label className="onb-label">Phone number</Label>
+          <span aria-hidden="true" className="onb-code">
+            +1
+          </span>
+          <Input autoComplete="tel-national" className="onb-input" inputMode="tel" placeholder="(415) 555-0134" />
+        </TextField>
+        <p className="onb-hint">We&apos;ll text you a 6-digit code.</p>
 
-          <TextField
-            className="onb-field onb-pass"
-            name="password"
-            type={shown ? "text" : "password"}
-            value={password}
-            onChange={setPassword}
-          >
-            <Label className="onb-label">Password</Label>
-            <Input
-              autoComplete={mode === "signup" ? "new-password" : "current-password"}
-              className="onb-input"
-              placeholder={copy.passwordHint}
-              style={{ paddingRight: 56 }}
-            />
-            <Press
-              isIconOnly
-              aria-label={shown ? "Hide password" : "Show password"}
-              className="onb-eye"
-              onPress={() => setShown((v) => !v)}
-            >
-              <Glass name={shown ? "eyeOff" : "eye"} size={22} tone="dim" />
-            </Press>
-          </TextField>
-        </div>
-
-        {mode === "login" ? (
-          <Press className="sm-link onb-forgot" onPress={() => nav.go("forgot-password")}>
-            Forgot password?
-          </Press>
-        ) : null}
-
-        <Press
-          className={`sm-btn sm-btn--primary ${mode === "login" ? "mt-2" : "mt-5"}`}
-          isDisabled={!ready}
-          onPress={() => nav.go(mode === "signup" ? "email-code" : "home-a")}
-        >
-          {copy.action}
-        </Press>
-
-        <Press className="sm-link onb-passkey mt-3">
-          <Glass name="key" size={22} />
-          Use a passkey instead
+        <Press className="sm-btn sm-btn--primary mt-5" isDisabled={!ready} onPress={() => nav.go(copy.next)}>
+          Continue
         </Press>
 
         <p className="onb-swap">

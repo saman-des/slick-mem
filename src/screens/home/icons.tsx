@@ -9,9 +9,13 @@ import {
   IconEnvelope,
   IconEye,
   IconEyeClosed,
+  IconFlag,
   IconHouse,
+  IconLock,
   IconMagnifier,
+  IconPhone,
   IconSparkle,
+  IconSquareGrid,
   IconTeam,
   IconThinkingHead,
   IconUser,
@@ -67,6 +71,10 @@ const NUCLEO = {
   mail: IconEnvelope,
   eye: IconEye,
   eyeOff: IconEyeClosed,
+  packs: IconSquareGrid,
+  goals: IconFlag,
+  phone: IconPhone,
+  lock: IconLock,
 } satisfies Record<string, NucleoIcon>;
 
 export type GlassName = keyof typeof NUCLEO | "mic" | "add" | "key";
