@@ -33,7 +33,7 @@ import {
  * same two-layer language, using the same variables.
  */
 
-export type Tone = "brand" | "mono" | "ink" | "dim";
+export type Tone = "brand" | "tint" | "mono" | "ink" | "dim";
 
 const vars = (back1: string, back2: string, front1: string, front2: string, light = "#ffffff") =>
   ({
@@ -47,6 +47,8 @@ const vars = (back1: string, back2: string, front1: string, front2: string, ligh
 const TONES: Record<Tone, CSSProperties> = {
   /** On dark surfaces: blue back, bright frosted front. */
   brand: vars("#a6caff", "#2c68ff", "#ffffffe0", "#dce8ff94"),
+  /** The open tab: mostly white, with a soft wash of the brand blue in the back layer. */
+  tint: vars("#c4d9ff", "#5f8fffd9", "#fffffff5", "#e3edffb8"),
   /** On blue surfaces (orb, primary button): white on white. */
   mono: vars("#ffffffb0", "#ffffff6b", "#fffffff5", "#ffffffb8"),
   /** On white surfaces: navy. */

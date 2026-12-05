@@ -97,7 +97,7 @@ export function HomeBrief() {
       className="n-tab"
       onPress={() => setTab(t.id)}
     >
-      <Glass name={t.icon} size={24} tone={tab === t.id ? "mono" : "dim"} />
+      <Glass name={t.icon} size={24} tone={tab === t.id ? "tint" : "dim"} />
       <span className="n-tab__label">{t.label}</span>
     </Press>
   );
