@@ -63,7 +63,11 @@ export const sections: BoardSection[] = [
   {
     id: "home-brief-section",
     title: "Home · the Brief",
-    screens: [{ id: "home-brief", title: "The Brief", element: <HomeBrief /> }],
+    screens: [
+      { id: "home-brief", title: "Nav A · Lit pill", element: <HomeBrief nav="a" /> },
+      { id: "home-brief-nav-b", title: "Nav B · Label pill", element: <HomeBrief nav="b" /> },
+      { id: "home-brief-nav-c", title: "Nav C · Raised orb", element: <HomeBrief nav="c" /> },
+    ],
   },
   {
     id: "home-explorations",

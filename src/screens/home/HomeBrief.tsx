@@ -76,7 +76,16 @@ export const TABS: { id: string; label: string; icon: GlassName }[] = [
   { id: "goals", label: "Goals", icon: "goals" },
 ];
 
-export function HomeBrief() {
+/**
+ * Three takes on the bottom bar, all with the same layout: two tabs, Slick in
+ * the middle, two tabs.
+ *   a  Lit pill     the open tab sits on a lighter pill, label under the icon
+ *   b  Label pill   only the open tab shows its name, beside the icon
+ *   c  Raised orb   no pill; a small light marks the open tab and Slick lifts out
+ */
+export type BriefNav = "a" | "b" | "c";
+
+export function HomeBrief({ nav = "a" }: { nav?: BriefNav }) {
   const [tab, setTab] = useState("brief");
   /** How many decisions have been made, and how many of those were a yes. */
   const [made, setMade] = useState(0);
@@ -90,9 +99,15 @@ export function HomeBrief() {
   };
 
   const tabButton = (t: (typeof TABS)[number]) => (
-    <Press key={t.id} aria-current={tab === t.id ? "page" : undefined} className="sm-tab" onPress={() => setTab(t.id)}>
-      <Glass name={t.icon} size={34} tone={tab === t.id ? "brand" : "dim"} />
-      <span className="sm-tab__label">{t.label}</span>
+    <Press
+      key={t.id}
+      aria-current={tab === t.id ? "page" : undefined}
+      aria-label={t.label}
+      className="n-tab"
+      onPress={() => setTab(t.id)}
+    >
+      <Glass name={t.icon} size={24} tone={tab !== t.id ? "dim" : nav === "c" ? "brand" : "mono"} />
+      <span className="n-tab__label">{t.label}</span>
     </Press>
   );
 
@@ -108,12 +123,12 @@ export function HomeBrief() {
       className="sm home-a brief"
       floating={
         <div className="sm-dock">
-          <nav aria-label="Main" className="a-bar">
-            {TABS.slice(0, 2).map(tabButton)}
-            <Press isIconOnly aria-label="Ask or tell Slick" className="sm-orb">
-              <Glass name="assistant" size={38} tone="mono" />
+          <nav aria-label="Main" className="n-bar" data-nav={nav}>
+            <div className="n-side">{TABS.slice(0, 2).map(tabButton)}</div>
+            <Press isIconOnly aria-label="Ask or tell Slick" className="sm-orb n-orb">
+              <Glass name="assistant" size={28} tone="mono" />
             </Press>
-            {TABS.slice(2).map(tabButton)}
+            <div className="n-side">{TABS.slice(2).map(tabButton)}</div>
           </nav>
         </div>
       }

@@ -216,27 +216,134 @@
   }
 }
 
-/* The tab bar runs the full width of the phone, with roomier tabs. */
-.brief .sm-dock {
-  padding-right: 12px;
-  padding-left: 12px;
-}
-.brief .a-bar {
+/* =====================================================================
+   The bottom bar, three versions (data-nav on .n-bar).
+
+   Shared measurements, so every version lines up the same way:
+     bar      full width, 16px from the phone's sides, 66px tall
+     inset    6px between the bar's edge and what sits inside it
+     tabs     four equal tabs, 54px tall, 24px icons
+     Slick    54px, the same height as the tabs, dead centre
+   ===================================================================== */
+.n-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
-  height: 74px;
-  padding: 0 8px;
-  gap: 0;
+  height: 66px;
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(40 44 58 / 0.82) 0%, rgb(13 15 22 / 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    0 18px 36px -14px rgb(0 0 0 / 0.95);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
-.sm.brief .sm-tab {
+.n-side {
+  display: flex;
   flex: 1 1 0;
   min-width: 0;
-  height: 62px;
-  gap: 4px;
-  font-size: 11.5px;
+  gap: 2px;
 }
-.sm.brief .sm-orb {
-  width: 64px;
-  min-width: 64px;
-  height: 64px;
-  margin: 0 4px;
+.sm .n-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font: 600 10.5px/1 var(--font), system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  transition: color 200ms, background 200ms, flex-grow 260ms var(--ease-out);
+}
+.sm .n-tab[aria-current="page"] {
+  color: #fff;
+}
+.sm .n-orb {
+  flex: none;
+  width: 54px;
+  min-width: 54px;
+  height: 54px;
+  margin: 0 6px;
+  transform: none;
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.7),
+    inset 0 -8px 12px rgb(4 16 80 / 0.55),
+    0 0 0 1px color-mix(in oklab, var(--blue-hi) 40%, transparent),
+    0 6px 18px -4px color-mix(in oklab, var(--blue) 80%, transparent);
+}
+.sm .n-orb[data-pressed="true"] {
+  transform: scale(0.94);
+}
+
+/* A · Lit pill: the open tab sits on a lighter pill. */
+.n-bar[data-nav="a"] .n-tab[aria-current="page"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.15) 0%, rgb(255 255 255 / 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+/* B · Label pill: icons only; the open tab grows and shows its name. */
+.n-bar[data-nav="b"] .n-tab {
+  flex: 1 1 0;
+  flex-direction: row;
+  gap: 7px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.n-bar[data-nav="b"] .n-tab .n-tab__label {
+  display: none;
+}
+.n-bar[data-nav="b"] .n-tab[aria-current="page"] {
+  flex: 1.8 1 0;
+  background: linear-gradient(180deg, rgb(120 160 255 / 0.3) 0%, rgb(70 110 255 / 0.14) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(190 215 255 / 0.3),
+    inset 0 0 0 1px rgb(150 185 255 / 0.1);
+}
+.n-bar[data-nav="b"] .n-tab[aria-current="page"] .n-tab__label {
+  display: block;
+}
+
+/* C · Raised orb: no pill. A small light marks the open tab, and Slick lifts out of the bar. */
+.n-bar[data-nav="c"] .n-tab[aria-current="page"]::before {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--blue-hi);
+  box-shadow: 0 0 10px 1px color-mix(in oklab, var(--blue) 90%, transparent);
+  content: "";
+}
+.n-bar[data-nav="c"] .n-tab {
+  position: static;
+}
+.n-bar[data-nav="c"] .n-side {
+  position: relative;
+}
+.sm .n-bar[data-nav="c"] .n-orb {
+  width: 62px;
+  min-width: 62px;
+  height: 62px;
+  margin: 0 8px;
+  transform: translateY(-14px);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.7),
+    inset 0 -9px 14px rgb(4 16 80 / 0.55),
+    0 0 0 6px #06070c,
+    0 12px 26px -4px color-mix(in oklab, var(--blue) 85%, transparent),
+    0 0 40px 0 color-mix(in oklab, var(--blue) 35%, transparent);
+}
+.sm .n-bar[data-nav="c"] .n-orb[data-pressed="true"] {
+  transform: translateY(-14px) scale(0.94);
 }
