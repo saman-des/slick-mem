@@ -21,7 +21,7 @@ import { Disc, Press, SectionHead } from "./parts.tsx";
  * It uses the Horizon look from Home A. Sample content only.
  */
 
-interface Decision {
+export interface Decision {
   icon: GlassName;
   where: string;
   ask: string;
@@ -34,7 +34,7 @@ interface Decision {
   yes: string;
 }
 
-const DECISIONS: Decision[] = [
+export const DECISIONS: Decision[] = [
   {
     icon: "mail",
     where: "Reply draft · JT, work email",
@@ -64,12 +64,12 @@ const DECISIONS: Decision[] = [
   },
 ];
 
-const TODAY = [
+export const TODAY = [
   { time: "6:00", title: "Call Mom", note: "You asked on Monday" },
   { time: "7:30", title: "Dinner with JT", note: "Friday · Kin Khao" },
 ];
 
-const TABS: { id: string; label: string; icon: GlassName }[] = [
+export const TABS: { id: string; label: string; icon: GlassName }[] = [
   { id: "brief", label: "Brief", icon: "home" },
   { id: "packs", label: "Packs", icon: "packs" },
   { id: "memory", label: "Memory", icon: "memory" },

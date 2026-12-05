@@ -8,8 +8,9 @@ import { HomeA } from "../screens/home/HomeA.tsx";
 import { HomeB } from "../screens/home/HomeB.tsx";
 import { HomeC } from "../screens/home/HomeC.tsx";
 import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { HomeBriefB, HomeBriefC, HomeBriefD } from "../screens/home/HomeBriefMore.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
-import { SetupApps, SetupBuilding, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
+import { SetupApps, SetupBuilding, SetupFaceId, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
 export interface BoardScreen {
   /** Unique across the whole board. */
@@ -55,13 +56,20 @@ export const sections: BoardSection[] = [
       { id: "setup-promise", title: "1 · The promise", element: <SetupPromise /> },
       { id: "setup-apps", title: "2 · Connect apps", element: <SetupApps /> },
       { id: "setup-building", title: "3 · Building memory", element: <SetupBuilding /> },
-      { id: "setup-notify", title: "4 · Notifications", element: <SetupNotify /> },
+      { id: "setup-found", title: "4 · What I found", element: <SetupFound /> },
+      { id: "setup-faceid", title: "5 · Face ID", element: <SetupFaceId /> },
+      { id: "setup-notify", title: "6 · Notifications", element: <SetupNotify /> },
     ],
   },
   {
     id: "home-brief-section",
-    title: "Home · the Brief",
-    screens: [{ id: "home-brief", title: "Brief", element: <HomeBrief /> }],
+    title: "Home · the Brief, four versions",
+    screens: [
+      { id: "home-brief", title: "A · Cards", element: <HomeBrief /> },
+      { id: "home-brief-b", title: "B · Focus", element: <HomeBriefB /> },
+      { id: "home-brief-c", title: "C · Conversation", element: <HomeBriefC /> },
+      { id: "home-brief-d", title: "D · Orbit", element: <HomeBriefD /> },
+    ],
   },
   {
     id: "home-explorations",
@@ -83,7 +91,9 @@ export const links: BoardLink[] = [
   { from: "log-in", to: "login-code" },
   { from: "setup-promise", to: "setup-apps" },
   { from: "setup-apps", to: "setup-building" },
-  { from: "setup-building", to: "setup-notify" },
+  { from: "setup-building", to: "setup-found" },
+  { from: "setup-found", to: "setup-faceid" },
+  { from: "setup-faceid", to: "setup-notify" },
   { from: "getting-in", to: "first-time-setup", label: "after sign-up" },
   { from: "first-time-setup", to: "home-brief-section" },
 ];

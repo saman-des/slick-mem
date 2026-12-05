@@ -1,34 +1,45 @@
 import type { ReactNode } from "react";
 
+import { useId } from "react";
+
 import { ChevronLeft } from "lucide-react";
 import { siApple } from "simple-icons";
 
 import { Press } from "../home/parts.tsx";
 
 /**
- * Placeholder brand mark: a small world with one ring and one moon, on a lit
- * blue tile. It echoes the planet in the artwork. SlickMemory has no final
- * logo or name yet; swap this when it does.
+ * The brand mark: Slick, the assistant. A small bright orb with two eyes, an
+ * orbit drawn most of the way round it and one moon, on a lit blue tile.
+ * The same drawing is the favicon (public/favicon.svg): keep the two in step.
  */
 export function LogoMark({ size = 84 }: { size?: number }) {
+  const id = useId();
+
   return (
     <span aria-hidden="true" className="onb-mark" style={{ width: size, height: size, borderRadius: size * 0.3 }}>
-      <svg fill="none" height={size * 0.74} viewBox="0 0 24 24" width={size * 0.74}>
+      <svg fill="none" height={size * 0.78} viewBox="0 0 24 24" width={size * 0.78}>
         <defs>
-          <radialGradient cx="0.36" cy="0.3" id="onb-mark-globe" r="0.85">
+          <radialGradient cx="0.36" cy="0.3" id={`${id}orb`} r="0.85">
             <stop stopColor="#ffffff" />
             <stop offset="0.6" stopColor="#e2eeff" />
             <stop offset="1" stopColor="#a7c8ff" />
           </radialGradient>
         </defs>
-        <g transform="rotate(-24 12 12)">
-          <path d="M2.4 12a9.6 3.6 0 0 1 19.2 0" opacity="0.5" stroke="#fff" strokeLinecap="round" strokeWidth="1.4" />
-        </g>
-        <circle cx="12" cy="12" fill="url(#onb-mark-globe)" r="5.3" />
-        <g transform="rotate(-24 12 12)">
-          <path d="M2.4 12a9.6 3.6 0 0 0 19.2 0" stroke="#fff" strokeLinecap="round" strokeWidth="1.6" />
-          <circle cx="18.6" cy="14.6" fill="#fff" r="1.75" />
-        </g>
+        <circle
+          cx="12"
+          cy="12"
+          opacity="0.9"
+          r="9.4"
+          stroke="#fff"
+          strokeDasharray="41.3 17.8"
+          strokeLinecap="round"
+          strokeWidth="1.5"
+          transform="rotate(-40 12 12)"
+        />
+        <circle cx="11.34" cy="2.62" fill="#fff" r="1.5" />
+        <circle cx="12" cy="12" fill={`url(#${id}orb)`} r="6.1" />
+        <rect fill="#1338c9" height="3.8" rx="0.8" width="1.6" x="9.6" y="10.1" />
+        <rect fill="#1338c9" height="3.8" rx="0.8" width="1.6" x="12.8" y="10.1" />
       </svg>
     </span>
   );

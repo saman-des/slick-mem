@@ -40,7 +40,7 @@ export function Splash() {
           <LogoMark size={92} />
           <div className="flex flex-col items-center gap-2">
             <Wordmark size={34} />
-            <p className="text-[15px] font-medium text-white/80">Everyone you know, remembered.</p>
+            <p className="text-[15px] font-medium text-white/80">Your personal secretary.</p>
           </div>
         </div>
         <div aria-label="Loading" className="onb-load" role="progressbar">

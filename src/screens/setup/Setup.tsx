@@ -19,18 +19,20 @@ import { Disc, Press } from "../home/parts.tsx";
 import "./setup.css";
 
 /**
- * First-time setup: the four screens between "account created" and Home.
+ * First-time setup: the six screens between "account created" and Home.
  *
  *   1. SetupPromise   the promise about your data
  *   2. SetupApps      connect the first few apps
  *   3. SetupBuilding  the wait while the memory is built
- *   4. SetupNotify    allow notifications
+ *   4. SetupFound     a first look at what the memory holds
+ *   5. SetupFaceId    choose Face ID for logging in
+ *   6. SetupNotify    allow notifications
  *
- * Every screen has the same top row (back, four progress marks, skip) and one
+ * Every screen has the same top row (back, six progress marks, skip) and one
  * main button at the bottom, so the next step is always in the same place.
  */
 
-const STEPS = ["setup-promise", "setup-apps", "setup-building", "setup-notify"] as const;
+const STEPS = ["setup-promise", "setup-apps", "setup-building", "setup-found", "setup-faceid", "setup-notify"] as const;
 const AFTER = "home-brief";
 
 function Shell({
@@ -40,7 +42,7 @@ function Shell({
   children,
   footer,
 }: {
-  /** 1 to 4. */
+  /** 1 to 6. */
   step: number;
   /** Where the back arrow goes. */
   back: string;
@@ -174,7 +176,7 @@ export function SetupApps() {
           <Press className="sm-btn sm-btn--primary" isDisabled={on.length === 0} onPress={() => nav.go("setup-building")}>
             {on.length === 0 ? "Connect one to continue" : `Continue with ${on.length} ${on.length === 1 ? "app" : "apps"}`}
           </Press>
-          <Press className="sm-link set-quiet" onPress={() => nav.go("setup-notify")}>
+          <Press className="sm-link set-quiet" onPress={() => nav.go("setup-faceid")}>
             I&apos;ll do this later
           </Press>
         </>
@@ -291,7 +293,7 @@ export function SetupBuilding() {
             <Glass name="lock" size={16} tone="dim" />
             Nothing leaves this phone.
           </p>
-          <Press className={`sm-btn ${done ? "sm-btn--primary" : "sm-btn--dark"}`} onPress={() => nav.go("setup-notify")}>
+          <Press className={`sm-btn ${done ? "sm-btn--primary" : "sm-btn--dark"}`} onPress={() => nav.go("setup-found")}>
             Continue
           </Press>
         </>
@@ -326,7 +328,95 @@ export function SetupBuilding() {
   );
 }
 
-/* ---- 5. Notifications ---- */
+/* ---- 4. What Slick found ---- */
+
+export function SetupFound() {
+  const nav = useBoardNav();
+  const jt = people[0];
+  const finds: { icon?: GlassName; title: string; text: string }[] = [
+    { title: "Jordan is in 4 of your apps", text: "Gmail, WhatsApp, Contacts, Calendar. Now one person." },
+    { icon: "money", title: "Rent, $1,200, is due Friday", text: "From your Chase emails." },
+    { icon: "mail", title: "3 emails are waiting on you", text: "I drafted replies. Nothing is sent." },
+    { icon: "goals", title: "“Run a 10K” is in your Notes", text: "We can make it a goal later." },
+  ];
+
+  return (
+    <Shell
+      back="setup-building"
+      footer={
+        <>
+          <p className="set-note">Each of these is waiting in your Brief.</p>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-faceid")}>
+            Continue
+          </Press>
+        </>
+      }
+      step={4}
+    >
+      <h1 className="onb-title mt-7">Here&apos;s what I found</h1>
+      <p className="onb-lede">A first look, from the apps you connected.</p>
+
+      <ul className="set-apps">
+        {finds.map((f) => (
+          <li key={f.title} className="set-app">
+            {f.icon ? (
+              <span className="set-chip set-chip--sm">
+                <Glass name={f.icon} size={22} />
+              </span>
+            ) : (
+              <Disc initials={jt.initials} name={jt.name} photo={jt.photo} size={46} tone={jt.tone} />
+            )}
+            <span className="set-choice__text">
+              <b>{f.title}</b>
+              <span>{f.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Shell>
+  );
+}
+
+/* ---- 5. Face ID ---- */
+
+export function SetupFaceId() {
+  const nav = useBoardNav();
+
+  return (
+    <Shell
+      back="setup-found"
+      footer={
+        <>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-notify")}>
+            Use Face ID
+          </Press>
+          <Press className="sm-link set-quiet" onPress={() => nav.go("setup-notify")}>
+            Not now
+          </Press>
+        </>
+      }
+      step={5}
+    >
+      <div aria-hidden="true" className="set-face">
+        <span className="set-face__ring" />
+        <span className="set-face__ring" style={{ animationDelay: "1.6s" }} />
+        <span className="set-face__disc">
+          <svg fill="none" height="64" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.6" viewBox="0 0 48 48" width="64">
+            <path d="M6 16v-4a6 6 0 0 1 6-6h4M32 6h4a6 6 0 0 1 6 6v4M42 32v4a6 6 0 0 1-6 6h-4M16 42h-4a6 6 0 0 1-6-6v-4" />
+            <path d="M17 19v3.5M31 19v3.5M24 19v7.5h-2.2M17.5 31.5a9.5 9.5 0 0 0 13 0" />
+          </svg>
+        </span>
+      </div>
+
+      <h1 className="onb-title">Open Slick with a glance</h1>
+      <p className="onb-lede">
+        Use Face ID instead of a text code each time you log in. Payments always ask for Face ID, whichever you choose.
+      </p>
+    </Shell>
+  );
+}
+
+/* ---- 6. Notifications ---- */
 
 const NUDGES = [
   { title: "Rent is due Friday", text: "Pay $1,200 now?", when: "now" },
@@ -339,7 +429,7 @@ export function SetupNotify() {
 
   return (
     <Shell
-      back="setup-building"
+      back="setup-faceid"
       footer={
         <>
           <Press className="sm-btn sm-btn--primary" onPress={() => nav.go(AFTER)}>
@@ -350,7 +440,7 @@ export function SetupNotify() {
           </Press>
         </>
       }
-      step={4}
+      step={6}
     >
       <div aria-hidden="true" className="set-nudges">
         {NUDGES.map((n, i) => (

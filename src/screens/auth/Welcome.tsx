@@ -88,12 +88,12 @@ export function Welcome() {
 
         <section className="onb-sheet">
           <h1 className="onb-title">
-            Everyone you know,
+            Hi, I&apos;m Slick.
             <br />
-            remembered.
+            Your personal secretary.
           </h1>
           <p className="onb-lede">
-            SlickMemory keeps track of the people in your life, drafts what needs doing, and waits for your OK.
+            I remember your people and plans, get things ready for you, and never act without your OK.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("sign-up")}>

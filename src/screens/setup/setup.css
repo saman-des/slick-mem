@@ -17,7 +17,7 @@
   gap: 6px;
 }
 .set-steps span {
-  width: 26px;
+  width: 20px;
   height: 5px;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.16);
@@ -479,4 +479,46 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.set-chip--sm {
+  width: 46px;
+  height: 46px;
+}
+
+/* ---- Face ID: the glyph in a lit disc, with rings spreading out ---- */
+.set-face {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 280px;
+  margin-top: 8px;
+}
+.set-face__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #cfe0ff 0%, var(--blue-hi) 20%, var(--blue) 52%, var(--blue-deep) 82%, #071a66 100%);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.75),
+    inset 0 -16px 24px rgb(4 16 80 / 0.6),
+    0 0 0 1px rgb(140 184 255 / 0.45),
+    0 24px 60px -12px rgb(44 104 255 / 0.9),
+    0 0 90px 0 rgb(44 104 255 / 0.45);
+}
+.set-face__disc svg {
+  filter: drop-shadow(0 2px 3px rgb(0 10 70 / 0.5));
+}
+.set-face__ring {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border: 1.5px solid rgb(160 200 255 / 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  animation: set-pulse 3.2s ease-out infinite;
 }
