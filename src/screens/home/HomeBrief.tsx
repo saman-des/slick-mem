@@ -91,7 +91,7 @@ export function HomeBrief() {
 
   const tabButton = (t: (typeof TABS)[number]) => (
     <Press key={t.id} aria-current={tab === t.id ? "page" : undefined} className="sm-tab" onPress={() => setTab(t.id)}>
-      <Glass name={t.icon} size={30} tone={tab === t.id ? "brand" : "dim"} />
+      <Glass name={t.icon} size={34} tone={tab === t.id ? "brand" : "dim"} />
       <span className="sm-tab__label">{t.label}</span>
     </Press>
   );
@@ -111,7 +111,7 @@ export function HomeBrief() {
           <nav aria-label="Main" className="a-bar">
             {TABS.slice(0, 2).map(tabButton)}
             <Press isIconOnly aria-label="Ask or tell Slick" className="sm-orb">
-              <Glass name="assistant" size={34} tone="mono" />
+              <Glass name="assistant" size={38} tone="mono" />
             </Press>
             {TABS.slice(2).map(tabButton)}
           </nav>

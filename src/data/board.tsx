@@ -8,7 +8,6 @@ import { HomeA } from "../screens/home/HomeA.tsx";
 import { HomeB } from "../screens/home/HomeB.tsx";
 import { HomeC } from "../screens/home/HomeC.tsx";
 import { HomeBrief } from "../screens/home/HomeBrief.tsx";
-import { HomeBriefB, HomeBriefC, HomeBriefD } from "../screens/home/HomeBriefMore.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
 import { SetupApps, SetupBuilding, SetupFaceId, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
@@ -63,13 +62,8 @@ export const sections: BoardSection[] = [
   },
   {
     id: "home-brief-section",
-    title: "Home · the Brief, four versions",
-    screens: [
-      { id: "home-brief", title: "A · Cards", element: <HomeBrief /> },
-      { id: "home-brief-b", title: "B · Focus", element: <HomeBriefB /> },
-      { id: "home-brief-c", title: "C · Conversation", element: <HomeBriefC /> },
-      { id: "home-brief-d", title: "D · Orbit", element: <HomeBriefD /> },
-    ],
+    title: "Home · the Brief",
+    screens: [{ id: "home-brief", title: "The Brief", element: <HomeBrief /> }],
   },
   {
     id: "home-explorations",

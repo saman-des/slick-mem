@@ -50,6 +50,7 @@ export function Board() {
   // The board lays out only what is visible, so hiding a screen closes the gap it leaves.
   const layout = useMemo(() => {
     const visible = sections
+      .filter((section) => !hidden.has(section.id))
       .map((section) => ({ ...section, screens: section.screens.filter((s) => !hidden.has(s.id)) }))
       .filter((section) => section.screens.length > 0);
     return computeLayout(visible, links);
@@ -259,12 +260,14 @@ export function Board() {
           <nav aria-label="Jump to" className="device-scroll min-h-0 flex-1 px-2 py-3">
             {sections.map((section) => {
               const open = !folded.has(section.id);
-              const shown = section.screens.filter((s) => !hidden.has(s.id)).length;
+              const sectionHidden = hidden.has(section.id);
+              const shown = sectionHidden ? 0 : section.screens.filter((s) => !hidden.has(s.id)).length;
+              const SectionEye = sectionHidden ? EyeOff : Eye;
               const Caret = open ? ChevronDown : ChevronRight;
 
               return (
                 <div key={section.id} className="mb-2">
-                  <div className="flex items-center">
+                  <div className="group/sec relative flex items-center">
                     <button
                       aria-expanded={open}
                       aria-label={`${open ? "Collapse" : "Expand"} ${section.title}`}
@@ -275,7 +278,8 @@ export function Board() {
                       <Caret aria-hidden="true" className="size-3.5" />
                     </button>
                     <button
-                      className={`${ROW} px-1.5 font-medium ${section.id === selectedSectionId ? "text-foreground" : "text-foreground/85"}`}
+                      className={`${ROW} px-1.5 font-medium ${sectionHidden ? "text-muted/50" : section.id === selectedSectionId ? "text-foreground" : "text-foreground/85"} ${CAN_HIDE ? "pr-8" : ""}`}
+                      disabled={sectionHidden}
                       type="button"
                       onClick={() => jumpToSection(section.id)}
                     >
@@ -284,11 +288,24 @@ export function Board() {
                         {shown === section.screens.length ? shown : `${shown}/${section.screens.length}`}
                       </span>
                     </button>
+                    {CAN_HIDE ? (
+                      <button
+                        aria-label={`${sectionHidden ? "Show" : "Hide"} the whole ${section.title} section`}
+                        aria-pressed={sectionHidden}
+                        className={`absolute right-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md bg-surface text-muted outline-none transition-opacity hover:bg-default hover:text-foreground focus-visible:bg-default focus-visible:opacity-100 ${
+                          sectionHidden ? "opacity-100" : "opacity-0 group-hover/sec:opacity-100"
+                        }`}
+                        type="button"
+                        onClick={() => toggleHidden(section.id)}
+                      >
+                        <SectionEye aria-hidden="true" className="size-3.5" />
+                      </button>
+                    ) : null}
                   </div>
 
                   {open
                     ? section.screens.map((screen) => {
-                        const isHidden = hidden.has(screen.id);
+                        const isHidden = sectionHidden || hidden.has(screen.id);
                         const isSelected = screen.id === selectedId;
                         const EyeIcon = isHidden ? EyeOff : Eye;
 
@@ -305,7 +322,7 @@ export function Board() {
                             >
                               <span className="min-w-0 flex-1 truncate">{screen.title}</span>
                             </button>
-                            {CAN_HIDE ? (
+                            {CAN_HIDE && !sectionHidden ? (
                             <button
                               aria-label={`${isHidden ? "Show" : "Hide"} ${screen.title}`}
                               aria-pressed={isHidden}

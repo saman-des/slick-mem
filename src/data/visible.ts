@@ -2,7 +2,7 @@ import { type BoardSection, sections } from "./board.tsx";
 import saved from "./hidden.json";
 
 /**
- * Which screens are hidden.
+ * Which screens (and whole sections) are hidden.
  *
  * The list lives in the project (hidden.json, next to this file), not in one
  * browser, so the hosted site and every computer agree on it.
@@ -27,6 +27,7 @@ export const SAVED_HIDDEN: string[] = saved;
 export const shownSections: BoardSection[] = CAN_HIDE
   ? sections
   : sections
+      .filter((section) => !SAVED_HIDDEN.includes(section.id))
       .map((section) => ({ ...section, screens: section.screens.filter((s) => !SAVED_HIDDEN.includes(s.id)) }))
       .filter((section) => section.screens.length > 0);
 

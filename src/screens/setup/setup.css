@@ -428,29 +428,20 @@
 
 /* ---- 5. Notifications: three nudges, stacked like on a lock screen ---- */
 .set-nudges {
-  position: relative;
+  display: flex;
   flex: none;
-  height: 282px;
-  margin: 22px 0 10px;
+  flex-direction: column;
+  gap: 10px;
+  margin: 22px 0 26px;
 }
 .sm .set-nudge {
-  position: absolute;
-  right: 0;
-  left: 0;
-  top: calc(var(--i) * 78px + var(--gap, 0px));
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
   border-radius: 24px;
-  /* Each one further back is a little smaller and dimmer. */
-  opacity: calc(1 - var(--i) * 0.24);
-  transform: scale(calc(1 - var(--i) * 0.045));
-  transform-origin: 50% 0;
-}
-/* The front one is taller, so the two behind it start a little lower. */
-.sm .set-nudge:nth-child(n + 2) {
-  --gap: 20px;
+  /* Older ones are a little dimmer. */
+  opacity: calc(1 - var(--i) * 0.22);
 }
 .set-nudge .set-choice__text b {
   font-size: 15px;

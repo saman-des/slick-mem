@@ -8,38 +8,37 @@ import { siApple } from "simple-icons";
 import { Press } from "../home/parts.tsx";
 
 /**
- * The brand mark: Slick, the assistant. A small bright orb with two eyes, an
- * orbit drawn most of the way round it and one moon, on a lit blue tile.
+ * The brand mark: Slick, the assistant. One glossy blue sphere with two
+ * calm eyes. Nothing else, so it stays clear at every size.
  * The same drawing is the favicon (public/favicon.svg): keep the two in step.
  */
 export function LogoMark({ size = 84 }: { size?: number }) {
   const id = useId();
 
   return (
-    <span aria-hidden="true" className="onb-mark" style={{ width: size, height: size, borderRadius: size * 0.3 }}>
-      <svg fill="none" height={size * 0.78} viewBox="0 0 24 24" width={size * 0.78}>
+    <span aria-hidden="true" className="onb-mark" style={{ width: size, height: size }}>
+      <svg fill="none" height={size} viewBox="0 0 100 100" width={size}>
         <defs>
-          <radialGradient cx="0.36" cy="0.3" id={`${id}orb`} r="0.85">
-            <stop stopColor="#ffffff" />
-            <stop offset="0.6" stopColor="#e2eeff" />
-            <stop offset="1" stopColor="#a7c8ff" />
+          <radialGradient cx="0.36" cy="0.28" id={`${id}body`} r="0.8">
+            <stop stopColor="#cfe1ff" />
+            <stop offset="0.24" stopColor="#74a6ff" />
+            <stop offset="0.58" stopColor="#2c68ff" />
+            <stop offset="1" stopColor="#1233c4" />
           </radialGradient>
+          <radialGradient cx="0.5" cy="0.4" id={`${id}rim`} r="0.6">
+            <stop offset="0.7" stopColor="#040f5a" stopOpacity="0" />
+            <stop offset="1" stopColor="#040f5a" stopOpacity="0.28" />
+          </radialGradient>
+          <linearGradient id={`${id}shine`} x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor="#fff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
         </defs>
-        <circle
-          cx="12"
-          cy="12"
-          opacity="0.9"
-          r="9.4"
-          stroke="#fff"
-          strokeDasharray="41.3 17.8"
-          strokeLinecap="round"
-          strokeWidth="1.5"
-          transform="rotate(-40 12 12)"
-        />
-        <circle cx="11.34" cy="2.62" fill="#fff" r="1.5" />
-        <circle cx="12" cy="12" fill={`url(#${id}orb)`} r="6.1" />
-        <rect fill="#1338c9" height="3.8" rx="0.8" width="1.6" x="9.6" y="10.1" />
-        <rect fill="#1338c9" height="3.8" rx="0.8" width="1.6" x="12.8" y="10.1" />
+        <circle cx="50" cy="50" fill={`url(#${id}body)`} r="48" />
+        <circle cx="50" cy="50" fill={`url(#${id}rim)`} r="48" />
+        <ellipse cx="40" cy="24" fill={`url(#${id}shine)`} rx="24" ry="13" transform="rotate(-18 40 24)" />
+        <rect fill="#fff" height="24" rx="5.5" width="11" x="33.5" y="38" />
+        <rect fill="#fff" height="24" rx="5.5" width="11" x="55.5" y="38" />
       </svg>
     </span>
   );
