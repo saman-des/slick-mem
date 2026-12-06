@@ -3117,3 +3117,130 @@
       inset 0 0 0 1px rgb(150 185 255 / 0.13);
   }
 }
+
+/* =====================================================================
+   Packs, shorter: it fits one screen, and each request connects to its pack
+   ===================================================================== */
+.lp-packsec .lp-head {
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.lp-packsec .lp-lede {
+  max-width: 50ch;
+}
+.lp-packzone {
+  position: relative;
+}
+.lp-packzone__line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgb(44 104 255 / 0.9));
+  pointer-events: none;
+}
+.lp-packsec .lp-askhero {
+  margin: 0 0 34px;
+}
+.lp-packsec .lp-askhero__in {
+  gap: 12px;
+  padding: 22px 0 0;
+}
+.lp-packsec .lp-askhero__glow {
+  top: -26px;
+  height: 150px;
+  width: min(100%, 760px);
+}
+.lp-packsec .lp-askbar--big {
+  height: 66px;
+  transition: box-shadow 400ms var(--ease-out);
+}
+.lp-askbar--big[data-sent] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 1.5px rgb(140 185 255 / 0.7),
+    0 30px 70px -26px rgb(44 104 255 / 1);
+}
+.lp-askbar__send {
+  width: 48px !important;
+  height: 48px !important;
+  color: #fff;
+  transition:
+    transform 180ms var(--ease-out),
+    filter 180ms;
+}
+.lp-askbar__send[data-tap] {
+  transform: scale(0.86);
+  filter: brightness(0.85);
+}
+.lp-askhero__work {
+  gap: 8px;
+  padding: 0 18px 0 14px;
+  color: var(--ink-2);
+}
+.lp-packcell {
+  display: grid;
+}
+.lp-pack {
+  padding: 16px 18px 18px;
+  transition:
+    box-shadow 450ms var(--ease-out),
+    background 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
+}
+.lp-pack__top {
+  margin-bottom: 14px;
+}
+.lp-pack__icon {
+  width: 42px;
+  height: 42px;
+  transition:
+    background 450ms var(--ease-out),
+    color 450ms,
+    box-shadow 450ms;
+}
+/* The pack that just handled the request lights up. */
+.lp-pack[data-on] {
+  background: linear-gradient(180deg, rgb(110 150 255 / 0.2), rgb(70 110 255 / 0.07));
+  box-shadow:
+    inset 0 1px 0 rgb(190 215 255 / 0.3),
+    inset 0 0 0 1.5px rgb(120 170 255 / 0.75),
+    0 22px 50px -24px rgb(44 104 255 / 0.9);
+  transform: translateY(-3px);
+}
+.lp-pack[data-on] .lp-pack__icon {
+  background: radial-gradient(120% 120% at 30% 12%, #8cb8ff 0%, #3f7dff 40%, #1c46d6 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 22px -10px rgb(44 104 255 / 0.9);
+  color: #fff;
+}
+.lp-packsec .lp-cats {
+  margin-top: 20px;
+}
+@media (max-width: 640px) {
+  .lp-packsec .lp-askbar--big {
+    height: 58px;
+  }
+  .lp-askbar__send {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+.lp-askhero__work .lp-think i {
+  width: 6px;
+  height: 6px;
+  background: var(--blue-hi);
+  box-shadow: none;
+}
+.lp-section.lp-packsec {
+  padding-top: clamp(64px, 6vw, 80px);
+}
+.lp-packsec .lp-askhero {
+  margin-bottom: 26px;
+}
+.lp-packsec .lp-cats {
+  margin-top: 18px;
+}

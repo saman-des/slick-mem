@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import {
   GraduationCap,
   Languages,
   Lock,
   ArrowRight,
+  ArrowUp,
   Check,
   type LucideIcon,
   Mic,
@@ -116,67 +117,6 @@ export function Control() {
 
 /* ---- Packs: ask for anything, with ready-made ideas as a head start ---- */
 
-/** Things people ask in their own words, each with the one line Slick comes back with. */
-const ASKS = [
-  { q: "Find a pediatrician near me who takes my insurance", a: "3 found nearby. 2 take your plan." },
-  { q: "Compare these two leases", a: "Lease B is $140 cheaper a month." },
-  { q: "Plan Mom's 60th under $500", a: "Plan ready: dinner for 8, $460." },
-  { q: "Why did my electric bill go up?", a: "A new rate from March 1, plus 12% more use." },
-];
-const ASK_TIMES = ASKS.flatMap(() => [3000, 2600]);
-
-/** The centrepiece of the Packs section: one large ask bar that types a request and gets an answer. */
-function AskHero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const active = useInView(ref, { amount: 0.5 });
-  const phase = usePhase(ASK_TIMES, active);
-  const ask = ASKS[Math.floor(phase / 2)];
-  const typing = phase % 2 === 0;
-  const typed = useTyped(ask.q, active && typing, 34);
-
-  return (
-    <Reveal className="lp-askhero">
-      <div ref={ref} aria-hidden="true" className="lp-askhero__in">
-        <span className="lp-askhero__glow" />
-        <svg className="lp-askhero__rings" fill="none" viewBox="0 0 1200 320">
-          <ellipse cx="600" cy="160" rx="560" ry="120" stroke="rgb(255 255 255 / 0.1)" />
-          <ellipse cx="600" cy="160" rx="400" ry="78" stroke="rgb(255 255 255 / 0.17)" strokeDasharray="2 7" strokeLinecap="round" />
-        </svg>
-        <div className="lp-askbar lp-askbar--big">
-          <Glass name="assistant" size={26} />
-          <span className="lp-askbar__text">
-            {typing ? typed : ask.q}
-            {typing ? <i className="lp-caret" /> : null}
-          </span>
-          <i className="lp-askbar__mic">
-            <Glass name="mic" size={20} tone="mono" />
-          </i>
-        </div>
-        <div className="lp-askhero__slot">
-          <AnimatePresence mode="wait">
-            {typing ? null : (
-              <motion.p
-                key={ask.q}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                className="lp-askhero__answer"
-                exit={{ opacity: 0, y: -6 }}
-                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <i>
-                  <Check className="size-3.5" strokeWidth={3.2} />
-                </i>
-                {ask.a}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-      <p className="sr-only">Examples: {ASKS.map((a) => a.q).join(". ")}.</p>
-    </Reveal>
-  );
-}
-
 const PACKS: { icon: LucideIcon; name: string; text: string; tag: string }[] = [
   { icon: Utensils, name: "Food scan", text: "Photo of your plate, calories logged", tag: "Fitness" },
   { icon: Mic, name: "Interview coach", text: "Practise out loud, get feedback", tag: "Career" },
@@ -188,56 +128,220 @@ const PACKS: { icon: LucideIcon; name: string; text: string; tag: string }[] = [
   { icon: ShoppingBasket, name: "Grocery list and order", text: "From your fridge to your door", tag: "Grocery" },
 ];
 
-const CATEGORIES = [
-  "Study",
-  "Career",
-  "Fitness",
-  "Translate",
-  "Travel",
-  "Commute",
-  "Order online",
-  "Grocery",
-  "Photos",
-  "Money",
-  "Life admin",
-  "People",
-  "Always on",
+/**
+ * Things people ask in their own words. Each one is handled by a pack on the
+ * grid below (`pack` is its place in PACKS) and comes back with one line.
+ */
+const ASKS: { q: string; a: string; pack: number }[] = [
+  { q: "Is this text from my bank real?", a: "Fake. The link goes to a copycat site.", pack: 5 },
+  { q: "Plan 4 days in Lisbon in May", a: "Flights, a stay and a day-by-day plan: $1,180.", pack: 3 },
+  { q: "How many calories are in this plate?", a: "About 620 calories. Logged to today.", pack: 0 },
+  { q: "What am I paying for that I don't use?", a: "3 subscriptions, $41 a month.", pack: 4 },
+  { q: "Quiz me for my product manager interview", a: "Ready. First question coming up.", pack: 1 },
+  { q: "Order what's missing for the week", a: "12 items in your basket, $58.", pack: 7 },
 ];
+/** For each ask: typing, then sent and working, then the answer. */
+const ASK_TIMES = ASKS.flatMap(() => [2700, 1000, 3200]);
+
+/** A few of the categories: enough to show the range and still sit on one line. */
+const CATEGORIES = ["Study", "Career", "Fitness", "Translate", "Travel", "Grocery", "Money", "People", "Always on"];
+
+/** A line through the points, turning each corner with a small curve. */
+function elbows(points: number[][], r: number) {
+  let d = `M${points[0][0]} ${points[0][1]}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const [px, py] = points[i - 1];
+    const [x, y] = points[i];
+    const [nx, ny] = points[i + 1];
+    const a = Math.min(r, Math.hypot(x - px, y - py) / 2);
+    const b = Math.min(r, Math.hypot(nx - x, ny - y) / 2);
+    const ax = x - Math.sign(x - px) * a;
+    const ay = y - Math.sign(y - py) * a;
+    const bx = x + Math.sign(nx - x) * b;
+    const by = y + Math.sign(ny - y) * b;
+    d += ` L${ax} ${ay} Q${x} ${y} ${bx} ${by}`;
+  }
+  const last = points[points.length - 1];
+  return `${d} L${last[0]} ${last[1]}`;
+}
 
 export function Packs() {
+  const zone = useRef<HTMLDivElement>(null);
+  const active = useInView(zone, { amount: 0.4 });
+  const phase = usePhase(ASK_TIMES, active);
+  const index = Math.floor(phase / 3);
+  const ask = ASKS[index];
+  const part = phase % 3; // 0 typing, 1 sent, 2 answered
+  const typed = useTyped(ask.q, active && part === 0, 34);
+  const [line, setLine] = useState<{ d: string; x: number; y: number } | null>(null);
+
+  // Once the answer is in, draw a line from it down to the pack that handled it.
+  useLayoutEffect(() => {
+    const el = zone.current;
+    if (!el || part !== 2) {
+      setLine(null);
+      return;
+    }
+    const measure = () => {
+      const grid = el.querySelector(".lp-packs");
+      const cards = el.querySelectorAll(".lp-pack");
+      const from = el.querySelector(".lp-askhero__slot")?.getBoundingClientRect();
+      const to = cards[ask.pack]?.getBoundingClientRect();
+      const first = cards[0]?.getBoundingClientRect();
+      if (!grid || !from || !to || !first) return;
+      const box = el.getBoundingClientRect();
+      const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 14;
+      const sx = from.left + from.width / 2 - box.left;
+      const sy = from.bottom - box.top + 4;
+      const ex = to.left + to.width / 2 - box.left;
+      const ey = to.top - box.top;
+
+      // Top row: one soft curve. Lower rows: run down the gutter between cards, never across one.
+      if (Math.abs(to.top - first.top) < 2) {
+        const bend = Math.max(20, (ey - sy) * 0.55);
+        setLine({ d: `M${sx} ${sy} C${sx} ${sy + bend} ${ex} ${ey - bend} ${ex} ${ey}`, x: ex, y: ey });
+        return;
+      }
+      const above = (sy + (first.top - box.top)) / 2;
+      const gutter = (ex < sx ? to.right + gap / 2 : to.left - gap / 2) - box.left;
+      const between = ey - gap / 2;
+      setLine({
+        d: elbows(
+          [
+            [sx, sy],
+            [sx, above],
+            [gutter, above],
+            [gutter, between],
+            [ex, between],
+            [ex, ey],
+          ],
+          12,
+        ),
+        x: ex,
+        y: ey,
+      });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [part, ask.pack]);
+
   return (
-    <section className="lp-section" id="packs">
+    <section className="lp-section lp-packsec" id="packs">
       <div className="lp-wrap">
         <header className="lp-head">
           <Words className="lp-h2" text={"Ask Slick for anything.\nPacks are a head start."} />
           <Reveal delay={0.15}>
             <p className="lp-lede">
-              There is no list of what Slick can do. If it can be done with your apps and the web, just ask. Packs are
-              33 ready-made ideas for everyday jobs, tuned to work well from day one.
+              If your apps and the web can do it, just ask. Packs are 33 ready-made ideas for everyday jobs.
             </p>
           </Reveal>
         </header>
-      </div>
 
-      <div className="lp-wrap">
-        <AskHero />
-      </div>
+        <div ref={zone} className="lp-packzone">
+          <svg aria-hidden="true" className="lp-packzone__line">
+            <defs>
+              <linearGradient gradientUnits="userSpaceOnUse" id="lp-wire-line" x1="0" x2="0" y1="0" y2="1">
+                <stop stopColor="#8cb8ff" />
+                <stop offset="1" stopColor="#2c68ff" />
+              </linearGradient>
+            </defs>
+            {line ? (
+              <g key={index}>
+                <motion.path
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  d={line.d}
+                  fill="none"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  stroke="#6fa2ff"
+                  strokeLinecap="round"
+                  strokeWidth="2"
+                  transition={{ duration: 0.7, ease: EASE }}
+                />
+                <motion.circle
+                  animate={{ scale: 1, opacity: 1 }}
+                  cx={line.x}
+                  cy={line.y}
+                  fill="#cfe2ff"
+                  initial={{ scale: 0, opacity: 0 }}
+                  r="4.5"
+                  transition={{ duration: 0.3, delay: 0.6, ease: EASE }}
+                />
+              </g>
+            ) : null}
+          </svg>
 
-      <div className="lp-wrap">
-        <div className="lp-packs">
-          {PACKS.map((pack, i) => (
-            <Reveal key={pack.name} className="lp-flat lp-pack" delay={(i % 4) * 0.07}>
-              <div className="lp-pack__top">
-                <span className="lp-pack__icon">
-                  <pack.icon aria-hidden="true" className="size-5" strokeWidth={2} />
+          <Reveal className="lp-askhero">
+            <div aria-hidden="true" className="lp-askhero__in">
+              <span className="lp-askhero__glow" />
+              <div className="lp-askbar lp-askbar--big" data-sent={part > 0 || undefined}>
+                <Glass name="assistant" size={26} />
+                <span className="lp-askbar__text">
+                  {part === 0 ? typed : ask.q}
+                  {part === 0 ? <i className="lp-caret" /> : null}
                 </span>
-                <span className="lp-src">{pack.tag}</span>
+                <i className="lp-askbar__mic lp-askbar__send" data-tap={part === 1 || undefined}>
+                  <ArrowUp className="size-5" strokeWidth={2.8} />
+                </i>
               </div>
-              <h3>{pack.name}</h3>
-              <p>{pack.text}</p>
-            </Reveal>
-          ))}
+              <div className="lp-askhero__slot">
+                <AnimatePresence mode="wait">
+                  {part === 1 ? (
+                    <motion.div
+                      key="work"
+                      animate={{ opacity: 1, y: 0 }}
+                      className="lp-askhero__answer lp-askhero__work"
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.25, ease: EASE }}
+                    >
+                      <span className="lp-think lp-think--bare">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      Slick is on it
+                    </motion.div>
+                  ) : null}
+                  {part === 2 ? (
+                    <motion.p
+                      key={ask.q}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      className="lp-askhero__answer"
+                      exit={{ opacity: 0, y: -6 }}
+                      initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
+                      transition={{ duration: 0.4, ease: EASE }}
+                    >
+                      <i>
+                        <Check className="size-3.5" strokeWidth={3.2} />
+                      </i>
+                      {ask.a}
+                    </motion.p>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            </div>
+            <p className="sr-only">Examples: {ASKS.map((a) => a.q).join(". ")}.</p>
+          </Reveal>
+
+          <div className="lp-packs">
+            {PACKS.map((pack, i) => (
+              <Reveal key={pack.name} className="lp-packcell" delay={(i % 4) * 0.07}>
+                <div className="lp-flat lp-pack" data-on={(part === 2 && ask.pack === i) || undefined}>
+                  <div className="lp-pack__top">
+                    <span className="lp-pack__icon">
+                      <pack.icon aria-hidden="true" className="size-5" strokeWidth={2} />
+                    </span>
+                    <span className="lp-src">{pack.tag}</span>
+                  </div>
+                  <h3>{pack.name}</h3>
+                  <p>{pack.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
+
         <Reveal className="lp-cats" delay={0.1}>
           {CATEGORIES.map((c) => (
             <span key={c} className="lp-src">
