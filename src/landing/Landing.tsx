@@ -20,7 +20,6 @@ import { Device } from "./Device.tsx";
 import { EASE, GoContext, Reveal, Words, useGo, useLenis, usePhase, useTyped } from "./fx.tsx";
 import "./landing.css";
 import { Control, Packs, Promises } from "./More.tsx";
-import { Showcase } from "./Showcase.tsx";
 import { Steps } from "./Steps.tsx";
 import { GetSlick } from "./Waitlist.tsx";
 
@@ -312,7 +311,6 @@ export function Landing() {
             <AppsStrip />
             <Steps />
             <Bento />
-            <Showcase />
             <Control />
             <Packs />
             <Pricing />

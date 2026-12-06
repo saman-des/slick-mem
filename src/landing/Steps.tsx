@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { useId } from "react";
+
 import { useReducedMotion } from "motion/react";
 import { siGmail, siGooglecalendar, siWhatsapp } from "simple-icons";
 
@@ -38,6 +40,7 @@ function Slab({
   tone?: Tone;
   children?: ReactNode;
 }) {
+  const id = useId();
   const T = [cx - a + b, cy - (a + b) / 2];
   const R = [cx + a + b, cy + (a - b) / 2];
   const B = [cx + a - b, cy + (a + b) / 2];
@@ -46,14 +49,46 @@ function Slab({
   const down = ([x, y]: number[]) => [x, y + t];
   const lit = tone === "lit";
   const edge = lit ? "rgb(205 225 255 / 0.85)" : "rgb(140 170 255 / 0.34)";
+  // The outline of the whole slab, with its corners rounded off a little.
+  const outline = rounded([T, R, down(R), down(B), down(L), L], Math.min(6, a * 0.16, t * 0.9));
 
   return (
-    <g strokeLinejoin="round" strokeWidth={lit ? 1.4 : 1.1}>
-      <polygon fill={lit ? "#1437c2" : "rgb(9 14 44 / 0.92)"} points={pts(L, B, down(B), down(L))} stroke={edge} />
-      <polygon fill={lit ? "#0d2797" : "rgb(5 9 30 / 0.92)"} points={pts(B, R, down(R), down(B))} stroke={edge} />
-      <polygon fill={lit ? "url(#lp-lit)" : "url(#lp-wire)"} points={pts(T, R, B, L)} stroke={edge} />
+    <g strokeLinecap="round" strokeLinejoin="round" strokeWidth={lit ? 1.4 : 1.1}>
+      <clipPath id={`${id}clip`}>
+        <path d={outline} />
+      </clipPath>
+      <g clipPath={`url(#${id}clip)`}>
+        <polygon fill={lit ? "#1437c2" : "rgb(9 14 44 / 0.92)"} points={pts(L, B, down(B), down(L))} />
+        <polygon fill={lit ? "#0d2797" : "rgb(5 9 30 / 0.92)"} points={pts(B, R, down(R), down(B))} />
+        <polygon fill={lit ? "url(#lp-lit)" : "url(#lp-wire)"} points={pts(T, R, B, L)} />
+      </g>
+      <path d={outline} stroke={edge} />
+      <path d={`M${pts(L)} L${pts(B)} L${pts(R)} M${pts(B)} L${pts(down(B))}`} stroke={edge} />
       {children ? <g transform={`matrix(1 0.5 -1 0.5 ${cx} ${cy})`}>{children}</g> : null}
     </g>
+  );
+}
+
+/** A closed path through the points, with each corner rounded by `r`. */
+function rounded(points: number[][], r: number) {
+  const n = points.length;
+  const toward = (from: number[], to: number[]) => {
+    const dx = to[0] - from[0];
+    const dy = to[1] - from[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const d = Math.min(r, len / 2);
+    return [from[0] + (dx / len) * d, from[1] + (dy / len) * d];
+  };
+  const f = (p: number[]) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`;
+
+  return (
+    points
+      .map((p, i) => {
+        const before = toward(p, points[(i + n - 1) % n]);
+        const after = toward(p, points[(i + 1) % n]);
+        return `${i === 0 ? "M" : "L"}${f(before)} Q${f(p)} ${f(after)}`;
+      })
+      .join(" ") + " Z"
   );
 }
 

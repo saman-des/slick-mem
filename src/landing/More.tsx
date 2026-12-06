@@ -1,9 +1,13 @@
 import type { CSSProperties } from "react";
 
+import { useRef } from "react";
+
 import {
   GraduationCap,
   Languages,
   Lock,
+  ArrowRight,
+  Check,
   type LucideIcon,
   Mic,
   Plane,
@@ -12,12 +16,13 @@ import {
   ShoppingBasket,
   Utensils,
 } from "lucide-react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Link } from "react-router";
 
 import { LogoMark } from "../screens/auth/parts.tsx";
 import { Glass, type GlassName } from "../screens/home/icons.tsx";
 import { APPS, Logo } from "./brands.tsx";
-import { Reveal, Words } from "./fx.tsx";
+import { EASE, Reveal, Words, usePhase, useTyped } from "./fx.tsx";
 
 /* ---- Control: what Slick may do alone, and what always waits for you ---- */
 
@@ -106,14 +111,66 @@ export function Control() {
 
 /* ---- Packs: ask for anything, with ready-made ideas as a head start ---- */
 
+/** Things people ask in their own words, each with the one line Slick comes back with. */
 const ASKS = [
-  "Find a pediatrician near me who takes my insurance",
-  "Compare these two leases",
-  "Plan Mom's 60th under $500",
-  "Why did my electric bill go up?",
-  "Book a table for Friday with JT",
-  "Cancel the trial before it charges me",
+  { q: "Find a pediatrician near me who takes my insurance", a: "3 found nearby. 2 take your plan." },
+  { q: "Compare these two leases", a: "Lease B is $140 cheaper a month." },
+  { q: "Plan Mom's 60th under $500", a: "Plan ready: dinner for 8, $460." },
+  { q: "Why did my electric bill go up?", a: "A new rate from March 1, plus 12% more use." },
 ];
+const ASK_TIMES = ASKS.flatMap(() => [3000, 2600]);
+
+/** The centrepiece of the Packs section: one large ask bar that types a request and gets an answer. */
+function AskHero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const active = useInView(ref, { amount: 0.5 });
+  const phase = usePhase(ASK_TIMES, active);
+  const ask = ASKS[Math.floor(phase / 2)];
+  const typing = phase % 2 === 0;
+  const typed = useTyped(ask.q, active && typing, 34);
+
+  return (
+    <Reveal className="lp-askhero">
+      <div ref={ref} aria-hidden="true" className="lp-askhero__in">
+        <span className="lp-askhero__glow" />
+        <svg className="lp-askhero__rings" fill="none" viewBox="0 0 1200 320">
+          <ellipse cx="600" cy="160" rx="560" ry="120" stroke="rgb(255 255 255 / 0.1)" />
+          <ellipse cx="600" cy="160" rx="400" ry="78" stroke="rgb(255 255 255 / 0.17)" strokeDasharray="2 7" strokeLinecap="round" />
+        </svg>
+        <div className="lp-askbar lp-askbar--big">
+          <Glass name="assistant" size={26} />
+          <span className="lp-askbar__text">
+            {typing ? typed : ask.q}
+            {typing ? <i className="lp-caret" /> : null}
+          </span>
+          <i className="lp-askbar__mic">
+            <Glass name="mic" size={20} tone="mono" />
+          </i>
+        </div>
+        <div className="lp-askhero__slot">
+          <AnimatePresence mode="wait">
+            {typing ? null : (
+              <motion.p
+                key={ask.q}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                className="lp-askhero__answer"
+                exit={{ opacity: 0, y: -6 }}
+                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                <i>
+                  <Check className="size-3.5" strokeWidth={3.2} />
+                </i>
+                {ask.a}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      <p className="sr-only">Examples: {ASKS.map((a) => a.q).join(". ")}.</p>
+    </Reveal>
+  );
+}
 
 const PACKS: { icon: LucideIcon; name: string; text: string; tag: string }[] = [
   { icon: Utensils, name: "Food scan", text: "Photo of your plate, calories logged", tag: "Fitness" },
@@ -157,22 +214,14 @@ export function Packs() {
         </header>
       </div>
 
-      <div aria-hidden="true" className="lp-marquee lp-asks">
-        <div className="lp-marquee__track">
-          {[...ASKS, ...ASKS].map((ask, i) => (
-            <span key={`${ask}-${i}`} className="lp-asks__cell">
-              <Glass name="assistant" size={16} />
-              {ask}
-            </span>
-          ))}
-        </div>
+      <div className="lp-wrap">
+        <AskHero />
       </div>
-      <p className="sr-only">Examples: {ASKS.join(". ")}.</p>
 
       <div className="lp-wrap">
         <div className="lp-packs">
           {PACKS.map((pack, i) => (
-            <Reveal key={pack.name} className="lp-card lp-pack" delay={(i % 4) * 0.07}>
+            <Reveal key={pack.name} className="lp-flat lp-pack" delay={(i % 4) * 0.07}>
               <div className="lp-pack__top">
                 <span className="lp-pack__icon">
                   <pack.icon aria-hidden="true" className="size-5" strokeWidth={2} />
@@ -191,7 +240,8 @@ export function Packs() {
             </span>
           ))}
           <span className="lp-src lp-src--lit">
-            33 packs in all
+            Browse all 33 packs
+            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
           </span>
         </Reveal>
       </div>
@@ -277,6 +327,18 @@ const PROMISES: { icon: GlassName; title: string; text: string }[] = [
 ];
 
 export function Promises() {
+  const promise = (p: (typeof PROMISES)[number], i: number) => (
+    <Reveal key={p.title} className="lp-flat lp-vow" delay={i * 0.1}>
+      <span className="lp-vow__icon">
+        <Glass name={p.icon} size={24} />
+      </span>
+      <div>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </div>
+    </Reveal>
+  );
+
   return (
     <section className="lp-section" id="privacy">
       <div className="lp-wrap">
@@ -286,16 +348,22 @@ export function Promises() {
             <p className="lp-lede">We built SlickMemory so we never have to own your data. That is the whole point.</p>
           </Reveal>
         </header>
-        <div className="lp-promises">
-          {PROMISES.map((p, i) => (
-            <Reveal key={p.title} className="lp-card lp-promise" delay={(i % 3) * 0.1}>
-              <span className="lp-promise__icon">
-                <Glass name={p.icon} size={30} />
+        <div className="lp-vault">
+          <div className="lp-vault__col">{PROMISES.slice(0, 3).map(promise)}</div>
+          <Reveal className="lp-vault__mid">
+            <div aria-hidden="true" className="lp-hub lp-hub--big">
+              <span className="lp-hub__halo" />
+              <span className="lp-hub__ring" />
+              <span className="lp-vault__lock">
+                <Glass name="lock" size={50} tone="mono" />
               </span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </Reveal>
-          ))}
+            </div>
+            <p>
+              <b>Only on this phone</b>
+              Encrypted, with a key only you hold
+            </p>
+          </Reveal>
+          <div className="lp-vault__col">{PROMISES.slice(3).map(promise)}</div>
         </div>
         <Reveal className="lp-after" delay={0.1}>
           <Link className="lp-textlink" to="/security">

@@ -238,7 +238,12 @@ export function Download() {
       <span aria-hidden="true" className="lp-download__glow" />
       <div className="lp-wrap">
         <header className="lp-head">
-          <Words className="lp-h2" text={"Hire Slick.\nIt's free."} />
+          <Reveal>
+            <h2 className="lp-h2 lp-hire">
+              <span className="lp-word">Hire</span> <LogoMark size={48} /> <span className="lp-word">Slick.</span>{" "}
+              <span className="lp-word">It&apos;s</span> <span className="lp-word">free.</span>
+            </h2>
+          </Reveal>
           <Reveal delay={0.15}>
             <p className="lp-lede">Set up in two minutes. Your memory starts building on your phone.</p>
           </Reveal>

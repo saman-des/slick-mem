@@ -2820,3 +2820,246 @@
 .lp-lock__date {
   margin-bottom: 12px;
 }
+
+/* =====================================================================
+   Calmer cards, with one centrepiece per section instead of a glow on each
+   ===================================================================== */
+.lp-flat {
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.022));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px var(--hair);
+  text-align: left;
+}
+.lp-flat h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lp-flat h3 + p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* ---- Packs centrepiece: one large ask bar on a pool of light ---- */
+.lp-askhero {
+  margin: -8px 0 44px;
+}
+.lp-askhero__in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 56px 0 30px;
+}
+.lp-askhero__glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 900px);
+  height: 230px;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(44 104 255 / 0.5), rgb(44 104 255 / 0.12) 55%, transparent 72%);
+  filter: blur(8px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lp-askhero__rings {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 1200px;
+  max-width: none;
+  height: 320px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lp-askbar--big {
+  position: relative;
+  width: min(100%, 640px);
+  height: 72px;
+  padding: 0 10px 0 24px;
+  gap: 14px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 1px rgb(170 200 255 / 0.22),
+    0 30px 70px -30px rgb(44 104 255 / 0.9);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.lp-askbar--big .lp-askbar__mic {
+  width: 52px;
+  height: 52px;
+}
+.lp-askhero__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+}
+.lp-askhero__answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px 0 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px var(--hair);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lp-askhero__answer i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #6aa6ff, #2459f5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+.lp-pack__icon {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 0 0 1px var(--hair);
+  color: #a9c8ff;
+}
+.lp-cats .lp-src--lit {
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px 0 16px;
+  font-size: 13.5px;
+}
+
+/* ---- Privacy centrepiece: a vault in the middle, three promises on each side ---- */
+.lp-vault {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.lp-vault__col {
+  display: grid;
+  gap: 14px;
+}
+.lp-vow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px 22px 20px;
+}
+.lp-vow__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 0 0 1px var(--hair);
+}
+.lp-vault__mid {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  text-align: center;
+}
+.lp-vault__mid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 460px;
+  background: radial-gradient(closest-side, rgb(44 104 255 / 0.42), rgb(44 104 255 / 0.1) 55%, transparent);
+  transform: translate(-50%, -58%);
+  pointer-events: none;
+}
+.lp-hub--big {
+  width: 176px;
+  height: 176px;
+}
+.lp-vault__lock {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #cfe0ff 0%, #8cb8ff 20%, #2c68ff 54%, #1440e6 82%, #071a66 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.75),
+    inset 0 -12px 18px rgb(4 16 80 / 0.6),
+    0 16px 40px -8px rgb(44 104 255 / 0.9);
+}
+.lp-vault__mid p {
+  position: relative;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.lp-vault__mid p b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Closing headline: one line, with Slick's face beside its name ---- */
+.lp-hire {
+  white-space: nowrap;
+}
+.lp-hire .onb-mark {
+  display: inline-block;
+  font-size: inherit;
+  width: 0.8em !important;
+  height: 0.8em !important;
+  margin: 0 0.04em 0 0.06em;
+  vertical-align: -0.07em;
+}
+.lp-hire .onb-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1000px) {
+  .lp-vault {
+    grid-template-columns: 1fr;
+  }
+  .lp-vault__mid {
+    order: -1;
+    gap: 34px;
+    padding: 30px 0 24px;
+  }
+}
+@media (max-width: 640px) {
+  .lp-askhero__in {
+    padding: 40px 0 20px;
+  }
+  .lp-askbar--big {
+    height: 60px;
+    padding-left: 18px;
+    font-size: 15px;
+  }
+  .lp-askbar--big .lp-askbar__mic {
+    width: 44px;
+    height: 44px;
+  }
+  .lp-askhero__answer {
+    font-size: 13.5px;
+  }
+  .lp-hire {
+    font-size: clamp(26px, 7.6vw, 34px);
+  }
+}
