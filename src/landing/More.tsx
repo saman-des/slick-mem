@@ -44,10 +44,10 @@ const ALWAYS_ASKS = [
 ];
 
 /** Product facts, not statistics: each one is a rule the app follows. */
-const FACTS = [
-  { n: "0", label: "payments, messages or bookings without your yes" },
-  { n: "5", label: "small jobs Slick can run alone, if you let it" },
-  { n: "1", label: "tap to switch any of them off again" },
+const FACTS: { icon: GlassName; n: string; label: string }[] = [
+  { icon: "lock", n: "0", label: "payments, messages or bookings without your yes" },
+  { icon: "assistant", n: "5", label: "small jobs Slick can run alone, if you let it" },
+  { icon: "approvals", n: "1", label: "tap to switch any of them off again" },
 ];
 
 export function Control() {
@@ -99,7 +99,12 @@ export function Control() {
         <div className="lp-facts">
           {FACTS.map((fact, i) => (
             <Reveal key={fact.label} className="lp-fact" delay={0.1 + i * 0.1}>
-              <b>{fact.n}</b>
+              <p className="lp-fact__top">
+                <i aria-hidden="true">
+                  <Glass name={fact.icon} size={22} />
+                </i>
+                <b>{fact.n}</b>
+              </p>
               <span>{fact.label}</span>
             </Reveal>
           ))}
