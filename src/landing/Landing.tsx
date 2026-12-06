@@ -150,10 +150,6 @@ function Hero() {
       </motion.div>
 
       <div className="lp-wrap lp-hero__copy">
-        <motion.p className="lp-chip" {...rise(0.05)}>
-          <Glass name="assistant" size={16} />
-          Your personal secretary
-        </motion.p>
         <Words now as="h1" className="lp-h1" delay={0.15} text={"Ask for anything.\nSlick gets it ready."} />
         <motion.p className="lp-lede" {...rise(0.55)}>
           Slick remembers your life and does the legwork across your apps. Nothing goes out, gets paid or gets booked

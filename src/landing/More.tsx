@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 import {
   GraduationCap,
@@ -146,86 +146,13 @@ const ASK_TIMES = ASKS.flatMap(() => [2700, 1000, 3200]);
 /** A few of the categories: enough to show the range and still sit on one line. */
 const CATEGORIES = ["Study", "Career", "Fitness", "Translate", "Travel", "Grocery", "Money", "People", "Always on"];
 
-/** A line through the points, turning each corner with a small curve. */
-function elbows(points: number[][], r: number) {
-  let d = `M${points[0][0]} ${points[0][1]}`;
-  for (let i = 1; i < points.length - 1; i++) {
-    const [px, py] = points[i - 1];
-    const [x, y] = points[i];
-    const [nx, ny] = points[i + 1];
-    const a = Math.min(r, Math.hypot(x - px, y - py) / 2);
-    const b = Math.min(r, Math.hypot(nx - x, ny - y) / 2);
-    const ax = x - Math.sign(x - px) * a;
-    const ay = y - Math.sign(y - py) * a;
-    const bx = x + Math.sign(nx - x) * b;
-    const by = y + Math.sign(ny - y) * b;
-    d += ` L${ax} ${ay} Q${x} ${y} ${bx} ${by}`;
-  }
-  const last = points[points.length - 1];
-  return `${d} L${last[0]} ${last[1]}`;
-}
-
 export function Packs() {
   const zone = useRef<HTMLDivElement>(null);
   const active = useInView(zone, { amount: 0.4 });
   const phase = usePhase(ASK_TIMES, active);
-  const index = Math.floor(phase / 3);
-  const ask = ASKS[index];
+  const ask = ASKS[Math.floor(phase / 3)];
   const part = phase % 3; // 0 typing, 1 sent, 2 answered
   const typed = useTyped(ask.q, active && part === 0, 34);
-  const [line, setLine] = useState<{ d: string; x: number; y: number } | null>(null);
-
-  // Once the answer is in, draw a line from it down to the pack that handled it.
-  useLayoutEffect(() => {
-    const el = zone.current;
-    if (!el || part !== 2) {
-      setLine(null);
-      return;
-    }
-    const measure = () => {
-      const grid = el.querySelector(".lp-packs");
-      const cards = el.querySelectorAll(".lp-pack");
-      const from = el.querySelector(".lp-askhero__slot")?.getBoundingClientRect();
-      const to = cards[ask.pack]?.getBoundingClientRect();
-      const first = cards[0]?.getBoundingClientRect();
-      if (!grid || !from || !to || !first) return;
-      const box = el.getBoundingClientRect();
-      const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 14;
-      const sx = from.left + from.width / 2 - box.left;
-      const sy = from.bottom - box.top + 4;
-      const ex = to.left + to.width / 2 - box.left;
-      const ey = to.top - box.top;
-
-      // Top row: one soft curve. Lower rows: run down the gutter between cards, never across one.
-      if (Math.abs(to.top - first.top) < 2) {
-        const bend = Math.max(20, (ey - sy) * 0.55);
-        setLine({ d: `M${sx} ${sy} C${sx} ${sy + bend} ${ex} ${ey - bend} ${ex} ${ey}`, x: ex, y: ey });
-        return;
-      }
-      const above = (sy + (first.top - box.top)) / 2;
-      const gutter = (ex < sx ? to.right + gap / 2 : to.left - gap / 2) - box.left;
-      const between = ey - gap / 2;
-      setLine({
-        d: elbows(
-          [
-            [sx, sy],
-            [sx, above],
-            [gutter, above],
-            [gutter, between],
-            [ex, between],
-            [ex, ey],
-          ],
-          12,
-        ),
-        x: ex,
-        y: ey,
-      });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [part, ask.pack]);
-
   return (
     <section className="lp-section lp-packsec" id="packs">
       <div className="lp-wrap">
@@ -239,38 +166,6 @@ export function Packs() {
         </header>
 
         <div ref={zone} className="lp-packzone">
-          <svg aria-hidden="true" className="lp-packzone__line">
-            <defs>
-              <linearGradient gradientUnits="userSpaceOnUse" id="lp-wire-line" x1="0" x2="0" y1="0" y2="1">
-                <stop stopColor="#8cb8ff" />
-                <stop offset="1" stopColor="#2c68ff" />
-              </linearGradient>
-            </defs>
-            {line ? (
-              <g key={index}>
-                <motion.path
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  d={line.d}
-                  fill="none"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  stroke="#6fa2ff"
-                  strokeLinecap="round"
-                  strokeWidth="2"
-                  transition={{ duration: 0.7, ease: EASE }}
-                />
-                <motion.circle
-                  animate={{ scale: 1, opacity: 1 }}
-                  cx={line.x}
-                  cy={line.y}
-                  fill="#cfe2ff"
-                  initial={{ scale: 0, opacity: 0 }}
-                  r="4.5"
-                  transition={{ duration: 0.3, delay: 0.6, ease: EASE }}
-                />
-              </g>
-            ) : null}
-          </svg>
-
           <Reveal className="lp-askhero">
             <div aria-hidden="true" className="lp-askhero__in">
               <span className="lp-askhero__glow" />
@@ -462,7 +357,6 @@ export function Promises() {
           <Reveal className="lp-vault__mid">
             <div aria-hidden="true" className="lp-hub lp-hub--big">
               <span className="lp-hub__halo" />
-              <span className="lp-hub__ring" />
               <span className="lp-vault__lock">
                 <Glass name="lock" size={50} tone="mono" />
               </span>
