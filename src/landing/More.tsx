@@ -140,8 +140,10 @@ const ASKS: { q: string; a: string; pack: number }[] = [
   { q: "Quiz me for my product manager interview", a: "Ready. First question coming up.", pack: 1 },
   { q: "Order what's missing for the week", a: "12 items in your basket, $58.", pack: 7 },
 ];
-/** For each ask: typing, then sent and working, then the answer. */
-const ASK_TIMES = ASKS.flatMap(() => [2700, 1000, 3200]);
+/** Typing speed, in milliseconds a letter. */
+const ASK_SPEED = 34;
+/** For each ask: typing (as long as the words take), then sent and working, then the answer. */
+const ASK_TIMES = ASKS.flatMap((ask) => [ask.q.length * ASK_SPEED + 260, 800, 3200]);
 
 /** A few of the categories: enough to show the range and still sit on one line. */
 const CATEGORIES = ["Study", "Career", "Fitness", "Translate", "Travel", "Grocery", "Money", "People", "Always on"];
@@ -152,7 +154,7 @@ export function Packs() {
   const phase = usePhase(ASK_TIMES, active);
   const ask = ASKS[Math.floor(phase / 3)];
   const part = phase % 3; // 0 typing, 1 sent, 2 answered
-  const typed = useTyped(ask.q, active && part === 0, 34);
+  const typed = useTyped(ask.q, active && part === 0, ASK_SPEED);
   return (
     <section className="lp-section lp-packsec" id="packs">
       <div className="lp-wrap">

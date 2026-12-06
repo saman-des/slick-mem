@@ -37,8 +37,8 @@ export function LogoMark({ size = 84 }: { size?: number }) {
         <circle cx="50" cy="50" fill={`url(#${id}body)`} r="48" />
         <circle cx="50" cy="50" fill={`url(#${id}rim)`} r="48" />
         <ellipse cx="40" cy="24" fill={`url(#${id}shine)`} rx="24" ry="13" transform="rotate(-18 40 24)" />
-        <rect className="onb-eye" fill="#fff" height="24" rx="5.5" width="11" x="33.5" y="38" />
-        <rect className="onb-eye onb-eye--wink" fill="#fff" height="24" rx="5.5" width="11" x="55.5" y="38" />
+        <rect fill="#fff" height="24" rx="5.5" width="11" x="33.5" y="38" />
+        <rect className="onb-mark__eye onb-mark__eye--wink" fill="#fff" height="24" rx="5.5" width="11" x="55.5" y="38" />
       </svg>
     </span>
   );

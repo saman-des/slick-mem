@@ -1333,7 +1333,8 @@
 /* ---- Download ---- */
 .lp-download {
   position: relative;
-  padding-top: clamp(92px, 11vw, 165px);
+  margin-top: clamp(92px, 11vw, 165px);
+  padding-top: clamp(92px, 10vw, 143px);
   overflow: clip;
   text-align: center;
 }
@@ -3241,75 +3242,57 @@
   margin-top: 18px;
 }
 
-/* ---- Closing headline: Slick is alive. A small hop, then a wink. ---- */
+/* ---- Closing headline: Slick is alive. A soft bounce, then a tilt and a wink. ---- */
 .lp-hire .onb-mark {
   width: 0.98em !important;
   height: 0.98em !important;
   margin: 0 0.06em 0 0.08em;
   vertical-align: -0.14em;
-  transform-origin: 50% 100%;
-  animation: lp-hop 4.2s var(--ease-out) infinite;
+  transform-origin: 50% 90%;
+  animation: lp-hop 4.6s ease-in-out infinite;
 }
-.lp-hire .onb-eye {
+.lp-hire .onb-mark__eye--wink {
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: lp-blink 4.2s ease-in-out infinite;
-}
-.lp-hire .onb-eye--wink {
-  animation-name: lp-wink;
+  animation: lp-wink 4.6s ease-in-out infinite;
 }
 @keyframes lp-hop {
   0%,
-  52%,
+  36%,
+  50%,
+  92%,
   100% {
-    transform: none;
+    transform: translateY(0) rotate(0deg) scale(1, 1);
   }
-  8% {
-    transform: scale(1.1, 0.88);
+  7% {
+    transform: translateY(0) rotate(0deg) scale(1.06, 0.93);
   }
-  20% {
-    transform: translateY(-0.2em) scale(0.95, 1.06) rotate(-8deg);
+  18% {
+    transform: translateY(-0.17em) rotate(0deg) scale(0.97, 1.04);
   }
-  32% {
-    transform: scale(1.07, 0.92);
+  29% {
+    transform: translateY(0) rotate(0deg) scale(1.05, 0.95);
   }
-  42% {
-    transform: translateY(-0.05em) rotate(4deg);
-  }
-  62%,
-  78% {
-    transform: rotate(9deg);
-  }
-  88% {
-    transform: rotate(0deg);
-  }
-}
-/* Both eyes squeeze a little on the landing; only one closes for the wink. */
-@keyframes lp-blink {
-  0%,
-  28%,
-  38%,
-  100% {
-    transform: none;
-  }
-  32% {
-    transform: scaleY(0.7);
+  60%,
+  80% {
+    transform: translateY(0) rotate(-11deg) scale(1, 1);
   }
 }
 @keyframes lp-wink {
   0%,
-  28%,
-  38%,
   60%,
   80%,
   100% {
-    transform: none;
-  }
-  32% {
-    transform: scaleY(0.7);
+    transform: scaleY(1);
   }
   65%,
   75% {
-    transform: scaleY(0.14);
+    transform: scaleY(0.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-hire .onb-mark,
+  .lp-hire .onb-mark__eye--wink {
+    animation: none;
   }
 }
