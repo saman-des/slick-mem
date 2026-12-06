@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 import { Check, ChevronDown } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router";
 import { siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 
@@ -232,6 +232,9 @@ export function Download() {
   const rightR = useTransform(spread, [0, 1], [0, 9]);
   const sideY = useTransform(spread, [0, 1], [40, 0]);
   const midY = useTransform(spread, [0, 1], [110, 0]);
+  // Slick only performs while the headline is on screen.
+  const hire = useRef<HTMLHeadingElement>(null);
+  const live = useInView(hire, { amount: 0.6 });
 
   return (
     <section ref={ref} className="lp-download" id="download">
@@ -239,7 +242,7 @@ export function Download() {
       <div className="lp-wrap">
         <header className="lp-head">
           <Reveal>
-            <h2 className="lp-h2 lp-hire">
+            <h2 ref={hire} className="lp-h2 lp-hire" data-live={live || undefined}>
               <span className="lp-word">Hire</span> <LogoMark size={48} /> <span className="lp-word">Slick.</span>{" "}
               <span className="lp-word">It&apos;s</span> <span className="lp-word">free.</span>
             </h2>

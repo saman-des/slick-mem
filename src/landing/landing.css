@@ -3242,57 +3242,231 @@
   margin-top: 18px;
 }
 
-/* ---- Closing headline: Slick is alive. A soft bounce, then a tilt and a wink. ---- */
+/* ---- Closing headline: Slick is alive ----
+   One 3.4s performance, in layers that overlap the way a character's body does:
+   the body hops (squash, stretch, a heavy landing), the face trails a beat behind,
+   the eyes blink on impact, then the head tips and one eye winks.
+   Each step sets its own easing: quick out of a push, slow at the top of the arc. */
 .lp-hire .onb-mark {
   width: 0.98em !important;
   height: 0.98em !important;
   margin: 0 0.06em 0 0.08em;
   vertical-align: -0.14em;
-  transform-origin: 50% 90%;
-  animation: lp-hop 4.6s ease-in-out infinite;
+  transform-origin: 50% 96%;
+  animation: lp-hop 3.4s infinite both paused;
 }
-.lp-hire .onb-mark__eye--wink {
+.lp-hire .onb-mark svg {
+  transform-origin: 50% 50%;
+  animation: lp-tip 3.4s infinite both paused;
+}
+.lp-hire .onb-mark__face {
+  animation: lp-face 3.4s infinite both paused;
+}
+.lp-hire .onb-mark__eye {
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: lp-wink 4.6s ease-in-out infinite;
+  animation: lp-eye 3.4s infinite both paused;
 }
+.lp-hire .onb-mark__eye--wink {
+  animation-name: lp-wink;
+}
+.lp-hire[data-live] .onb-mark,
+.lp-hire[data-live] .onb-mark svg,
+.lp-hire[data-live] .onb-mark__face,
+.lp-hire[data-live] .onb-mark__eye {
+  animation-play-state: running;
+}
+/* Body: crouch, spring up, hang, drop, land heavy, one small rebound, settle. */
 @keyframes lp-hop {
-  0%,
-  36%,
-  50%,
-  92%,
+  0% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  5% {
+    transform: translateY(0) scale(1.07, 0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  10% {
+    transform: translateY(-0.17em) scale(0.94, 1.08);
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
+  }
+  16% {
+    transform: translateY(-0.28em) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  22.5% {
+    transform: translateY(-0.03em) scale(0.94, 1.08);
+    animation-timing-function: linear;
+  }
+  24.5% {
+    transform: translateY(0) scale(1.11, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  30% {
+    transform: translateY(-0.055em) scale(0.97, 1.04);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6);
+  }
+  34.5% {
+    transform: translateY(0) scale(1.04, 0.96);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  40%,
+  54% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  /* A small swell as the wink lands, like a held breath. */
+  59%,
+  69% {
+    transform: translateY(0) scale(1.035, 1.035);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  76%,
   100% {
-    transform: translateY(0) rotate(0deg) scale(1, 1);
-  }
-  7% {
-    transform: translateY(0) rotate(0deg) scale(1.06, 0.93);
-  }
-  18% {
-    transform: translateY(-0.17em) rotate(0deg) scale(0.97, 1.04);
-  }
-  29% {
-    transform: translateY(0) rotate(0deg) scale(1.05, 0.95);
-  }
-  60%,
-  80% {
-    transform: translateY(0) rotate(-11deg) scale(1, 1);
+    transform: translateY(0) scale(1, 1);
   }
 }
+/* Head: tips over fast, overshoots, holds through the wink, swings back past centre. */
+@keyframes lp-tip {
+  0%,
+  49% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  55% {
+    transform: rotate(-15deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  59%,
+  69% {
+    transform: rotate(-12deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  75.5% {
+    transform: rotate(3.5deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  80% {
+    transform: rotate(-1.2deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+/* Face: trails the body. Dips while the body rises, floats up as it drops, bumps on landing. */
+@keyframes lp-face {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-out;
+  }
+  5% {
+    transform: translate(0, 2.5px);
+    animation-timing-function: ease-in-out;
+  }
+  12% {
+    transform: translate(0, 4.5px);
+    animation-timing-function: ease-in-out;
+  }
+  20% {
+    transform: translate(0, -5px);
+    animation-timing-function: ease-in;
+  }
+  26.5% {
+    transform: translate(0, 5px);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  33% {
+    transform: translate(0, -1.5px);
+    animation-timing-function: ease-in-out;
+  }
+  40%,
+  50% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  /* A glance towards the reader as the head tips. */
+  57%,
+  69% {
+    transform: translate(3px, -1.5px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  78%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+/* Both eyes: shut on the landing, pop back open a touch too wide. */
+@keyframes lp-eye {
+  0%,
+  22.5% {
+    transform: scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  25% {
+    transform: scale(1.15, 0.12);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  29.5% {
+    transform: scale(0.96, 1.1);
+    animation-timing-function: ease-in-out;
+  }
+  33%,
+  56% {
+    transform: scale(1, 1);
+    animation-timing-function: ease-out;
+  }
+  /* The open eye widens a little while the other one winks. */
+  60%,
+  68% {
+    transform: scale(1.04, 1.1);
+    animation-timing-function: ease-in-out;
+  }
+  73%,
+  100% {
+    transform: scale(1, 1);
+  }
+}
+/* The winking eye: same landing blink, then a quick close, a hold, a springy open. */
 @keyframes lp-wink {
   0%,
-  60%,
-  80%,
-  100% {
-    transform: scaleY(1);
+  22.5% {
+    transform: scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
   }
-  65%,
-  75% {
-    transform: scaleY(0.16);
+  25% {
+    transform: scale(1.15, 0.12);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  29.5% {
+    transform: scale(0.96, 1.1);
+    animation-timing-function: ease-in-out;
+  }
+  33%,
+  56.5% {
+    transform: scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  59%,
+  67.5% {
+    transform: scale(1.3, 0.13);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  71.5% {
+    transform: scale(0.95, 1.12);
+    animation-timing-function: ease-in-out;
+  }
+  75.5%,
+  100% {
+    transform: scale(1, 1);
   }
 }
+/* Reduced motion: Slick stays put and only blinks. */
 @media (prefers-reduced-motion: reduce) {
   .lp-hire .onb-mark,
-  .lp-hire .onb-mark__eye--wink {
+  .lp-hire .onb-mark svg,
+  .lp-hire .onb-mark__face {
     animation: none;
   }
 }

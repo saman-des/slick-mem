@@ -18,7 +18,6 @@ import {
   Utensils,
 } from "lucide-react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { Link } from "react-router";
 
 import { LogoMark } from "../screens/auth/parts.tsx";
 import { Glass, type GlassName } from "../screens/home/icons.tsx";
@@ -370,11 +369,6 @@ export function Promises() {
           </Reveal>
           <div className="lp-vault__col">{PROMISES.slice(3).map(promise)}</div>
         </div>
-        <Reveal className="lp-after" delay={0.1}>
-          <Link className="lp-textlink" to="/security">
-            How we protect you
-          </Link>
-        </Reveal>
       </div>
     </section>
   );
