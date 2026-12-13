@@ -117,10 +117,10 @@ export function Unlock() {
         <p className="onb-lede text-center">Face ID keeps your memory private, every time you open the app.</p>
 
         <div className="mt-auto flex flex-col gap-3">
-          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("home-brief")}>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("home")}>
             Use Face ID
           </Press>
-          <Press className="sm-link set-quiet" onPress={() => nav.go("home-brief")}>
+          <Press className="sm-link set-quiet" onPress={() => nav.go("home")}>
             Use passcode instead
           </Press>
         </div>

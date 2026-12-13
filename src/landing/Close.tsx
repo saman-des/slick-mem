@@ -8,7 +8,7 @@ import { siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 import { Auth } from "../screens/auth/Auth.tsx";
 import { LogoMark, Wordmark } from "../screens/auth/parts.tsx";
 import { Welcome } from "../screens/auth/Welcome.tsx";
-import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { Home } from "../screens/home/Home.tsx";
 import { Glass, type GlassName } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
 import { Logo, StoreBadge } from "./brands.tsx";
@@ -252,7 +252,7 @@ export function Download() {
           </motion.div>
           <motion.div className="lp-fan__mid" style={{ y: midY }}>
             <Device className="lp-phone--mid">
-              <HomeBrief />
+              <Home />
             </Device>
           </motion.div>
           <motion.div className="lp-fan__side" style={{ x: rightX, y: sideY, rotate: rightR }}>

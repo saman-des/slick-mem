@@ -9,7 +9,8 @@ import { Welcome } from "../screens/auth/Welcome.tsx";
 import { HomeA } from "../screens/home/HomeA.tsx";
 import { HomeB } from "../screens/home/HomeB.tsx";
 import { HomeC } from "../screens/home/HomeC.tsx";
-import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { Home, HomeClear } from "../screens/home/Home.tsx";
+import { HomeEdit, HomePay, HomeWeek, HomeWhy } from "../screens/home/HomeDetail.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
 import { SetupApps, SetupBuilding, SetupFaceId, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
@@ -72,9 +73,16 @@ export const sections: BoardSection[] = [
     ],
   },
   {
-    id: "home-brief-section",
-    title: "Home · the Brief",
-    screens: [{ id: "home-brief", title: "The Brief", element: <HomeBrief /> }],
+    id: "home-section",
+    title: "Home",
+    screens: [
+      { id: "home", title: "Home", row: "Needs you", element: <Home /> },
+      { id: "home-why", title: "Why this?", row: "Needs you", element: <HomeWhy /> },
+      { id: "home-edit", title: "Edit reply", row: "Needs you", element: <HomeEdit /> },
+      { id: "home-pay", title: "Pay with Face ID", row: "Needs you", element: <HomePay /> },
+      { id: "home-clear", title: "All clear", row: "All done", element: <HomeClear /> },
+      { id: "home-week", title: "Your week", row: "All done", element: <HomeWeek /> },
+    ],
   },
   {
     id: "home-explorations",
@@ -103,5 +111,8 @@ export const links: BoardLink[] = [
   { from: "setup-found", to: "setup-faceid" },
   { from: "setup-faceid", to: "setup-notify" },
   { from: "getting-in", to: "first-time-setup", label: "after sign-up" },
-  { from: "first-time-setup", to: "home-brief-section" },
+  { from: "home", to: "home-why" },
+  { from: "home-why", to: "home-edit" },
+  { from: "home-clear", to: "home-week" },
+  { from: "first-time-setup", to: "home-section" },
 ];

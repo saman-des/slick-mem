@@ -10,7 +10,7 @@ import { Silk } from "../screens/auth/art.tsx";
 import "../screens/auth/auth.css";
 import { LogoMark, Wordmark } from "../screens/auth/parts.tsx";
 import "../screens/home/home.css";
-import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { Home } from "../screens/home/Home.tsx";
 import { Glass } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
 import { Bento } from "./Bento.tsx";
@@ -174,7 +174,7 @@ function Hero() {
         <motion.div className="lp-stage__phone" style={{ y: phoneY }}>
           <motion.div animate={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 140 }} transition={{ duration: 1.3, delay: 0.45, ease: EASE }}>
             <Device className="lp-phone--hero">
-              <HomeBrief />
+              <Home />
             </Device>
           </motion.div>
         </motion.div>

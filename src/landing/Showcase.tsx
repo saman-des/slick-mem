@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 
 import { Auth } from "../screens/auth/Auth.tsx";
-import { HomeBrief } from "../screens/home/HomeBrief.tsx";
+import { Home } from "../screens/home/Home.tsx";
 import { SetupFound, SetupPromise } from "../screens/setup/Setup.tsx";
 import { Device } from "./Device.tsx";
 import { Reveal, Words } from "./fx.tsx";
@@ -22,7 +22,7 @@ const ITEMS: { title: string; text: string; screen: ReactNode }[] = [
   {
     title: "A brief, not an empty box",
     text: "Open the app and see what Slick got ready overnight, one decision per card.",
-    screen: <HomeBrief />,
+    screen: <Home />,
   },
   {
     title: "It knows your life in minutes",
