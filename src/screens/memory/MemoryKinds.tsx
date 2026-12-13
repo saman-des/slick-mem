@@ -9,7 +9,7 @@ import "../home/home.css";
 import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import { AppLogo } from "../setup/logos.tsx";
-import { KINDS } from "./data.ts";
+import { PLAN_COUNT } from "./data.ts";
 import "./memory.css";
 import "./memory-more.css";
 import { DOCS, DOC_TOTAL, MONTH, PLACES, PLACE_TOTAL, PLANS, SHEETS, TRIP, type DocKind } from "./more.ts";
@@ -37,7 +37,7 @@ export function MemoryPlans() {
   ];
   const listed = new Set(PLANS.map((p) => p.day));
   const shown = day ? PLANS.filter((p) => p.day === day) : PLANS;
-  const total = KINDS.find((k) => k.id === "plans")?.count;
+  const total = PLAN_COUNT;
 
   return (
     <MemPage back="memory">

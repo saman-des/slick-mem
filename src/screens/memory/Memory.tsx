@@ -11,8 +11,8 @@ import "../home/home.css";
 import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import { AppLogo } from "../setup/logos.tsx";
-import { DONE, KINDS, LEARNED, MONEY, SHARING, SUGGESTIONS, review } from "./data.ts";
-import { FEEDS, FEED_TOTAL, PACK_RUNS, PACK_TOTAL, TALK_TOTAL } from "./more.ts";
+import { DONE, KINDS, LEARNED, PLAN_COUNT, MONEY, SHARING, SUGGESTIONS, review } from "./data.ts";
+import { FEEDS, FEED_TOTAL, PACK_RUNS, PACK_TOTAL } from "./more.ts";
 import { Sec } from "./parts.tsx";
 import { Globe } from "./Globe.tsx";
 import "./memory.css";
@@ -21,7 +21,7 @@ import "./memory.css";
  * Memory: everything Slick knows, in one place.
  *
  * The globe is the memory built during setup. Each dot is something Slick
- * remembers, and the four kinds it counted then (people, plans, documents,
+ * remembers, and four ways in (people, chats, documents,
  * places) sit around it as the way in, with the ask bar under them. Then four
  * titled parts: this week's new facts, money, what Slick did, and what comes
  * into the memory and goes out of it.
@@ -32,7 +32,7 @@ import "./memory.css";
 /** Where each kind sits round the globe, and the point on the globe its line runs to. */
 const SPOTS: Record<string, { pill: string; line: [number, number, number, number] }> = {
   people: { pill: "left-0 top-[10px]", line: [78, 60, 124, 98] },
-  plans: { pill: "right-0 top-[34px]", line: [272, 84, 232, 108] },
+  chats: { pill: "right-0 top-[34px]", line: [272, 84, 232, 108] },
   documents: { pill: "left-0 top-[208px]", line: [84, 208, 124, 184] },
   places: { pill: "right-0 top-[232px]", line: [270, 232, 224, 196] },
 };
@@ -248,27 +248,26 @@ export function Memory() {
               </span>
             </Press>
 
-            {/* Every talk with Slick: you and it, side by side. */}
-            <Press className="m-tile" onPress={go("memory-chats")}>
+            {/* Plans: the next few days as date chips. */}
+            <Press className="m-tile" onPress={go("memory-plans")}>
               <span className="m-tile__top">
-                Chats
+                Plans
                 <i aria-hidden="true">
                   <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
                 </i>
               </span>
               <span className="m-big">
-                <b className="tabular">{TALK_TOTAL}</b>
-                <span>talks</span>
+                <b className="tabular">{PLAN_COUNT}</b>
+                <span>plans</span>
               </span>
               <span aria-hidden="true" className="m-share__logos m-io">
-                <span className="b-chip m-io__face">
-                  <img alt="" src="/avatars/alex.jpg" />
-                </span>
-                <span className="b-chip m-io__slick">
-                  <Glass name="assistant" size={16} tone="mono" />
-                </span>
+                {[12, 13, 14].map((d) => (
+                  <span key={d} className="b-chip m-io__more m-io__date tabular" data-today={d === 12 || undefined}>
+                    {d}
+                  </span>
+                ))}
               </span>
-              <span className="m-tile__note">Every talk with Slick</span>
+              <span className="m-tile__note">Call Raj at 2:00 today</span>
             </Press>
 
             <Press className="m-tile" onPress={go("memory-packs")}>

@@ -13,7 +13,7 @@ import { MEMORY } from "../setup/Tally.tsx";
 /* ---- The four kinds of memory ---- */
 
 export interface Kind {
-  id: "people" | "plans" | "documents" | "places";
+  id: "people" | "chats" | "documents" | "places";
   label: string;
   count: number;
   icon: GlassName;
@@ -23,9 +23,12 @@ export interface Kind {
 
 const count = (name: string) => MEMORY.find((m) => m.name === name)?.total ?? 0;
 
+/** Plans sit lower on the tab, in their own tile. */
+export const PLAN_COUNT = count("Plans");
+
 export const KINDS: Kind[] = [
   { id: "people", label: "People", count: count("People"), icon: "people", to: "memory-people" },
-  { id: "plans", label: "Plans", count: count("Plans"), icon: "plan", to: "memory-plans" },
+  { id: "chats", label: "Chats", count: 286, icon: "chat", to: "memory-chats" },
   { id: "documents", label: "Documents", count: count("Documents"), icon: "doc", to: "memory-documents" },
   { id: "places", label: "Places", count: count("Places"), icon: "place", to: "memory-places" },
 ];

@@ -28,6 +28,7 @@ import {
   IconLock,
   IconMagnifier,
   IconMoneyBill,
+  IconMsgs,
   IconPen,
   IconPhone,
   IconSalad,
@@ -113,6 +114,7 @@ const NUCLEO = {
   food: IconSalad,
   trip: IconSuitcase,
   connect: IconConnect,
+  chat: IconMsgs,
 } satisfies Record<string, NucleoIcon>;
 
 export type GlassName = keyof typeof NUCLEO | "mic" | "add" | "key";
