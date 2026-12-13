@@ -305,3 +305,53 @@ export const ACCESS_LOG: { when: string; text: string; logo: LogoName; blocked?:
   { when: "Fri", text: "ChatGPT read 2 Work facts", logo: "openai" },
   { when: "Dec 9", text: "ChatGPT asked about People. Blocked.", logo: "openai", blocked: true },
 ];
+
+/* ---- Chats: every talk with Slick ---- */
+
+export interface Talk {
+  id: string;
+  /** What you said. */
+  you: string;
+  /** What Slick answered, in a line. */
+  slick: string;
+  when: string;
+  /** What came of it: where the answer came from, a pack that ran, your approval. */
+  notes: string[];
+  /** The screen that holds the full answer, where one exists. */
+  to?: string;
+}
+
+/** The latest end of the one long conversation. The talks match what Slick did that week. */
+export const TALKS: { day: string; talks: Talk[] }[] = [
+  {
+    day: "Today",
+    talks: [
+      { id: "lease", you: "When does my lease end?", slick: "February 28, 2027. To move out, tell Raj by December 29.", when: "9:12 am", notes: ["From Lease.pdf"], to: "memory-ask" },
+      { id: "breakfast", you: "Scan my breakfast", slick: "Oatmeal with banana, about 380 calories.", when: "8:40 am", notes: ["Food scan"] },
+    ],
+  },
+  {
+    day: "Yesterday",
+    talks: [
+      { id: "sam", you: "Ask Sam for the $40 he owes me", slick: "Sent on WhatsApp, after you approved the message.", when: "6:15 pm", notes: ["You approved"] },
+      { id: "weekend", you: "What's on this weekend?", slick: "Call Raj at 2:00 and dinner with Jordan on Saturday. Maya's birthday on Sunday.", when: "8:05 am", notes: ["From your calendar"] },
+    ],
+  },
+  {
+    day: "Thursday",
+    talks: [
+      { id: "hulu", you: "Am I still paying for Hulu?", slick: "Yes, $17.99 a month, and unused for 3 months. Cancelled after your OK.", when: "7:05 pm", notes: ["Bills and subscriptions", "You approved"] },
+    ],
+  },
+  {
+    day: "Wednesday",
+    talks: [
+      { id: "mom", you: "Find Mom a cheaper flight", slick: "United 1182 costs $78 less and lands Dec 20 at 4:10 pm. I sent it to her after your OK.", when: "8:15 pm", notes: ["Trip planner", "You approved"] },
+    ],
+  },
+];
+
+export const TALK_TOTAL = 286;
+export const TALK_START = "March 14";
+/** Searches to try with one tap. */
+export const TALK_FINDS = ["Mom", "Hulu", "Raj"];

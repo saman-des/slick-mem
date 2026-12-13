@@ -13,6 +13,7 @@ import { Home, HomeClear } from "../screens/home/Home.tsx";
 import { HomeEdit, HomePay, HomeWeek, HomeWhy } from "../screens/home/HomeDetail.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
 import { Memory } from "../screens/memory/Memory.tsx";
+import { MemoryChats } from "../screens/memory/MemoryChats.tsx";
 import { MemoryDid, MemoryPacks } from "../screens/memory/MemoryDid.tsx";
 import { MemoryDocuments, MemoryPlaces, MemoryPlans } from "../screens/memory/MemoryKinds.tsx";
 import { MemoryApps, MemorySharing } from "../screens/memory/MemoryLinks.tsx";
@@ -106,6 +107,7 @@ export const sections: BoardSection[] = [
       { id: "memory-subscriptions", title: "Subscriptions", row: "Money", element: <MemoryMoney /> },
       { id: "memory-bills", title: "Bills", row: "Money", element: <MemoryMoney side="bills" /> },
       { id: "memory-did", title: "What Slick did", row: "What Slick did", element: <MemoryDid /> },
+      { id: "memory-chats", title: "Chats", row: "What Slick did", element: <MemoryChats /> },
       { id: "memory-packs", title: "Pack history", row: "What Slick did", element: <MemoryPacks /> },
       { id: "memory-apps", title: "Connected apps", row: "Connections", element: <MemoryApps /> },
       { id: "memory-sharing", title: "Sharing", row: "Connections", element: <MemorySharing /> },

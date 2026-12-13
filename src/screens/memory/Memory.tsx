@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import "@fontsource-variable/manrope/index.css";
-import { ArrowUp, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check } from "lucide-react";
 
 import { useBoardNav } from "../../board/nav.tsx";
 import { PhoneFrame } from "../../components/PhoneFrame.tsx";
@@ -12,7 +12,7 @@ import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import { AppLogo } from "../setup/logos.tsx";
 import { DONE, KINDS, LEARNED, MONEY, SHARING, SUGGESTIONS, review } from "./data.ts";
-import { FEEDS, FEED_TOTAL, PACK_RUNS, PACK_TOTAL } from "./more.ts";
+import { FEEDS, FEED_TOTAL, PACK_RUNS, PACK_TOTAL, TALK_TOTAL } from "./more.ts";
 import { Sec } from "./parts.tsx";
 import { Globe } from "./Globe.tsx";
 import "./memory.css";
@@ -248,19 +248,48 @@ export function Memory() {
               </span>
             </Press>
 
-            <Press className="m-tile m-tile--wide m-share" onPress={go("memory-packs")}>
-              <span className="m-share__logos">
+            {/* Every talk with Slick: you and it, side by side. */}
+            <Press className="m-tile" onPress={go("memory-chats")}>
+              <span className="m-tile__top">
+                Chats
+                <i aria-hidden="true">
+                  <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
+                </i>
+              </span>
+              <span className="m-big">
+                <b className="tabular">{TALK_TOTAL}</b>
+                <span>talks</span>
+              </span>
+              <span aria-hidden="true" className="m-share__logos m-io">
+                <span className="b-chip m-io__face">
+                  <img alt="" src="/avatars/alex.jpg" />
+                </span>
+                <span className="b-chip m-io__slick">
+                  <Glass name="assistant" size={16} tone="mono" />
+                </span>
+              </span>
+              <span className="m-tile__note">Every talk with Slick</span>
+            </Press>
+
+            <Press className="m-tile" onPress={go("memory-packs")}>
+              <span className="m-tile__top">
+                Pack runs
+                <i aria-hidden="true">
+                  <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
+                </i>
+              </span>
+              <span className="m-big">
+                <b className="tabular">{PACK_TOTAL.runs}</b>
+                <span>this month</span>
+              </span>
+              <span className="m-share__logos m-io">
                 {PACK_RUNS.slice(0, 3).map((p) => (
                   <span key={p.id} className="b-chip">
-                    <Glass name={p.icon} size={18} />
+                    <Glass name={p.icon} size={17} />
                   </span>
                 ))}
               </span>
-              <span className="m-new__text">
-                <b>{PACK_TOTAL.runs} pack runs this month</b>
-                <span>{PACK_TOTAL.most} used most</span>
-              </span>
-              <ChevronRight aria-hidden="true" className="m-ic opacity-60" />
+              <span className="m-tile__note">{PACK_TOTAL.most} used most</span>
             </Press>
           </div>
         </Sec>

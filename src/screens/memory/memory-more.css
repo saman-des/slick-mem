@@ -9,6 +9,7 @@
     Money      a circle per subscription; bills standing on a line of days
     Did        last week as stacks of dots, filled or hollow
     Packs      the month's runs as one ring
+    Chats      one thread running down from today, a talk hanging off it at a time
     Sharing    the memory, a wall, and the one gap in it
     Apps       a line per app, as long as its share of the memory
 
@@ -996,4 +997,153 @@ i[data-by="own"] {
 }
 .m-app__tag[data-state="pro"] {
   color: var(--ink-2);
+}
+
+/* =====================================================================
+   Chats: one long conversation
+   ===================================================================== */
+.m-finds {
+  margin-top: 12px;
+}
+/* The thread: brightest at today, fading as it runs back in time. */
+.m-thread {
+  position: relative;
+  margin-top: 26px;
+  padding-left: 28px;
+}
+.m-thread::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgb(140 184 255 / 0.85) 0%, rgb(140 184 255 / 0.3) 55%, rgb(140 184 255 / 0.12) 100%);
+}
+.m-thread__day + .m-thread__day {
+  margin-top: 28px;
+}
+.m-thread__day h2,
+.m-thread__start {
+  position: relative;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+/* A bead on the thread for each day. Today's is lit. */
+.m-thread__day h2::before,
+.m-thread__start::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: -28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0b1436;
+  box-shadow: inset 0 0 0 2px rgb(140 184 255 / 0.7);
+}
+.m-thread__day[data-now] h2 {
+  color: #fff;
+}
+.m-thread__day[data-now] h2::before {
+  background: radial-gradient(circle at 35% 28%, #e3efff 0%, var(--blue-hi) 34%, var(--blue) 80%);
+  box-shadow: 0 0 10px rgb(44 104 255 / 0.9);
+}
+.m-thread__start {
+  margin-top: 28px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.m-thread__start::before {
+  box-shadow: inset 0 0 0 2px rgb(140 184 255 / 0.35);
+}
+
+/* One talk: your words in a lit bubble, Slick's answer under it. */
+.m-talk {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 9px;
+  margin-top: 14px;
+}
+.m-talk + .m-talk {
+  margin-top: 22px;
+}
+.m-talk__you {
+  grid-column: 1 / -1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 10px 15px;
+  border-radius: 6px 20px 20px 20px;
+  background: linear-gradient(180deg, rgb(120 165 255 / 0.5), rgb(44 104 255 / 0.28));
+  box-shadow:
+    inset 0 1px 0 rgb(215 230 255 / 0.45),
+    inset 0 0 0 1px rgb(140 184 255 / 0.35);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.m-talk__orb {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: radial-gradient(120% 170% at 50% 125%, #6aa6ff 0%, #2d66ff 36%, #1436c4 68%, #0a1f86 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(170 205 255 / 0.4);
+}
+.m-talk__orb .sm-glyph {
+  filter: none;
+}
+.m-talk__slick {
+  margin-top: 10px;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.m-talk__meta {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.m-talk__meta .m-link {
+  margin-right: -10px;
+}
+/* On the lit bubble the found words are marked in white; under it, in blue as everywhere else. */
+.mem .m-talk__you mark {
+  background: rgb(255 255 255 / 0.3);
+}
+
+/* On the Memory tab: the two who are talking, you and Slick. */
+.m-io__face {
+  overflow: hidden;
+}
+.m-io__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.m-share__logos .b-chip.m-io__slick {
+  background: radial-gradient(120% 170% at 50% 125%, #6aa6ff 0%, #2d66ff 36%, #1436c4 68%, #0a1f86 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 2px #070b1d;
+}
+.m-io__slick .sm-glyph {
+  filter: none;
 }
