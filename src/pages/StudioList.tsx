@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, CodeXml } from "lucide-react";
 import { Link } from "react-router";
 
+import { SAVED_READY } from "../data/ready.ts";
 import { shownSections as sections } from "../data/visible.ts";
 
 /**
@@ -45,6 +46,9 @@ export function StudioList() {
                   >
                     <span className="tabular w-6 text-xs text-muted">{String(count).padStart(2, "0")}</span>
                     <span className="flex-1">{screen.title}</span>
+                    {SAVED_READY.includes(screen.id) ? (
+                      <CodeXml aria-label="Ready for dev" className="size-4 text-success" />
+                    ) : null}
                     <ChevronRight aria-hidden="true" className="size-4 text-muted" />
                   </Link>
                 </li>

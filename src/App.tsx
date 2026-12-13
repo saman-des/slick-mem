@@ -13,7 +13,7 @@ import { LEGAL_DOCS } from "./landing/legalText.ts";
  *   /privacy, /terms, /security   the website's legal pages
  *   /studio            the design board with every app screen
  *   /studio/s/<id>     one screen on its own, at true size
- *   /studio/baseline   HeroUI's default look, for reference
+ *   /studio/system     the design system: colours, type, components, for the developer
  *
  * The board is not protected: anyone who knows the /studio address can open
  * it. It is simply not linked from the landing page. It also loads separately,
@@ -25,7 +25,7 @@ import { LEGAL_DOCS } from "./landing/legalText.ts";
 const STUDIO = "/studio";
 
 const Board = lazy(() => import("./board/Board.tsx").then((m) => ({ default: m.Board })));
-const Baseline = lazy(() => import("./pages/Baseline.tsx").then((m) => ({ default: m.Baseline })));
+const System = lazy(() => import("./pages/System.tsx").then((m) => ({ default: m.System })));
 const Solo = lazy(() => import("./pages/Solo.tsx").then((m) => ({ default: m.Solo })));
 const StudioList = lazy(() => import("./pages/StudioList.tsx").then((m) => ({ default: m.StudioList })));
 
@@ -59,7 +59,7 @@ export function App() {
           <Route key={doc.slug} element={<Legal key={doc.slug} doc={doc} />} path={`/${doc.slug}`} />
         ))}
         <Route element={<Studio />} path={STUDIO} />
-        <Route element={<Baseline />} path={`${STUDIO}/baseline`} />
+        <Route element={<System />} path={`${STUDIO}/system`} />
         <Route element={<Solo />} path={`${STUDIO}/s/:id`} />
         {/* Anything else, including the old /landing address, goes to the landing page. */}
         <Route element={<Navigate replace to="/" />} path="*" />

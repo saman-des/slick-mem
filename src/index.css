@@ -3,9 +3,9 @@
 @import "@heroui/styles";
 
 /*
-  Baseline only. This file holds NO brand decisions yet: colours, fonts and
-  radius are HeroUI's defaults. The visual direction gets set here later,
-  through HeroUI's theme variables, once the inspirations are in.
+  The board's own look: HeroUI's dark defaults. The app's look is not set here.
+  It lives with the screens (src/screens/home/home.css and each section's own .css),
+  and is laid out for developers on the design system page (/studio/system).
 */
 
 :root {
@@ -163,8 +163,16 @@ body {
 .board-screen:hover {
   outline-color: color-mix(in oklab, var(--foreground) 28%, transparent);
 }
+/* Ready for dev: a thin green line, so finished screens can be told apart from far away. */
+.board-screen[data-ready] {
+  outline-color: color-mix(in oklab, var(--success) 65%, transparent);
+}
 .board-screen[data-selected] {
   outline-color: var(--accent);
+}
+/* Zoomed out, a screen's name has little room: the mark shrinks to its icon so the name stays readable. */
+.board-world[data-far] .board-name .board-ready-text {
+  display: none;
 }
 .board-world[data-tiny] .board-name {
   display: none;

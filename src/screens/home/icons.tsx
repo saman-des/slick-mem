@@ -119,6 +119,9 @@ const NUCLEO = {
 
 export type GlassName = keyof typeof NUCLEO | "mic" | "add" | "key";
 
+/** Every icon the app uses, for the design system page. */
+export const GLASS_NAMES = [...Object.keys(NUCLEO), "mic", "add", "key"] as GlassName[];
+
 interface GlassProps {
   name: GlassName;
   size?: number;

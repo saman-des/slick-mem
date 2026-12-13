@@ -1,11 +1,12 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { Button, Separator } from "@heroui/react";
-import { ChevronDown, ChevronRight, Eye, EyeOff, Globe, LayoutGrid, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Scan } from "lucide-react";
+import { ChevronDown, ChevronRight, CodeXml, Eye, EyeOff, Globe, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Scan, SwatchBook } from "lucide-react";
 import { Link } from "react-router";
 
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { links } from "../data/board.tsx";
+import { CAN_MARK, SAVED_READY, saveReady } from "../data/ready.ts";
 import { CAN_HIDE, SAVED_HIDDEN, saveHidden, shownSections as sections } from "../data/visible.ts";
 import { Presenter } from "./Presenter.tsx";
 import { type BoardLayout, LABEL_H, PHONE, type Rect, computeLayout } from "./layout.ts";
@@ -46,6 +47,9 @@ export function Board() {
     }
   }, []);
   const [folded, setFolded] = useState(() => loadIds(FOLDED_KEY));
+  // Screens marked Ready for dev, and whether the panel lists only those.
+  const [ready, setReady] = useState(() => new Set(SAVED_READY));
+  const [onlyReady, setOnlyReady] = useState(false);
 
   // The board lays out only what is visible, so hiding a screen closes the gap it leaves.
   const layout = useMemo(() => {
@@ -128,6 +132,20 @@ export function Board() {
     if (selectedId === id) setSelectedId(null);
   };
 
+  /** Marks screens ready, or takes the mark off. A group is marked when any of it is still unmarked. */
+  const markReady = (ids: string[]) => {
+    setReady((current) => {
+      const next = new Set(current);
+      const on = ids.some((id) => !next.has(id));
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      saveReady(next);
+      return next;
+    });
+  };
+
   const toggleFolded = (id: string) => {
     setFolded((current) => {
       const next = toggled(current, id);
@@ -164,7 +182,7 @@ export function Board() {
 
   // First framing waits until the canvas has a real size (the window can start out tiny),
   // then follows window resizes until the user moves the board themselves.
-  const ready = useRef(false);
+  const framed = useRef(false);
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -188,8 +206,8 @@ export function Board() {
           animate: false,
         });
 
-      if (!ready.current) {
-        ready.current = true;
+      if (!framed.current) {
+        framed.current = true;
         setPanelOpen(wide);
         if (!restore() || !boardInView()) frame();
       } else if (!interacted.current) {
@@ -233,13 +251,15 @@ export function Board() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const screenTotal = sections.reduce((n, s) => n + s.screens.length, 0);
+  const readyTotal = sections.reduce((n, s) => n + s.screens.filter((x) => ready.has(x.id)).length, 0);
   const selectedSectionId = layout.screens.find((s) => s.id === selectedId)?.sectionId ?? null;
 
   return (
     <div className="fixed inset-0 overflow-hidden">
       <div ref={containerRef} className="board-canvas">
         <div ref={worldRef} className="board-world">
-          <World layout={layout} selectedId={selectedId} selectedSectionId={selectedSectionId} />
+          <World layout={layout} ready={ready} selectedId={selectedId} selectedSectionId={selectedSectionId} />
         </div>
       </div>
 
@@ -257,13 +277,40 @@ export function Board() {
           </div>
           <Separator />
 
+          {/* How much of the app is ready to build, and a switch to list only that. */}
+          <button
+            aria-pressed={onlyReady}
+            className="group/ready mx-2 mt-2 flex flex-col gap-2 rounded-xl border border-border px-3 py-2.5 text-left outline-none transition-colors hover:bg-default focus-visible:bg-default aria-pressed:border-success/40 aria-pressed:bg-success/10"
+            type="button"
+            onClick={() => setOnlyReady((v) => !v)}
+          >
+            <span className="flex items-center gap-2 text-[13px] font-medium">
+              <CodeXml aria-hidden="true" className="size-3.5 text-success" />
+              <span className="flex-1">Ready for dev</span>
+              <span className="tabular text-xs font-normal text-muted">
+                {readyTotal} of {screenTotal}
+              </span>
+            </span>
+            <span aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-foreground/10">
+              <span className="block h-full rounded-full bg-success" style={{ width: `${(readyTotal / Math.max(1, screenTotal)) * 100}%` }} />
+            </span>
+            <span className="text-[11px] text-muted">{onlyReady ? "Showing ready screens only" : "Click to show only these"}</span>
+          </button>
+
           <nav aria-label="Jump to" className="device-scroll min-h-0 flex-1 px-2 py-3">
+            {onlyReady && readyTotal === 0 ? (
+              <p className="px-3 py-2 text-[13px] text-muted">Nothing is marked ready yet.</p>
+            ) : null}
             {sections.map((section) => {
               const open = !folded.has(section.id);
               const sectionHidden = hidden.has(section.id);
               const shown = sectionHidden ? 0 : section.screens.filter((s) => !hidden.has(s.id)).length;
               const SectionEye = sectionHidden ? EyeOff : Eye;
               const Caret = open ? ChevronDown : ChevronRight;
+              const sectionIds = section.screens.map((s) => s.id);
+              const sectionReady = sectionIds.filter((id) => ready.has(id)).length;
+              const allReady = sectionReady === sectionIds.length;
+              if (onlyReady && sectionReady === 0) return null;
 
               return (
                 <div key={section.id} className="mb-2">
@@ -284,10 +331,27 @@ export function Board() {
                       onClick={() => jumpToSection(section.id)}
                     >
                       <span className="min-w-0 flex-1 truncate">{section.title}</span>
+                      {sectionReady > 0 ? (
+                        <span className="tabular flex items-center gap-1 text-xs font-medium text-success" title={`${sectionReady} of ${sectionIds.length} ready for dev`}>
+                          <CodeXml aria-hidden="true" className="size-3" />
+                          {allReady ? null : sectionReady}
+                        </span>
+                      ) : null}
                       <span className="tabular pr-1 text-xs font-normal text-muted">
                         {shown === section.screens.length ? shown : `${shown}/${section.screens.length}`}
                       </span>
                     </button>
+                    {CAN_MARK && !sectionHidden ? (
+                      <button
+                        aria-label={`${allReady ? "Unmark" : "Mark"} all of ${section.title} as ready for dev`}
+                        className="absolute right-8 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md bg-surface text-muted opacity-0 outline-none transition-opacity hover:bg-default hover:text-success focus-visible:bg-default focus-visible:opacity-100 group-hover/sec:opacity-100"
+                        title={allReady ? "Unmark the whole section" : "Mark the whole section ready for dev"}
+                        type="button"
+                        onClick={() => markReady(sectionIds)}
+                      >
+                        <CodeXml aria-hidden="true" className="size-3.5" />
+                      </button>
+                    ) : null}
                     {CAN_HIDE ? (
                       <button
                         aria-label={`${sectionHidden ? "Show" : "Hide"} the whole ${section.title} section`}
@@ -304,8 +368,9 @@ export function Board() {
                   </div>
 
                   {open
-                    ? section.screens.map((screen, index) => {
-                        const startsRow = screen.row && screen.row !== section.screens[index - 1]?.row;
+                    ? (onlyReady ? section.screens.filter((s) => ready.has(s.id)) : section.screens).map((screen, index, list) => {
+                        const startsRow = screen.row && screen.row !== list[index - 1]?.row;
+                        const isReady = ready.has(screen.id);
                         const isHidden = sectionHidden || hidden.has(screen.id);
                         const isSelected = screen.id === selectedId;
                         const EyeIcon = isHidden ? EyeOff : Eye;
@@ -320,7 +385,7 @@ export function Board() {
                           <div className="group relative">
                             <button
                               aria-current={isSelected ? "true" : undefined}
-                              className={`${ROW} pl-9 pr-9 ${
+                              className={`${ROW} pl-9 ${CAN_MARK ? "pr-16" : "pr-9"} ${
                                 isSelected ? "bg-accent-soft text-accent" : isHidden ? "text-muted/50" : "text-muted"
                               }`}
                               disabled={isHidden}
@@ -329,6 +394,24 @@ export function Board() {
                             >
                               <span className="min-w-0 flex-1 truncate">{screen.title}</span>
                             </button>
+                            {CAN_MARK && !isHidden ? (
+                              <button
+                                aria-label={`${isReady ? "Unmark" : "Mark"} ${screen.title} as ready for dev`}
+                                aria-pressed={isReady}
+                                className={`absolute right-8 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-opacity hover:bg-default focus-visible:bg-default focus-visible:opacity-100 ${
+                                  isReady ? "text-success opacity-100" : "text-muted opacity-0 hover:text-success group-hover:opacity-100"
+                                }`}
+                                title={isReady ? "Ready for dev. Click to unmark" : "Mark ready for dev"}
+                                type="button"
+                                onClick={() => markReady([screen.id])}
+                              >
+                                <CodeXml aria-hidden="true" className="size-3.5" />
+                              </button>
+                            ) : isReady ? (
+                              <span className="pointer-events-none absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center text-success" title="Ready for dev">
+                                <CodeXml aria-hidden="true" className="size-3.5" />
+                              </span>
+                            ) : null}
                             {CAN_HIDE && !sectionHidden ? (
                             <button
                               aria-label={`${isHidden ? "Show" : "Hide"} ${screen.title}`}
@@ -359,9 +442,9 @@ export function Board() {
               <span className="min-w-0 flex-1 truncate">Landing page</span>
               <ChevronRight aria-hidden="true" className="size-3.5 opacity-60" />
             </Link>
-            <Link className={`${ROW} text-muted hover:text-foreground`} to="/studio/baseline">
-              <LayoutGrid aria-hidden="true" className="size-3.5" />
-              <span className="min-w-0 flex-1 truncate">Component baseline</span>
+            <Link className={`${ROW} text-muted hover:text-foreground`} to="/studio/system">
+              <SwatchBook aria-hidden="true" className="size-3.5" />
+              <span className="min-w-0 flex-1 truncate">Design system</span>
               <ChevronRight aria-hidden="true" className="size-3.5 opacity-60" />
             </Link>
           </div>
@@ -399,6 +482,22 @@ export function Board() {
           <Scan className="size-4" />
           <span className="max-sm:hidden">Fit all</span>
         </Button>
+        {selectedId && (CAN_MARK || ready.has(selectedId)) ? (
+          <>
+            <Separator className="mx-1 h-5" orientation="vertical" />
+            {/* Like Figma's toolbar button: mark the selected screen once it is final. */}
+            <Button
+              className={ready.has(selectedId) ? "bg-success/15 text-success hover:bg-success/20" : ""}
+              isDisabled={!CAN_MARK}
+              size="sm"
+              variant="ghost"
+              onPress={() => markReady([selectedId])}
+            >
+              <CodeXml className="size-4" />
+              <span className="max-sm:hidden">{ready.has(selectedId) ? "Ready for dev" : "Mark ready for dev"}</span>
+            </Button>
+          </>
+        ) : null}
         <Separator className="mx-1 h-5" orientation="vertical" />
         <Button isDisabled={layout.screens.length === 0} size="sm" variant="secondary" onPress={presentCurrent}>
           <Maximize className="size-4" />
@@ -451,15 +550,27 @@ function withLabel(rect: Rect, margin: number): Rect {
   };
 }
 
+/** The green mark Figma puts on a frame that is ready to build. */
+export function ReadyBadge() {
+  return (
+    <span className="flex flex-none items-center gap-1 rounded-md bg-success/15 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-success">
+      <CodeXml aria-hidden="true" className="size-3" />
+      <span className="board-ready-text">Ready for dev</span>
+    </span>
+  );
+}
+
 interface WorldProps {
   layout: BoardLayout;
+  ready: Set<string>;
   selectedId: string | null;
   selectedSectionId: string | null;
 }
 
 /** Everything drawn on the canvas. Memoised so panning and zooming never re-render it. */
-const World = memo(function World({ layout, selectedId, selectedSectionId }: WorldProps) {
+const World = memo(function World({ layout, ready, selectedId, selectedSectionId }: WorldProps) {
   const isActive = (id: string) => id === selectedId || id === selectedSectionId;
+  const allReady = (ids: string[]) => ids.length > 0 && ids.every((id) => ready.has(id));
 
   return (
     <>
@@ -470,7 +581,7 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
             style={{ left: section.rect.x, top: section.rect.y, width: section.rect.w, height: section.rect.h }}
           />
           <div
-            className={`board-label cursor-pointer pb-2.5 text-lg font-semibold ${
+            className={`board-label flex cursor-pointer items-center gap-2.5 pb-2.5 text-lg font-semibold ${
               section.id === selectedSectionId ? "text-foreground" : "text-foreground/75"
             }`}
             data-section-id={section.id}
@@ -480,7 +591,8 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
               maxWidth: `calc(var(--k) * ${section.rect.w - 12}px)`,
             }}
           >
-            {section.title}
+            <span className="truncate">{section.title}</span>
+            {allReady(section.screens.map((s) => s.id)) ? <ReadyBadge /> : null}
           </div>
           {section.rows.map((row) => (
             <Fragment key={row.label}>
@@ -490,9 +602,12 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
                 style={{ left: row.rect.x, top: row.rect.y, width: row.rect.w, height: row.rect.h }}
               />
               <div
-                className="board-tab rounded-full border border-foreground/20 bg-background px-3 py-1 text-[13px] font-medium text-foreground"
+                className={`board-tab flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-[13px] font-medium ${
+                  allReady(row.screenIds) ? "border-success/50 text-success" : "border-foreground/20 text-foreground"
+                }`}
                 style={{ left: row.rect.x + 40, top: row.rect.y }}
               >
+                {allReady(row.screenIds) ? <CodeXml aria-hidden="true" className="size-3.5" /> : null}
                 {row.label}
               </div>
             </Fragment>
@@ -539,19 +654,22 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
         return (
           <Fragment key={screen.id}>
             <div
-              className={`board-label board-name pb-3 text-[13px] ${selected ? "font-medium text-accent" : "text-muted"}`}
+              className={`board-label board-name flex items-center gap-2 pb-3 text-[13px] ${selected ? "font-medium text-accent" : "text-muted"}`}
               data-screen-id={screen.id}
               style={{
                 left: screen.rect.x + 20,
                 top: screen.rect.y,
-                maxWidth: `calc(var(--k) * ${PHONE.w - 40}px)`,
+                // A name may run a little past its phone, into the gap before the next one.
+                maxWidth: `calc(var(--k) * ${PHONE.w + 70}px)`,
               }}
             >
-              {screen.title}
+              <span className="truncate">{screen.title}</span>
+              {ready.has(screen.id) ? <ReadyBadge /> : null}
             </div>
             <div
               className="board-screen"
               data-screen-id={screen.id}
+              data-ready={ready.has(screen.id) ? "true" : undefined}
               data-selected={selected ? "true" : undefined}
               style={{ left: screen.rect.x, top: screen.rect.y, width: screen.rect.w, height: screen.rect.h }}
             >

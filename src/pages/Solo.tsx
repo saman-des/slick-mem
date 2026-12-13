@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { ChevronLeft, ChevronRight, List } from "lucide-react";
+import { ChevronLeft, ChevronRight, CodeXml, List } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { HotspotToggle, useHotspots } from "../board/hotspots.tsx";
 import { BoardNavContext } from "../board/nav.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
+import { SAVED_READY } from "../data/ready.ts";
 import { shownSections as sections } from "../data/visible.ts";
 
 /** The phone, frame included, as the screens draw it. */
@@ -83,11 +84,17 @@ export function Solo() {
         <Link aria-label="All screens" className={step} to="/studio">
           <List aria-hidden="true" className="size-5" />
         </Link>
-        <p className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
-          {screen.title}
-          <span className="ml-2 font-normal text-muted">
+        <p className="flex min-w-0 flex-1 items-center gap-2 px-1 text-sm font-medium">
+          <span className="truncate">{screen.title}</span>
+          <span className="flex-none font-normal text-muted">
             {index + 1} of {all.length}
           </span>
+          {SAVED_READY.includes(screen.id) ? (
+            <span className="flex flex-none items-center gap-1 rounded-md bg-success/15 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-success">
+              <CodeXml aria-hidden="true" className="size-3" />
+              <span className="max-[480px]:hidden">Ready for dev</span>
+            </span>
+          ) : null}
         </p>
         <HotspotToggle on={hot.on} toggle={hot.toggle} />
         {prev ? (

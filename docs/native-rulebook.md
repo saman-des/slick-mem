@@ -68,7 +68,7 @@ they look and behave like Native's version.
 
 | Piece | Why |
 |---|---|
-| Bottom tab bar | In React Native this comes from the navigation library, not HeroUI. `src/components/TabBar.tsx` is the stand-in. |
+| Bottom tab bar | In React Native this comes from the navigation library, not HeroUI. `src/screens/home/Dock.tsx` is the design. |
 | Navigation bar, back button, screen transitions | Also from the navigation library. |
 | Face ID and permission prompts | System sheets; show them as the OS draws them. |
 
@@ -91,6 +91,9 @@ developers buy Pro.
 - Touch targets are at least 44 pt tall and wide.
 - Nothing depends on hover. Phones have none.
 - Keep content inside the safe areas (`--safe-top`, `--safe-bottom`).
-- Icons come from Lucide, which also ships a React Native package.
+- App icons come from Nucleo's glass set (SVGs; draw them with react-native-svg). Small arrows and ticks come from Lucide, which also ships a React Native package.
 - Animations stay simple: Native animates with a different engine, so complex
   CSS effects will not carry over.
+
+The full accessibility list, and each component with its Native match, is on the
+design system page (`/studio/system`).

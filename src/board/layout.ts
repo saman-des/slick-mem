@@ -40,7 +40,7 @@ export interface PlacedSection {
   rect: Rect;
   screens: PlacedScreen[];
   /** Named lines of screens, when the section has them. Each is a framed group of its own. */
-  rows: { label: string; rect: Rect }[];
+  rows: { label: string; rect: Rect; screenIds: string[] }[];
 }
 
 export interface PlacedLink {
@@ -96,6 +96,7 @@ export function computeLayout(sections: BoardSection[], links: BoardLink[]): Boa
         const n = Math.max(1, line.screens.length);
         rows.push({
           label: line.label,
+          screenIds: line.screens.map((s) => s.id),
           rect: {
             x: rect.x + SECTION_PAD - ROW_PAD,
             y: top + ROW_TOP,
