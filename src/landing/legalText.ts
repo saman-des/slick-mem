@@ -31,10 +31,10 @@ const UPDATED = "November 28, 2026";
 export const PRIVACY: LegalDoc = {
   slug: "privacy",
   title: "Privacy Policy",
-  summary: "What SlickMemory collects, why, and the choices you have. Written to be read, not skimmed past.",
+  summary: "What SlickMem collects, why, and the choices you have. Written to be read, not skimmed past.",
   updated: UPDATED,
   short: [
-    "SlickMemory reads only the apps you connect, and only what you allow.",
+    "SlickMem reads only the apps you connect, and only what you allow.",
     "It uses what it reads to remember people for you and to draft things for your approval.",
     "Nothing is sent, paid or posted unless you approve it first.",
     "We do not sell your personal information.",
@@ -45,8 +45,8 @@ export const PRIVACY: LegalDoc = {
       id: "who",
       title: "Who we are",
       blocks: [
-        "SlickMemory is a mobile app and website that keeps one memory of the people and companies in your life, across the apps you connect, and helps you act on it. This policy explains how personal information is handled when you use it.",
-        { todo: "Legal name and registered address of the company that operates SlickMemory." },
+        "SlickMem is a mobile app and website that keeps one memory of the people and companies in your life, across the apps you connect, and helps you act on it. This policy explains how personal information is handled when you use it.",
+        { todo: "Legal name and registered address of the company that operates SlickMem." },
       ],
     },
     {
@@ -84,7 +84,7 @@ export const PRIVACY: LegalDoc = {
       id: "approval",
       title: "Nothing goes out without your approval",
       blocks: [
-        "SlickMemory can prepare a message, a payment, an order or a post. It cannot send one on its own. You are always shown the exact text, amount or order first, and it goes out only after you approve it.",
+        "SlickMem can prepare a message, a payment, an order or a post. It cannot send one on its own. You are always shown the exact text, amount or order first, and it goes out only after you approve it.",
       ],
     },
     {
@@ -92,14 +92,14 @@ export const PRIVACY: LegalDoc = {
       title: "Information about other people",
       blocks: [
         "Your memory naturally includes information about the people you deal with: what they wrote to you, dates that matter to them, things you promised them. We handle that information only to provide the service to you.",
-        "If you believe SlickMemory holds information about you through someone else's account and you have a concern, contact us.",
+        "If you believe SlickMem holds information about you through someone else's account and you have a concern, contact us.",
       ],
     },
     {
       id: "spaces",
       title: "Personal and Work spaces",
       blocks: [
-        "SlickMemory keeps two separate spaces. What is in your Personal space is never visible to your team.",
+        "SlickMem keeps two separate spaces. What is in your Personal space is never visible to your team.",
         "In a Work space, the owner of that workspace decides who on the team can see and do what.",
       ],
     },
@@ -125,7 +125,7 @@ export const PRIVACY: LegalDoc = {
         "We keep your information while your account is open. You stay in control of it:",
         {
           list: [
-            "Disconnect an app and SlickMemory stops reading from it.",
+            "Disconnect an app and SlickMem stops reading from it.",
             "Remove a single fact, or everything it knows about a person.",
             "Delete your account, which deletes your memory.",
           ],
@@ -151,7 +151,7 @@ export const PRIVACY: LegalDoc = {
       id: "children",
       title: "Children",
       blocks: [
-        "SlickMemory is not meant for children.",
+        "SlickMem is not meant for children.",
         { todo: "Minimum age to use the service (commonly 13 or 16, depending on the country)." },
       ],
     },
@@ -176,10 +176,10 @@ export const PRIVACY: LegalDoc = {
 export const TERMS: LegalDoc = {
   slug: "terms",
   title: "Terms of Service",
-  summary: "The agreement between you and SlickMemory: what we provide, and what we ask of you.",
+  summary: "The agreement between you and SlickMem: what we provide, and what we ask of you.",
   updated: UPDATED,
   short: [
-    "You decide which apps SlickMemory can read.",
+    "You decide which apps SlickMem can read.",
     "It drafts; you approve. What you approve is sent in your name.",
     "It can be wrong. Read a draft before you approve it.",
     "It gives information, not financial, legal or medical advice, and never holds your money.",
@@ -190,14 +190,14 @@ export const TERMS: LegalDoc = {
       id: "agree",
       title: "Agreeing to these terms",
       blocks: [
-        "By creating an account or using SlickMemory, you agree to these terms. If you use it for a company, you agree on that company's behalf and confirm you are allowed to.",
+        "By creating an account or using SlickMem, you agree to these terms. If you use it for a company, you agree on that company's behalf and confirm you are allowed to.",
       ],
     },
     {
       id: "service",
-      title: "What SlickMemory does",
+      title: "What SlickMem does",
       blocks: [
-        "SlickMemory keeps one memory of the people and companies you deal with, built from the apps you connect. You can ask it questions and ask it to prepare actions. It carries out an action only after you approve it.",
+        "SlickMem keeps one memory of the people and companies you deal with, built from the apps you connect. You can ask it questions and ask it to prepare actions. It carries out an action only after you approve it.",
       ],
     },
     {
@@ -217,7 +217,7 @@ export const TERMS: LegalDoc = {
       id: "apps",
       title: "Connecting your apps",
       blocks: [
-        "When you connect an app, you allow SlickMemory to read from it within the permissions you grant. Only connect accounts you are entitled to use.",
+        "When you connect an app, you allow SlickMem to read from it within the permissions you grant. Only connect accounts you are entitled to use.",
         "Those apps are run by other companies under their own terms. We are not responsible for them.",
       ],
     },
@@ -225,7 +225,7 @@ export const TERMS: LegalDoc = {
       id: "approvals",
       title: "Approvals and actions",
       blocks: [
-        "SlickMemory shows you the exact message, amount or order before anything happens. When you approve it, it is sent in your name and you are responsible for it, just as if you had written it yourself.",
+        "SlickMem shows you the exact message, amount or order before anything happens. When you approve it, it is sent in your name and you are responsible for it, just as if you had written it yourself.",
         "The assistant uses AI and can make mistakes: a wrong date, a wrong person, a wrong tone. Read what you are approving.",
       ],
     },
@@ -233,7 +233,7 @@ export const TERMS: LegalDoc = {
       id: "advice",
       title: "Information, not advice",
       blocks: [
-        "Anything SlickMemory tells you about money, investments, contracts, health or similar matters is general information. It is not financial, legal, tax or medical advice. SlickMemory never holds your money.",
+        "Anything SlickMem tells you about money, investments, contracts, health or similar matters is general information. It is not financial, legal, tax or medical advice. SlickMem never holds your money.",
       ],
     },
     {
@@ -255,7 +255,7 @@ export const TERMS: LegalDoc = {
       id: "plans",
       title: "Plans and payment",
       blocks: [
-        "SlickMemory has a free plan and paid plans. Paid plans are billed in advance and renew until you cancel. You can cancel at any time, and the plan runs to the end of the period you paid for.",
+        "SlickMem has a free plan and paid plans. Paid plans are billed in advance and renew until you cancel. You can cancel at any time, and the plan runs to the end of the period you paid for.",
         { todo: "Final plan names and prices, refund rules, and how price changes are announced." },
       ],
     },
@@ -263,7 +263,7 @@ export const TERMS: LegalDoc = {
       id: "content",
       title: "Your content",
       blocks: [
-        "What you bring into SlickMemory stays yours. You give us permission to store and process it only so we can provide the service to you.",
+        "What you bring into SlickMem stays yours. You give us permission to store and process it only so we can provide the service to you.",
       ],
     },
     {
@@ -277,14 +277,14 @@ export const TERMS: LegalDoc = {
       id: "ending",
       title: "Ending things",
       blocks: [
-        "You can stop using SlickMemory and delete your account whenever you like. We may suspend or close an account that breaks these terms or puts other people at risk, and we will tell you why unless the law prevents it.",
+        "You can stop using SlickMem and delete your account whenever you like. We may suspend or close an account that breaks these terms or puts other people at risk, and we will tell you why unless the law prevents it.",
       ],
     },
     {
       id: "liability",
       title: "Our responsibility to you",
       blocks: [
-        "We work hard to keep SlickMemory reliable, but we provide it as it is and cannot promise it will always be available or free of errors.",
+        "We work hard to keep SlickMem reliable, but we provide it as it is and cannot promise it will always be available or free of errors.",
         { todo: "Warranty disclaimer and limits on liability, drafted by a lawyer for the countries the app launches in." },
       ],
     },
@@ -292,7 +292,7 @@ export const TERMS: LegalDoc = {
       id: "changes",
       title: "Changes to these terms",
       blocks: [
-        "If we change these terms in a way that matters, we will tell you before the change takes effect. If you keep using SlickMemory after that, the new terms apply.",
+        "If we change these terms in a way that matters, we will tell you before the change takes effect. If you keep using SlickMem after that, the new terms apply.",
       ],
     },
     {
@@ -311,7 +311,7 @@ export const TERMS: LegalDoc = {
 export const SECURITY: LegalDoc = {
   slug: "security",
   title: "Security",
-  summary: "An assistant that knows this much has to earn it. These are the rules SlickMemory is built on.",
+  summary: "An assistant that knows this much has to earn it. These are the rules SlickMem is built on.",
   updated: UPDATED,
   short: [
     "Nothing is sent, paid or posted without your approval.",
@@ -331,7 +331,7 @@ export const SECURITY: LegalDoc = {
       id: "control",
       title: "You choose what it reads",
       blocks: [
-        "SlickMemory reads only the apps you connect, within the permissions you grant. Disconnect an app and it stops reading from it.",
+        "SlickMem reads only the apps you connect, within the permissions you grant. Disconnect an app and it stops reading from it.",
       ],
     },
     {
@@ -352,7 +352,7 @@ export const SECURITY: LegalDoc = {
       id: "people",
       title: "Careful with who is who",
       blocks: [
-        "A name alone is never enough to treat two people as the same person. When SlickMemory does join two records, you can undo it.",
+        "A name alone is never enough to treat two people as the same person. When SlickMem does join two records, you can undo it.",
       ],
     },
     {
@@ -366,7 +366,7 @@ export const SECURITY: LegalDoc = {
       id: "money",
       title: "Your money stays where it is",
       blocks: [
-        "SlickMemory can help you see and act on money matters, but it never holds your money, and what it tells you is information, not advice.",
+        "SlickMem can help you see and act on money matters, but it never holds your money, and what it tells you is information, not advice.",
       ],
     },
     {

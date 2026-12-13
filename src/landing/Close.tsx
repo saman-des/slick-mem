@@ -39,7 +39,7 @@ const PLANS: {
     yearly: 0,
     unit: "forever",
     blurb: "Hire Slick for your own life, at your own pace.",
-    features: ["Your memory, on your phone", "Connect up to 3 apps", "The daily Brief", "You approve every action"],
+    features: ["Memory from 3 apps", "Home with approvals and reminders", "Chat with Slick", "A starter set of packs"],
     cta: "Get Slick free",
   },
   {
@@ -49,20 +49,9 @@ const PLANS: {
     yearly: 8,
     unit: "per month",
     blurb: "For a full life with a lot to keep moving.",
-    features: ["Everything in Free", "Unlimited apps", "All 33 packs", "Approve from your lock screen", "Weekly time-back card"],
+    features: ["Unlimited apps and memory", "Talk to Slick out loud", "All 62 packs", "Bank-connected bills and subscriptions"],
     cta: "Get Pro",
     featured: true,
-  },
-  {
-    name: "Work",
-    icon: "team",
-    monthly: 30,
-    yearly: 24,
-    unit: "per person, per month",
-    blurb: "Slick for small teams. We are building this next.",
-    features: ["Everything in Pro", "A shared space for your team", "Team approvals and access", "Kept apart from your personal life"],
-    cta: "Coming later",
-    later: true,
   },
 ];
 
@@ -76,7 +65,7 @@ export function Pricing() {
         <header className="lp-head">
           <Words className="lp-h2" text={"Simple plans.\nStart free."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">Begin for nothing. Upgrade when you want more apps and every pack.</p>
+            <p className="lp-lede">Begin for nothing. Upgrade when you want every app, voice and every pack.</p>
           </Reveal>
           <Reveal delay={0.2}>
             <div aria-label="Billing" className="sm-switch lp-bill" data-value={yearly ? "work" : "personal"} role="group">
@@ -148,32 +137,28 @@ export function Pricing() {
   );
 }
 
-/* ---- Questions. Hidden for now: not on the page. ---- */
+/* ---- Questions ---- */
 
 const FAQ = [
   {
-    q: "What is SlickMemory?",
-    a: "An app that keeps one memory of every person and company across the apps you connect, with an assistant that can act on it. It only acts after you approve.",
+    q: "Who can see my memory?",
+    a: "Only you. It is encrypted, never sold and never used to train AI.",
   },
   {
-    q: "Will it ever send something without asking?",
-    a: "No. Every message, payment or order is shown to you first, word for word. Nothing goes out until you say yes.",
+    q: "How much does it cost?",
+    a: "Free to start. Pro adds unlimited apps, voice and every pack.",
   },
   {
-    q: "Which apps can I connect?",
-    a: "Email, chat, calendar, files and contacts, such as Gmail, WhatsApp, Google Calendar and Google Drive.",
+    q: "Which apps does it work with?",
+    a: "Gmail, Outlook, WhatsApp, Calendar, Contacts and more, with new ones added often.",
   },
   {
-    q: "Can my team see my personal life?",
-    a: "No. Personal and Work are separate spaces. What is in Personal is never visible to your team.",
+    q: "iPhone or Android?",
+    a: "Both, launching together.",
   },
   {
-    q: "How do I know where a fact came from?",
-    a: "Every fact carries its source. Tap it to see the original message, email or event.",
-  },
-  {
-    q: "Is it on iPhone and Android?",
-    a: "Yes. It looks and works the same on both.",
+    q: "How do I delete my account?",
+    a: "In the app: tap your profile picture, then Privacy & data. Or on our website, even after you uninstall.",
   },
 ];
 
@@ -186,7 +171,7 @@ export function Faq() {
         <div className="lp-faq__copy">
           <Words className="lp-h2" text={"Questions,\nanswered."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">The short version: it remembers, it suggests, and it waits for you.</p>
+            <p className="lp-lede">The short version: Slick remembers, gets things ready, and waits for your OK.</p>
           </Reveal>
         </div>
         <div className="lp-faq__list">
@@ -248,7 +233,7 @@ export function Download() {
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="lp-lede">Set up in two minutes. Your memory starts building on your phone.</p>
+            <p className="lp-lede">Set up in two minutes. Slick starts learning from the apps you pick.</p>
           </Reveal>
           <Reveal className="lp-get" delay={0.25}>
             <GetSlick />
@@ -362,7 +347,7 @@ export function Footer() {
           ))}
         </div>
         <div className="lp-foot__bar">
-          <span>© 2026 SlickMemory. All rights reserved.</span>
+          <span>© 2026 SlickMem. All rights reserved.</span>
           <a
             href="#top"
             onClick={(e) => {
@@ -375,7 +360,7 @@ export function Footer() {
         </div>
       </div>
       <Reveal className="lp-foot__word" y={60}>
-        <span aria-hidden="true">SlickMemory</span>
+        <span aria-hidden="true">SlickMem</span>
       </Reveal>
     </footer>
   );

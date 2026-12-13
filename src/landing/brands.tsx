@@ -16,7 +16,7 @@ import {
 } from "simple-icons";
 
 /**
- * Other companies' logos, used to show which apps SlickMemory reads from.
+ * Other companies' logos, used to show which apps SlickMem reads from.
  * The list is a sample: swap it for the real set of supported apps.
  */
 export const APPS: { name: string; icon: SimpleIcon }[] = [

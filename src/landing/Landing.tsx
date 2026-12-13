@@ -15,7 +15,7 @@ import { Glass } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
 import { Bento } from "./Bento.tsx";
 import { APPS, Logo } from "./brands.tsx";
-import { Download, Footer, Pricing } from "./Close.tsx";
+import { Download, Faq, Footer, Pricing } from "./Close.tsx";
 import { Device } from "./Device.tsx";
 import { EASE, GoContext, Reveal, Words, useGo, useLenis, usePhase, useTyped } from "./fx.tsx";
 import "./landing.css";
@@ -24,7 +24,7 @@ import { Steps } from "./Steps.tsx";
 import { GetSlick } from "./Waitlist.tsx";
 
 /**
- * The SlickMemory landing page (a website, not an app screen).
+ * The SlickMem landing page (a website, not an app screen).
  *
  * It follows the structure and motion of the Forgesite reference, in the
  * app's own look: Manrope, blue light on near-black, lit glass, pill buttons.
@@ -39,6 +39,7 @@ const LINKS = [
   ["packs", "Packs"],
   ["pricing", "Pricing"],
   ["privacy", "Privacy"],
+  ["faq", "FAQ"],
 ] as const;
 
 /** The top bar. Also used on the Privacy, Terms and Security pages. */
@@ -77,7 +78,7 @@ export function Nav() {
   return (
     <header className="lp-nav" data-stuck={stuck || undefined}>
       <div className="lp-wrap lp-nav__row">
-        <a aria-label="SlickMemory, back to top" className="lp-brand" href="#top" onClick={jump("top")}>
+        <a aria-label="SlickMem, back to top" className="lp-brand" href="#top" onClick={jump("top")}>
           <LogoMark size={34} />
           <Wordmark size={19} />
         </a>
@@ -159,7 +160,7 @@ function Hero() {
           <GetSlick />
         </motion.div>
         <motion.p className="lp-hero__note" {...rise(0.8)}>
-          Free to start. Your memory stays on your phone, and we never sell it.
+          Free to start. Encrypted, never sold, never used to train AI.
         </motion.p>
       </div>
 
@@ -278,7 +279,7 @@ export function Landing() {
   }, []);
 
   useEffect(() => {
-    document.title = "SlickMemory: your personal secretary";
+    document.title = "SlickMem: your personal secretary";
   }, []);
 
   // Arriving from another page with a section in the address (for example /#pricing): go there.
@@ -311,6 +312,7 @@ export function Landing() {
             <Packs />
             <Pricing />
             <Promises />
+            <Faq />
             <Download />
           </main>
           <Footer />

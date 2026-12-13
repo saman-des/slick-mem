@@ -262,21 +262,21 @@ function ArtApprove() {
 
 const STEPS = [
   {
-    no: "1. Brief",
-    title: "Slick speaks first",
-    text: "Open the app to a brief, not an empty box. What's done, what's next, and what needs you.",
+    no: "1. Connect",
+    title: "Connect your apps",
+    text: "Email, messages, calendar and contacts. You pick which ones, and Slick links the people, bills and plans in them into one memory.",
     art: <ArtConnect />,
   },
   {
-    no: "2. Decide",
-    title: "You decide in one tap",
-    text: "Every card is one decision. Tap to send, pay or book, or skip it. Nothing moves until you do.",
+    no: "2. Approve",
+    title: "You approve, Slick does it",
+    text: "Replies, payments and bookings wait for your OK. Small things run on their own, if you let them.",
     art: <ArtApprove />,
   },
   {
     no: "3. Time back",
     title: "You get your time back",
-    text: "Slick counts the minutes it saves you. Every week you see exactly how much.",
+    text: "Slick counts the hours and money it saves you. Every week you see exactly how much.",
     art: <ArtTime />,
   },
 ];

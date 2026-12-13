@@ -1,5 +1,5 @@
 /*
-  SlickMemory landing page.
+  SlickMem landing page.
 
   Same language as the app (see screens/home/home.css): near-black, blue used
   as light, lit glass, pill controls, Manrope. Structure and motion follow the
@@ -1135,8 +1135,10 @@
 }
 .lp-plans {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  max-width: 780px;
+  margin-inline: auto;
 }
 .lp-plan {
   display: flex;

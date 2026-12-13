@@ -47,7 +47,7 @@ export function Legal({ doc }: { doc: LegalDoc }) {
   const go = useCallback((id: string) => navigate(id === "top" ? "/" : `/#${id}`), [navigate]);
 
   useEffect(() => {
-    document.title = `${doc.title} · SlickMemory`;
+    document.title = `${doc.title} · SlickMem`;
     window.scrollTo(0, 0);
   }, [doc]);
 

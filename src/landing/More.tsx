@@ -161,7 +161,7 @@ export function Packs() {
           <Words className="lp-h2" text={"Ask Slick for anything.\nPacks are a head start."} />
           <Reveal delay={0.15}>
             <p className="lp-lede">
-              If your apps and the web can do it, just ask. Packs are 33 ready-made ideas for everyday jobs.
+              If your apps and the web can do it, just ask. Packs are 62 ready-made ideas for everyday jobs.
             </p>
           </Reveal>
         </header>
@@ -245,7 +245,7 @@ export function Packs() {
             </span>
           ))}
           <span className="lp-src lp-src--lit">
-            Browse all 33 packs
+            Browse all 62 packs
             <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
           </span>
         </Reveal>
@@ -296,38 +296,28 @@ export function Integrations() {
   );
 }
 
-/* ---- Trust: six promises the product makes ---- */
+/* ---- Trust: four promises the product makes ---- */
 
 const PROMISES: { icon: GlassName; title: string; text: string }[] = [
   {
-    icon: "phone",
-    title: "Your memory lives on your phone",
-    text: "Everything Slick learns is stored on your device, encrypted. Not on our servers.",
-  },
-  {
-    icon: "key",
-    title: "Only you hold the key",
-    text: "Backups are encrypted with a key only you have. We can't read them, even if asked.",
-  },
-  {
-    icon: "eyeOff",
-    title: "Never sold. Never used for training.",
-    text: "Your data isn't ours to sell, and we don't train AI models on it.",
-  },
-  {
     icon: "lock",
-    title: "AI that stays in your region",
-    text: "Requests go to AI models hosted in your region, under your region's privacy laws.",
-  },
-  {
-    icon: "approvals",
-    title: "Nothing happens behind your back",
-    text: "Payments, messages to new people and anything permanent wait for your OK.",
+    title: "Encrypted",
+    text: "On its way to us and while it is stored. Nobody can read it in between.",
   },
   {
     icon: "money",
-    title: "Fair price where you live",
-    text: "Pricing is set for your country, so Slick costs what makes sense locally.",
+    title: "Never sold",
+    text: "No ads, ever. Your data is not our product.",
+  },
+  {
+    icon: "eyeOff",
+    title: "Never used to train AI",
+    text: "Not our models, and not anyone else's.",
+  },
+  {
+    icon: "remove",
+    title: "Delete anytime",
+    text: "Everything Slick knows about you, gone in one tap.",
   },
 ];
 
@@ -350,11 +340,11 @@ export function Promises() {
         <header className="lp-head">
           <Words className="lp-h2" text={"Your life is yours.\nNot ours."} />
           <Reveal delay={0.15}>
-            <p className="lp-lede">We built SlickMemory so we never have to own your data. That is the whole point.</p>
+            <p className="lp-lede">Your memory is stored encrypted on our servers, so it follows you to any phone. Only Slick reads it, and only to help you.</p>
           </Reveal>
         </header>
         <div className="lp-vault">
-          <div className="lp-vault__col">{PROMISES.slice(0, 3).map(promise)}</div>
+          <div className="lp-vault__col">{PROMISES.slice(0, 2).map(promise)}</div>
           <Reveal className="lp-vault__mid">
             <div aria-hidden="true" className="lp-hub lp-hub--big">
               <span className="lp-hub__halo" />
@@ -363,11 +353,11 @@ export function Promises() {
               </span>
             </div>
             <p>
-              <b>Only on this phone</b>
-              Encrypted, with a key only you hold
+              <b>Yours on any phone</b>
+              Encrypted, and only Slick reads it
             </p>
           </Reveal>
-          <div className="lp-vault__col">{PROMISES.slice(3).map(promise)}</div>
+          <div className="lp-vault__col">{PROMISES.slice(2).map((p, i) => promise(p, i + 2))}</div>
         </div>
       </div>
     </section>

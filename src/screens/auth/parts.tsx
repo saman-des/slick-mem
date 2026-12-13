@@ -49,7 +49,7 @@ export function LogoMark({ size = 84 }: { size?: number }) {
 export function Wordmark({ size = 30 }: { size?: number }) {
   return (
     <span className="onb-word" style={{ fontSize: size }}>
-      SlickMemory
+      SlickMem
     </span>
   );
 }

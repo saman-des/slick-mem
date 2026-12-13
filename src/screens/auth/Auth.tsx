@@ -25,7 +25,7 @@ const COPY = {
     title: "Welcome back",
     lede: "Log in the same way you signed up.",
     next: "login-code",
-    swapLead: "New to SlickMemory?",
+    swapLead: "New to SlickMem?",
     swapAction: "Create an account",
   },
 } as const;
