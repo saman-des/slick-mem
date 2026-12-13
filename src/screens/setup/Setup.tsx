@@ -4,20 +4,6 @@ import { useEffect, useState } from "react";
 
 import "@fontsource-variable/manrope/index.css";
 import { Check } from "lucide-react";
-import type { SimpleIcon } from "simple-icons";
-import {
-  siApple,
-  siChase,
-  siDiscord,
-  siDropbox,
-  siGmail,
-  siGooglecalendar,
-  siGoogledrive,
-  siImessage,
-  siMessenger,
-  siNotion,
-  siWhatsapp,
-} from "simple-icons";
 
 import { useBoardNav } from "../../board/nav.tsx";
 import { PhoneFrame } from "../../components/PhoneFrame.tsx";
@@ -28,22 +14,24 @@ import { others, people } from "../home/data.ts";
 import "../home/home.css";
 import { Glass, type GlassName } from "../home/icons.tsx";
 import { Disc, Press } from "../home/parts.tsx";
+import { AppLogo, type LogoName } from "./logos.tsx";
 import "./setup.css";
 
 /**
  * First-time setup: the six screens between "account created" and Home.
  *
  *   1. SetupPromise   the promise about your data
- *   2. SetupNotify    allow notifications
- *   3. SetupApps      pick the apps Slick learns from
- *   4. SetupBuilding  the wait while the memory is built
- *   5. SetupFound     a first look at what the memory holds
+ *   2. SetupApps      pick the apps Slick learns from
+ *   3. SetupBuilding  the wait while the memory is built
+ *   4. SetupFound     a first look at what the memory holds
+ *   5. SetupFaceId    choose Face ID for opening the app
+ *   6. SetupNotify    allow notifications
  *
- * Every screen has the same top row (back, five progress marks, skip) and one
+ * Every screen has the same top row (back, six progress marks, skip) and one
  * main button at the bottom, so the next step is always in the same place.
  */
 
-const STEPS = ["setup-promise", "setup-notify", "setup-apps", "setup-building", "setup-found"] as const;
+const STEPS = ["setup-promise", "setup-apps", "setup-building", "setup-found", "setup-faceid", "setup-notify"] as const;
 const AFTER = "home-brief";
 
 function Shell({
@@ -53,7 +41,7 @@ function Shell({
   children,
   footer,
 }: {
-  /** 1 to 5. */
+  /** 1 to 6. */
   step: number;
   /** Where the back arrow goes. */
   back: string;
@@ -113,7 +101,7 @@ export function SetupPromise() {
       back="your-name"
       footer={
         <>
-          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-notify")}>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-apps")}>
             Sounds good
           </Press>
           <Press className="sm-link set-quiet">Read the privacy policy</Press>
@@ -155,95 +143,81 @@ export function SetupPromise() {
   );
 }
 
-/* ---- 3. Pick apps ---- */
+/* ---- 2. Pick apps ---- */
 
-interface AppChip {
+interface AppChoice {
   id: string;
   name: string;
-  icon?: SimpleIcon;
-  /** Already on the phone: no sign-in on another site needed. */
-  onPhone?: boolean;
+  /** The app's real logo. Left out only where there is no single brand to show. */
+  logo?: LogoName;
   /** Only on the Pro plan. */
   pro?: boolean;
 }
 
 /** A sample list. Swap in the real set of apps the product supports. */
-const APP_GROUPS: { title: string; apps: AppChip[] }[] = [
+const APP_GROUPS: { title: string; apps: AppChoice[] }[] = [
   {
     title: "Mail",
     apps: [
-      { id: "gmail", name: "Gmail", icon: siGmail },
-      { id: "outlook", name: "Outlook" },
-      { id: "apple-mail", name: "Apple Mail", icon: siApple, onPhone: true },
-      { id: "yahoo", name: "Yahoo" },
+      { id: "gmail", name: "Gmail", logo: "gmail" },
+      { id: "outlook", name: "Outlook", logo: "outlook" },
+      { id: "apple-mail", name: "Apple Mail", logo: "apple" },
+      { id: "yahoo", name: "Yahoo Mail", logo: "yahoo" },
     ],
   },
   {
     title: "Chat",
     apps: [
-      { id: "imessage", name: "iMessage", icon: siImessage, onPhone: true },
-      { id: "whatsapp", name: "WhatsApp", icon: siWhatsapp },
-      { id: "slack", name: "Slack" },
-      { id: "discord", name: "Discord", icon: siDiscord },
-      { id: "messenger", name: "Messenger", icon: siMessenger },
+      { id: "imessage", name: "iMessage", logo: "imessage" },
+      { id: "whatsapp", name: "WhatsApp", logo: "whatsapp" },
+      { id: "slack", name: "Slack", logo: "slack" },
+      { id: "discord", name: "Discord", logo: "discord" },
     ],
   },
   {
     title: "Calendar & contacts",
     apps: [
-      { id: "apple-calendar", name: "Apple Calendar", icon: siApple, onPhone: true },
-      { id: "google-calendar", name: "Google Calendar", icon: siGooglecalendar },
-      { id: "contacts", name: "Contacts", icon: siApple, onPhone: true },
+      { id: "google-calendar", name: "Google Calendar", logo: "googleCalendar" },
+      { id: "apple-calendar", name: "Apple Calendar", logo: "apple" },
+      { id: "contacts", name: "Contacts", logo: "apple" },
     ],
   },
   {
     title: "Notes & files",
     apps: [
-      { id: "apple-notes", name: "Apple Notes", icon: siApple, onPhone: true },
-      { id: "notion", name: "Notion", icon: siNotion },
-      { id: "drive", name: "Google Drive", icon: siGoogledrive },
-      { id: "dropbox", name: "Dropbox", icon: siDropbox },
+      { id: "notion", name: "Notion", logo: "notion" },
+      { id: "drive", name: "Google Drive", logo: "googleDrive" },
+      { id: "apple-notes", name: "Apple Notes", logo: "apple" },
+      { id: "dropbox", name: "Dropbox", logo: "dropbox" },
     ],
   },
   {
     title: "Money",
     apps: [
-      { id: "chase", name: "Chase", icon: siChase },
+      { id: "chase", name: "Chase", logo: "chase" },
       { id: "bank", name: "Any bank", pro: true },
     ],
   },
 ];
 
-/** Black logos are drawn white so they show on the dark chip. */
-const logoColor = (icon: SimpleIcon) => (icon.hex === "000000" ? "#fff" : `#${icon.hex}`);
-
 export function SetupApps() {
   const nav = useBoardNav();
-  // Five start picked so the design shows both states of a chip.
+  // Five start picked so the design shows both states of a row.
   const [on, setOn] = useState<string[]>(["gmail", "imessage", "whatsapp", "google-calendar", "contacts"]);
   const toggle = (id: string) => setOn((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
 
   return (
     <Shell
-      back="setup-notify"
+      back="setup-promise"
       footer={
-        <>
-          <p className="set-note">Plus 30 more. Change anytime in your profile.</p>
-          <Press className="sm-btn sm-btn--primary" isDisabled={on.length === 0} onPress={() => nav.go("setup-building")}>
-            {on.length === 0 ? "Pick one to continue" : `Connect ${on.length} ${on.length === 1 ? "app" : "apps"}`}
-          </Press>
-        </>
+        <Press className="sm-btn sm-btn--primary" isDisabled={on.length === 0} onPress={() => nav.go("setup-building")}>
+          {on.length === 0 ? "Pick one to continue" : `Connect ${on.length} ${on.length === 1 ? "app" : "apps"}`}
+        </Press>
       }
-      step={3}
+      step={2}
     >
       <h1 className="onb-title set-title-fit mt-4">What should I learn from?</h1>
-      <p className="onb-lede set-picklede">
-        Pick any.
-        <span className="set-onphone">
-          <Glass name="phone" size={14} tone="dim" />
-        </span>
-        means it&apos;s already on your phone.
-      </p>
+      <p className="onb-lede">Pick any. Change them anytime.</p>
 
       <div className="set-groups">
         {APP_GROUPS.map((group) => (
@@ -261,16 +235,15 @@ export function SetupApps() {
                     isDisabled={app.pro}
                     onPress={() => toggle(app.id)}
                   >
-                    {app.icon ? (
-                      <svg aria-hidden="true" fill={logoColor(app.icon)} height="16" viewBox="0 0 24 24" width="16">
-                        <path d={app.icon.path} />
-                      </svg>
+                    <span className="set-pick__logo">
+                      {app.logo ? <AppLogo name={app.logo} size={20} /> : <Glass name="money" size={20} tone="dim" />}
+                    </span>
+                    <span className="set-pick__name">{app.name}</span>
+                    {app.pro ? (
+                      <em>Pro</em>
                     ) : (
-                      <i aria-hidden="true">{app.name[0]}</i>
+                      <i aria-hidden="true">{picked ? <Check className="size-3" strokeWidth={3.6} /> : null}</i>
                     )}
-                    {app.name}
-                    {app.onPhone ? <Glass name="phone" size={13} tone="dim" /> : null}
-                    {app.pro ? <em>Pro</em> : null}
                   </Press>
                 );
               })}
@@ -282,7 +255,7 @@ export function SetupApps() {
   );
 }
 
-/* ---- 4. Building the memory ---- */
+/* ---- 3. Building the memory ---- */
 
 // Three people, each sitting exactly on the outer ring: the far one smallest, the near one largest.
 const FOUND = [
@@ -291,13 +264,13 @@ const FOUND = [
   { ...others[0], x: 247, y: 199, size: 54, at: 44 },
 ];
 
-/** What the memory holds once it is built. Each number counts up with the bar. */
-const BUILT = [
-  { total: 214, label: "people" },
-  { total: 126, label: "plans" },
-  { total: 41, label: "documents" },
-  { total: 38, label: "places" },
+const SOURCES = [
+  { name: "Gmail", done: "2,340 emails read", from: 0, to: 45 },
+  { name: "WhatsApp", done: "86 chats read", from: 45, to: 85 },
+  { name: "Calendar", done: "112 events read", from: 85, to: 100 },
 ];
+
+const TOTAL_PEOPLE = 1284;
 
 export function SetupBuilding() {
   const nav = useBoardNav();
@@ -318,6 +291,7 @@ export function SetupBuilding() {
     const timer = window.setTimeout(() => nav.go("setup-found"), 900);
     return () => window.clearTimeout(timer);
   }, [nav, done]);
+  const count = Math.round((TOTAL_PEOPLE * progress) / 100).toLocaleString("en-US");
 
   return (
     <Shell
@@ -356,32 +330,37 @@ export function SetupBuilding() {
           </Press>
         </>
       }
-      step={4}
+      step={3}
     >
       <div className="set-orbit-space" />
 
-      <h1 className="onb-title set-title-sm">{done ? "Your memory is ready" : "Building your memory"}</h1>
-      <p aria-live="polite" className="onb-lede text-center">
-        Reading your apps and linking the same people, bills and plans.
+      <p aria-live="polite" className="set-count">
+        <b className="tabular">{count}</b>
+        <span>people found so far</span>
       </p>
+      <h1 className="onb-title set-title-sm">{done ? "Your memory is ready" : "Building your memory"}</h1>
 
       <div aria-label="Progress" aria-valuemax={100} aria-valuemin={0} aria-valuenow={progress} className="set-bar" role="progressbar">
         <span style={{ width: `${progress}%` }} />
       </div>
 
-      <ul className="set-built">
-        {BUILT.map((item) => (
-          <li key={item.label}>
-            <b className="tabular">{Math.round((item.total * progress) / 100)}</b>
-            <span>{item.label}</span>
-          </li>
-        ))}
+      <ul className="set-sources">
+        {SOURCES.map((s) => {
+          const state = progress >= s.to ? "done" : progress >= s.from ? "now" : "wait";
+          return (
+            <li key={s.name} data-state={state}>
+              <i aria-hidden="true">{state === "done" ? <Check className="size-3" strokeWidth={3.4} /> : null}</i>
+              <b>{s.name}</b>
+              <span>{state === "done" ? s.done : state === "now" ? "Reading now" : "Up next"}</span>
+            </li>
+          );
+        })}
       </ul>
     </Shell>
   );
 }
 
-/* ---- 5. What Slick found ---- */
+/* ---- 4. What Slick found ---- */
 
 export function SetupFound() {
   const nav = useBoardNav();
@@ -398,12 +377,12 @@ export function SetupFound() {
       back="setup-building"
       footer={
         <>
-          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go(AFTER)}>
-            Show my Home
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-faceid")}>
+            Continue
           </Press>
         </>
       }
-      step={5}
+      step={4}
     >
       <h1 className="onb-title mt-7">Here&apos;s what I found</h1>
       <p className="onb-lede">Every item links back to where it came from.</p>
@@ -429,7 +408,46 @@ export function SetupFound() {
   );
 }
 
-/* ---- 2. Notifications ---- */
+/* ---- 5. Face ID ---- */
+
+export function SetupFaceId() {
+  const nav = useBoardNav();
+
+  return (
+    <Shell
+      back="setup-found"
+      footer={
+        <>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-notify")}>
+            Use Face ID
+          </Press>
+          <Press className="sm-link set-quiet" onPress={() => nav.go("setup-notify")}>
+            Not now
+          </Press>
+        </>
+      }
+      step={5}
+    >
+      <div aria-hidden="true" className="set-face">
+        <span className="set-face__ring" />
+        <span className="set-face__ring" style={{ animationDelay: "1.6s" }} />
+        <span className="set-face__disc">
+          <svg fill="none" height="64" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.6" viewBox="0 0 48 48" width="64">
+            <path d="M6 16v-4a6 6 0 0 1 6-6h4M32 6h4a6 6 0 0 1 6 6v4M42 32v4a6 6 0 0 1-6 6h-4M16 42h-4a6 6 0 0 1-6-6v-4" />
+            <path d="M17 19v3.5M31 19v3.5M24 19v7.5h-2.2M17.5 31.5a9.5 9.5 0 0 0 13 0" />
+          </svg>
+        </span>
+      </div>
+
+      <h1 className="onb-title">Open Slick with a glance</h1>
+      <p className="onb-lede">
+        Face ID keeps your memory private every time you open the app. Payments always ask for Face ID, whichever you choose.
+      </p>
+    </Shell>
+  );
+}
+
+/* ---- 6. Notifications ---- */
 
 const NUDGES = [
   { title: "Rent is due Friday", text: "Pay $1,200 now?", when: "now" },
@@ -442,18 +460,18 @@ export function SetupNotify() {
 
   return (
     <Shell
-      back="setup-promise"
+      back="setup-faceid"
       footer={
         <>
-          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("setup-apps")}>
+          <Press className="sm-btn sm-btn--primary" onPress={() => nav.go(AFTER)}>
             Allow notifications
           </Press>
-          <Press className="sm-link set-quiet" onPress={() => nav.go("setup-apps")}>
+          <Press className="sm-link set-quiet" onPress={() => nav.go(AFTER)}>
             Not now
           </Press>
         </>
       }
-      step={2}
+      step={6}
     >
       <div aria-hidden="true" className="set-nudges">
         {NUDGES.map((n, i) => (

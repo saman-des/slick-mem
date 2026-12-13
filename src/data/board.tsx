@@ -11,7 +11,7 @@ import { HomeB } from "../screens/home/HomeB.tsx";
 import { HomeC } from "../screens/home/HomeC.tsx";
 import { HomeBrief } from "../screens/home/HomeBrief.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
-import { SetupApps, SetupBuilding, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
+import { SetupApps, SetupBuilding, SetupFaceId, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
 export interface BoardScreen {
   /** Unique across the whole board. */
@@ -64,10 +64,11 @@ export const sections: BoardSection[] = [
     title: "First-time setup",
     screens: [
       { id: "setup-promise", title: "1 · The promise", element: <SetupPromise /> },
-      { id: "setup-notify", title: "2 · Notifications", element: <SetupNotify /> },
-      { id: "setup-apps", title: "3 · Pick apps", element: <SetupApps /> },
-      { id: "setup-building", title: "4 · Building memory", element: <SetupBuilding /> },
-      { id: "setup-found", title: "5 · What I found", element: <SetupFound /> },
+      { id: "setup-apps", title: "2 · Pick apps", element: <SetupApps /> },
+      { id: "setup-building", title: "3 · Building memory", element: <SetupBuilding /> },
+      { id: "setup-found", title: "4 · What I found", element: <SetupFound /> },
+      { id: "setup-faceid", title: "5 · Face ID", element: <SetupFaceId /> },
+      { id: "setup-notify", title: "6 · Notifications", element: <SetupNotify /> },
     ],
   },
   {
@@ -96,10 +97,11 @@ export const links: BoardLink[] = [
   { from: "log-in", to: "login-code" },
   { from: "login-code", to: "login-restore" },
   { from: "login-restore", to: "unlock" },
-  { from: "setup-promise", to: "setup-notify" },
-  { from: "setup-notify", to: "setup-apps" },
+  { from: "setup-promise", to: "setup-apps" },
   { from: "setup-apps", to: "setup-building" },
   { from: "setup-building", to: "setup-found" },
+  { from: "setup-found", to: "setup-faceid" },
+  { from: "setup-faceid", to: "setup-notify" },
   { from: "getting-in", to: "first-time-setup", label: "after sign-up" },
   { from: "first-time-setup", to: "home-brief-section" },
 ];
