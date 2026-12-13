@@ -59,7 +59,7 @@ export const sections: BoardSection[] = [
       { id: "welcome", title: "Welcome", row: "Sign up", element: <Welcome /> },
       { id: "sign-up", title: "Your number", row: "Sign up", element: <Auth mode="signup" /> },
       { id: "text-code", title: "Text code", row: "Sign up", element: <Code /> },
-      { id: "your-name", title: "Your name", row: "Sign up", element: <YourName /> },
+      { id: "your-name", title: "Username", row: "Sign up", element: <YourName /> },
       { id: "log-in", title: "Welcome back", row: "Log in", element: <Auth mode="login" /> },
       { id: "login-code", title: "Text code", row: "Log in", element: <Code flow="login" /> },
       { id: "login-restore", title: "Bringing your memory", row: "Log in", element: <Restoring /> },

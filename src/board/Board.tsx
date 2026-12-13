@@ -278,7 +278,7 @@ export function Board() {
                       <Caret aria-hidden="true" className="size-3.5" />
                     </button>
                     <button
-                      className={`${ROW} px-1.5 font-medium ${sectionHidden ? "text-muted/50" : section.id === selectedSectionId ? "text-foreground" : "text-foreground/85"} ${CAN_HIDE ? "pr-8" : ""}`}
+                      className={`${ROW} px-1.5 text-sm font-semibold ${sectionHidden ? "text-muted/50" : section.id === selectedSectionId ? "text-foreground" : "text-foreground/85"} ${CAN_HIDE ? "pr-8" : ""}`}
                       disabled={sectionHidden}
                       type="button"
                       onClick={() => jumpToSection(section.id)}
@@ -312,7 +312,11 @@ export function Board() {
 
                         return (
                           <Fragment key={screen.id}>
-                          {startsRow ? <p className="pb-0.5 pl-9 pt-2 text-xs font-semibold text-foreground/70">{screen.row}</p> : null}
+                          {startsRow ? (
+                            <p className="mb-0.5 ml-9 mr-2 mt-2.5 flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted/80 after:h-px after:flex-1 after:bg-border">
+                              {screen.row}
+                            </p>
+                          ) : null}
                           <div className="group relative">
                             <button
                               aria-current={isSelected ? "true" : undefined}
@@ -466,7 +470,7 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
             style={{ left: section.rect.x, top: section.rect.y, width: section.rect.w, height: section.rect.h }}
           />
           <div
-            className={`board-label cursor-pointer pb-2.5 text-sm font-semibold ${
+            className={`board-label cursor-pointer pb-2.5 text-lg font-semibold ${
               section.id === selectedSectionId ? "text-foreground" : "text-foreground/75"
             }`}
             data-section-id={section.id}
@@ -479,13 +483,19 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
             {section.title}
           </div>
           {section.rows.map((row) => (
-            <div
-              key={row.label}
-              className="board-label pb-1 text-[15px] font-semibold text-foreground/85"
-              style={{ left: row.x + 6, top: row.y + 50 }}
-            >
-              {row.label}
-            </div>
+            <Fragment key={row.label}>
+              {/* A group inside the section: its own frame, with its name sitting on the top edge like a tab. */}
+              <div
+                className="absolute rounded-[40px] border border-foreground/15 bg-foreground/[0.035]"
+                style={{ left: row.rect.x, top: row.rect.y, width: row.rect.w, height: row.rect.h }}
+              />
+              <div
+                className="board-tab rounded-full border border-foreground/20 bg-background px-3 py-1 text-[13px] font-medium text-foreground"
+                style={{ left: row.rect.x + 40, top: row.rect.y }}
+              >
+                {row.label}
+              </div>
+            </Fragment>
           ))}
         </Fragment>
       ))}
@@ -529,7 +539,7 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
         return (
           <Fragment key={screen.id}>
             <div
-              className={`board-label pb-3 text-[13px] ${selected ? "font-medium text-accent" : "text-muted"}`}
+              className={`board-label board-name pb-3 text-[13px] ${selected ? "font-medium text-accent" : "text-muted"}`}
               data-screen-id={screen.id}
               style={{
                 left: screen.rect.x + 20,

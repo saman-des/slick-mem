@@ -24,6 +24,9 @@ export const MAX_ZOOM = 4;
 /** How much one click of a mouse wheel zooms, with Ctrl held. */
 const WHEEL_STEP = 1.12;
 
+/** Below this zoom a screen is too small for the blur behind glass to be seen. */
+const FAR_ZOOM = 0.5;
+
 const STORAGE_KEY = "sm-board-view-2";
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
@@ -45,6 +48,8 @@ export function useViewport({ container, world, onZoom, onTap }: Options) {
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const frame = useRef(0);
   const saveTimer = useRef(0);
+  const settleTimer = useRef(0);
+  const moving = useRef(false);
   /** True once the user has moved the board themselves (drag, scroll, a button, a jump). */
   const interacted = useRef(false);
   const callbacks = useRef({ onZoom, onTap });
@@ -59,6 +64,28 @@ export function useViewport({ container, world, onZoom, onTap }: Options) {
       const worldEl = world.current;
       const containerEl = container.current;
       if (!worldEl || !containerEl) return;
+
+      // While the board is moving it is stretched as a picture instead of being redrawn on every
+      // frame; a moment after it stops it is redrawn once, sharp. This is what keeps zooming smooth.
+      if (!moving.current) {
+        moving.current = true;
+        worldEl.style.willChange = "transform";
+      }
+      window.clearTimeout(settleTimer.current);
+      settleTimer.current = window.setTimeout(() => {
+        moving.current = false;
+        worldEl.style.willChange = "";
+      }, 160);
+
+      // Seen from far away, the costly effects inside each screen are switched off (see index.css).
+      const far = k < FAR_ZOOM;
+      if (far !== (worldEl.dataset.far === "true")) {
+        if (far) worldEl.dataset.far = "true";
+        else delete worldEl.dataset.far;
+      }
+
+      // Further out still, a screen's name no longer fits above it, so the names step aside for the group tabs.
+      worldEl.toggleAttribute("data-tiny", k < 0.2);
 
       worldEl.style.transform = `translate(${next.x}px, ${next.y}px) scale(${k})`;
       worldEl.style.setProperty("--k", String(k));
@@ -309,6 +336,7 @@ export function useViewport({ container, world, onZoom, onTap }: Options) {
     return () => {
       stop();
       window.clearTimeout(saveTimer.current);
+      window.clearTimeout(settleTimer.current);
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("pointerdown", onPointerDown);
       el.removeEventListener("pointermove", onPointerMove);

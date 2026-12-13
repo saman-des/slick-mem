@@ -12,6 +12,9 @@ const SECTION_GAP = 280;
 const ROW_GAP = 130;
 /** Space above a line of screens for its name, when the section names its lines. */
 export const ROW_LABEL_H = 170;
+/** A named line is framed: the frame starts this far down, and pads its screens by this much. */
+const ROW_TOP = 56;
+const ROW_PAD = 36;
 /** Space above each phone for its name. */
 export const LABEL_H = 44;
 const EDGE_GAP = 14;
@@ -36,8 +39,8 @@ export interface PlacedSection {
   title: string;
   rect: Rect;
   screens: PlacedScreen[];
-  /** Named lines of screens, when the section has them. The point is the top-left of the line. */
-  rows: { label: string; x: number; y: number }[];
+  /** Named lines of screens, when the section has them. Each is a framed group of its own. */
+  rows: { label: string; rect: Rect }[];
 }
 
 export interface PlacedLink {
@@ -89,7 +92,18 @@ export function computeLayout(sections: BoardSection[], links: BoardLink[]): Boa
     const rows: PlacedSection["rows"] = [];
     lines.forEach((line, r) => {
       const top = rect.y + SECTION_PAD + r * (lineH + ROW_GAP);
-      if (named && line.label) rows.push({ label: line.label, x: rect.x + SECTION_PAD, y: top });
+      if (named && line.label) {
+        const n = Math.max(1, line.screens.length);
+        rows.push({
+          label: line.label,
+          rect: {
+            x: rect.x + SECTION_PAD - ROW_PAD,
+            y: top + ROW_TOP,
+            w: n * PHONE.w + (n - 1) * SCREEN_GAP + ROW_PAD * 2,
+            h: lineH - ROW_TOP + ROW_PAD,
+          },
+        });
+      }
       line.screens.forEach((screen, i) => {
         screens.push({
           ...screen,

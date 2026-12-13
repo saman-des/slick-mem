@@ -12,16 +12,16 @@ import "./auth.css";
 import { BackButton, LogoMark } from "./parts.tsx";
 
 /**
- * Your name. Only people who sign up with a phone number see this: Apple and
- * Google already pass a name along. The line under the fields shows how Slick
- * will greet them, and changes as they type.
+ * Username. One field: what Slick, and anyone you share with, will call you.
+ * It is tidied as you type (lower case, no spaces), and the line under the
+ * field shows the handle you will get.
  */
 export function YourName() {
   const nav = useBoardNav();
   // On the board the screen is shown filled in. Opened full screen it starts empty.
-  const [first, setFirst] = useState(nav.live ? "" : "Alex");
-  const [last, setLast] = useState("");
-  const name = first.trim();
+  const [typed, setTyped] = useState(nav.live ? "" : "alex");
+  // Letters, numbers, dots and underscores only.
+  const name = typed.toLowerCase().replace(/[^a-z0-9._]/g, "").slice(0, 20);
 
   return (
     <PhoneFrame
@@ -41,24 +41,26 @@ export function YourName() {
           <span className="w-11" />
         </header>
 
-        <h1 className="onb-title mt-8">What should I call you?</h1>
-        <p className="onb-lede">Apple and Google tell me your name. With a phone number, I just ask.</p>
+        <h1 className="onb-title mt-8">Pick a username</h1>
+        <p className="onb-lede">It is what I will call you, and what people see when you share with them.</p>
 
         <div className="mt-7 flex flex-col gap-4">
-          <TextField className="onb-field" name="first-name" value={first} onChange={setFirst}>
-            <Label className="onb-label">First name</Label>
-            <Input autoComplete="given-name" className="onb-input" placeholder="Alex" />
-          </TextField>
-          <TextField className="onb-field" name="last-name" value={last} onChange={setLast}>
-            <Label className="onb-label">Last name (optional)</Label>
-            <Input autoComplete="family-name" className="onb-input" />
+          <TextField className="onb-field" name="username" value={name} onChange={setTyped}>
+            <Label className="onb-label">Username</Label>
+            <Input
+              autoCapitalize="none"
+              autoComplete="username"
+              className="onb-input"
+              placeholder="alex"
+              spellCheck={false}
+            />
           </TextField>
         </div>
 
         <p aria-live="polite" className="onb-greet">
           <LogoMark size={30} />
           <span>
-            <b>&ldquo;Morning{name ? `, ${name}` : ""}.&rdquo;</b>
+            <b>{name ? `@${name} is yours.` : "Letters, numbers, dots and underscores."}</b>
             You can change it anytime in your profile.
           </span>
         </p>

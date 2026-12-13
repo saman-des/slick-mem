@@ -135,7 +135,25 @@ body {
   white-space: nowrap;
 }
 
+/* A group's name, sitting on the top edge of its frame. Same on-screen size at every zoom. */
+.board-tab {
+  position: absolute;
+  transform: translateY(-50%) scale(var(--inv));
+  transform-origin: left center;
+  white-space: nowrap;
+}
+
+/*
+  Keeping the board fast as it grows:
+  - each screen is sealed off (contain), so a change inside one never makes the browser re-measure the others;
+  - screens outside the window are not drawn at all (content-visibility);
+  - seen from far away, the blur behind glass is switched off. It costs the most and cannot be seen at that size.
+*/
 .board-screen {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 410px 864px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09);
   position: absolute;
   border-radius: 60px;
   outline: calc(2px * var(--inv)) solid transparent;
@@ -147,6 +165,13 @@ body {
 }
 .board-screen[data-selected] {
   outline-color: var(--accent);
+}
+.board-world[data-tiny] .board-name {
+  display: none;
+}
+.board-world[data-far] .board-screen * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 .board-link {
