@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { Auth } from "../screens/auth/Auth.tsx";
 import { Code } from "../screens/auth/Code.tsx";
+import { YourName } from "../screens/auth/Name.tsx";
+import { Restoring, SignInAlert, Unlock } from "../screens/auth/Return.tsx";
 import { Splash } from "../screens/auth/Splash.tsx";
 import { Welcome } from "../screens/auth/Welcome.tsx";
 import { HomeA } from "../screens/home/HomeA.tsx";
@@ -15,6 +17,11 @@ export interface BoardScreen {
   /** Unique across the whole board. */
   id: string;
   title: string;
+  /**
+   * Optional line within the section. Screens that share a row name sit side by
+   * side on one line, under that name; a new name starts a new line below.
+   */
+  row?: string;
   /** The whole designed screen, phone frame included. Leave out for a blank phone. */
   element?: ReactNode;
 }
@@ -40,12 +47,16 @@ export const sections: BoardSection[] = [
     id: "getting-in",
     title: "Getting in",
     screens: [
-      { id: "splash", title: "Splash", element: <Splash /> },
-      { id: "welcome", title: "Welcome", element: <Welcome /> },
-      { id: "sign-up", title: "Sign up", element: <Auth mode="signup" /> },
-      { id: "text-code", title: "Text code", element: <Code /> },
-      { id: "log-in", title: "Log in", element: <Auth mode="login" /> },
-      { id: "login-code", title: "Log in code", element: <Code flow="login" /> },
+      { id: "splash", title: "Splash", row: "Sign up", element: <Splash /> },
+      { id: "welcome", title: "Welcome", row: "Sign up", element: <Welcome /> },
+      { id: "sign-up", title: "Your number", row: "Sign up", element: <Auth mode="signup" /> },
+      { id: "text-code", title: "Text code", row: "Sign up", element: <Code /> },
+      { id: "your-name", title: "Your name", row: "Sign up", element: <YourName /> },
+      { id: "log-in", title: "Welcome back", row: "Log in", element: <Auth mode="login" /> },
+      { id: "login-code", title: "Text code", row: "Log in", element: <Code flow="login" /> },
+      { id: "login-restore", title: "Bringing your memory", row: "Log in", element: <Restoring /> },
+      { id: "unlock", title: "Unlock", row: "Log in", element: <Unlock /> },
+      { id: "signin-alert", title: "New sign-in alert", row: "Log in", element: <SignInAlert /> },
     ],
   },
   {
@@ -82,7 +93,10 @@ export const links: BoardLink[] = [
   { from: "splash", to: "welcome" },
   { from: "welcome", to: "sign-up" },
   { from: "sign-up", to: "text-code" },
+  { from: "text-code", to: "your-name" },
   { from: "log-in", to: "login-code" },
+  { from: "login-code", to: "login-restore" },
+  { from: "login-restore", to: "unlock" },
   { from: "setup-promise", to: "setup-apps" },
   { from: "setup-apps", to: "setup-building" },
   { from: "setup-building", to: "setup-found" },

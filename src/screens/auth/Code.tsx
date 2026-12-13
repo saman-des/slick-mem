@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import "@fontsource-variable/manrope/index.css";
 import { InputOTP } from "@heroui/react";
@@ -14,9 +14,9 @@ import { BackButton, LogoMark } from "./parts.tsx";
 
 const FLOW = {
   /** After signing up: confirm the number, then start the first-time setup. */
-  signup: { back: "sign-up", next: "setup-promise", action: "Verify and continue" },
-  /** After logging in: confirm the number, then straight to the Brief. */
-  login: { back: "log-in", next: "home-brief", action: "Log in" },
+  signup: { back: "sign-up", next: "your-name", action: "Verify and continue" },
+  /** After logging in: confirm the number, then the memory comes to this phone. */
+  login: { back: "log-in", next: "login-restore", action: "Log in" },
 } as const;
 
 /** Text code. The step after typing a phone number, for both sign up and log in. */
@@ -25,6 +25,14 @@ export function Code({ flow = "signup" }: { flow?: keyof typeof FLOW }) {
   const step = FLOW[flow];
   const [code, setCode] = useState("");
   const done = code.length === 6;
+  // A new code can be asked for after a short wait. On the board the count holds still.
+  const [wait, setWait] = useState(24);
+
+  useEffect(() => {
+    if (!nav.live || wait === 0) return;
+    const timer = window.setTimeout(() => setWait((w) => w - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [nav.live, wait]);
 
   return (
     <PhoneFrame
@@ -49,7 +57,7 @@ export function Code({ flow = "signup" }: { flow?: keyof typeof FLOW }) {
         </span>
         <h1 className="onb-title mt-5">Enter the code</h1>
         <p className="onb-lede">
-          We texted a 6-digit code to <b>+1 (415) 555-0134</b>. It expires in 10 minutes.
+          Sent to <b>+1 (415) 555-0134</b>.
         </p>
 
         <InputOTP aria-label="6-digit code" className="onb-otp" maxLength={6} value={code} onChange={setCode}>
@@ -69,11 +77,17 @@ export function Code({ flow = "signup" }: { flow?: keyof typeof FLOW }) {
         <Press className="sm-btn sm-btn--primary mt-7" isDisabled={!done} onPress={() => nav.go(step.next)}>
           {step.action}
         </Press>
-        <p className="onb-hint text-center">It fills in by itself when the text arrives.</p>
+        <p className="onb-hint text-center">Fills in from Messages when the text arrives.</p>
 
         <p className="onb-swap">
           Didn&apos;t get it?{" "}
-          <Press className="sm-link onb-swap__link">Send a new code</Press>
+          {wait > 0 ? (
+            <span className="tabular">Resend in 0:{String(wait).padStart(2, "0")}</span>
+          ) : (
+            <Press className="sm-link onb-swap__link" onPress={() => setWait(24)}>
+              Send a new code
+            </Press>
+          )}
         </p>
       </div>
     </PhoneFrame>

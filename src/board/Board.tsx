@@ -21,7 +21,7 @@ const TOOLBAR_INSET = 76;
  */
 export function Board() {
   useEffect(() => {
-    document.title = "SlickMemory design board";
+    document.title = "SlickMem design board";
   }, []);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -250,7 +250,7 @@ export function Board() {
           style={{ width: PANEL_W }}
         >
           <div className="flex items-center gap-2 py-2 pl-4 pr-2">
-            <h1 className="flex-1 text-sm font-semibold">SlickMemory</h1>
+            <h1 className="flex-1 text-sm font-semibold">SlickMem</h1>
             <Button isIconOnly aria-label="Hide sections panel" size="sm" variant="ghost" onPress={() => setPanelOpen(false)}>
               <PanelLeftClose className="size-4" />
             </Button>
@@ -304,13 +304,16 @@ export function Board() {
                   </div>
 
                   {open
-                    ? section.screens.map((screen) => {
+                    ? section.screens.map((screen, index) => {
+                        const startsRow = screen.row && screen.row !== section.screens[index - 1]?.row;
                         const isHidden = sectionHidden || hidden.has(screen.id);
                         const isSelected = screen.id === selectedId;
                         const EyeIcon = isHidden ? EyeOff : Eye;
 
                         return (
-                          <div key={screen.id} className="group relative">
+                          <Fragment key={screen.id}>
+                          {startsRow ? <p className="pb-0.5 pl-9 pt-2 text-xs font-semibold text-foreground/70">{screen.row}</p> : null}
+                          <div className="group relative">
                             <button
                               aria-current={isSelected ? "true" : undefined}
                               className={`${ROW} pl-9 pr-9 ${
@@ -336,6 +339,7 @@ export function Board() {
                             </button>
                             ) : null}
                           </div>
+                          </Fragment>
                         );
                       })
                     : null}
@@ -474,6 +478,15 @@ const World = memo(function World({ layout, selectedId, selectedSectionId }: Wor
           >
             {section.title}
           </div>
+          {section.rows.map((row) => (
+            <div
+              key={row.label}
+              className="board-label pb-1 text-[15px] font-semibold text-foreground/85"
+              style={{ left: row.x + 6, top: row.y + 50 }}
+            >
+              {row.label}
+            </div>
+          ))}
         </Fragment>
       ))}
 

@@ -15,14 +15,14 @@ import { shownSections as sections } from "../data/visible.ts";
  */
 export function StudioList() {
   useEffect(() => {
-    document.title = "SlickMemory design board";
+    document.title = "SlickMem design board";
   }, []);
 
   let count = 0;
 
   return (
     <main className="min-h-dvh bg-background px-4 pb-10 pt-6 text-foreground">
-      <h1 className="text-xl font-semibold tracking-tight">SlickMemory designs</h1>
+      <h1 className="text-xl font-semibold tracking-tight">SlickMem designs</h1>
       <p className="mt-1 text-sm text-muted">
         Tap a screen to open it. Buttons inside a screen move through the flow. For the full board, open this page
         on a computer.

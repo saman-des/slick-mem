@@ -89,12 +89,8 @@ export function Welcome() {
         <section className="onb-sheet">
           <h1 className="onb-title">
             Hi, I&apos;m Slick.
-            <br />
-            Your personal secretary.
           </h1>
-          <p className="onb-lede">
-            I remember your people and plans, get things ready for you, and never act without your OK.
-          </p>
+          <p className="onb-lede">The AI that remembers your life, so you don&apos;t have to.</p>
           <div className="mt-6 flex flex-col gap-3">
             <Press className="sm-btn sm-btn--primary" onPress={() => nav.go("sign-up")}>
               Get started
@@ -104,7 +100,7 @@ export function Welcome() {
             </Press>
           </div>
           <p className="onb-legal">
-            By continuing you agree to the <u>Terms</u> and <u>Privacy Policy</u>.
+            By continuing you agree to the <u>Terms</u> and <u>Privacy Policy</u>. No passwords, ever.
           </p>
         </section>
       </div>

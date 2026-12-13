@@ -6,6 +6,7 @@ import { Input, Label, TextField } from "@heroui/react";
 import { useBoardNav } from "../../board/nav.tsx";
 import { PhoneFrame } from "../../components/PhoneFrame.tsx";
 import "../home/home.css";
+import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import { SilkStill } from "./art.tsx";
 import "./auth.css";
@@ -16,14 +17,14 @@ type Mode = "signup" | "login";
 const COPY = {
   signup: {
     title: "Create your account",
-    lede: "No password and no forms. Just your number.",
+    lede: "We'll text you a code. No password, no forms.",
     next: "text-code",
     swapLead: "Already have an account?",
     swapAction: "Log in",
   },
   login: {
     title: "Welcome back",
-    lede: "Log in the same way you signed up.",
+    lede: "Log in the same way you signed up. Your memory comes back on any phone.",
     next: "login-code",
     swapLead: "New to SlickMem?",
     swapAction: "Create an account",
@@ -90,11 +91,18 @@ export function Auth({ mode: initial }: { mode: Mode }) {
           </span>
           <Input autoComplete="tel-national" className="onb-input" inputMode="tel" placeholder="(415) 555-0134" />
         </TextField>
-        <p className="onb-hint">We&apos;ll text you a 6-digit code.</p>
+        <p className="onb-hint">Standard text rates may apply.</p>
 
         <Press className="sm-btn sm-btn--primary mt-5" isDisabled={!ready} onPress={() => nav.go(copy.next)}>
-          Continue
+          Send code
         </Press>
+
+        {mode === "login" ? (
+          <p className="onb-note">
+            <Glass name="lock" size={18} tone="dim" />
+            Your memory is encrypted on our servers, so a new or lost phone isn&apos;t a problem.
+          </p>
+        ) : null}
 
         <p className="onb-swap">
           {copy.swapLead}{" "}

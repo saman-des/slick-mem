@@ -50,7 +50,7 @@ export function Solo() {
   const nav = useMemo(() => ({ live: true, go: (target: string) => navigate(`/studio/s/${target}`) }), [navigate]);
 
   useEffect(() => {
-    document.title = screen ? `${screen.title} · SlickMemory designs` : "SlickMemory designs";
+    document.title = screen ? `${screen.title} · SlickMem designs` : "SlickMem designs";
   }, [screen]);
 
   if (!screen) {

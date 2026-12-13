@@ -8,6 +8,10 @@ export const PHONE = { w: 410, h: 864 };
 const SCREEN_GAP = 150;
 const SECTION_PAD = 72;
 const SECTION_GAP = 280;
+/** Space between two lines of screens in one section. */
+const ROW_GAP = 130;
+/** Space above a line of screens for its name, when the section names its lines. */
+export const ROW_LABEL_H = 170;
 /** Space above each phone for its name. */
 export const LABEL_H = 44;
 const EDGE_GAP = 14;
@@ -32,6 +36,8 @@ export interface PlacedSection {
   title: string;
   rect: Rect;
   screens: PlacedScreen[];
+  /** Named lines of screens, when the section has them. The point is the top-left of the line. */
+  rows: { label: string; x: number; y: number }[];
 }
 
 export interface PlacedLink {
@@ -59,26 +65,46 @@ export function computeLayout(sections: BoardSection[], links: BoardLink[]): Boa
   let y = 0;
 
   for (const section of sections) {
-    const count = Math.max(1, section.screens.length);
+    // Screens that share a row name sit on one line. No names: one line.
+    const lines: { label: string; screens: BoardSection["screens"] }[] = [];
+    for (const screen of section.screens) {
+      const label = screen.row ?? "";
+      const line = lines.find((l) => l.label === label);
+      if (line) line.screens.push(screen);
+      else lines.push({ label, screens: [screen] });
+    }
+    if (lines.length === 0) lines.push({ label: "", screens: [] });
+
+    const named = lines.some((l) => l.label);
+    const lineH = (named ? ROW_LABEL_H : 0) + LABEL_H + PHONE.h;
+    const widest = Math.max(1, ...lines.map((l) => l.screens.length));
     const rect: Rect = {
       x: 0,
       y,
-      w: SECTION_PAD * 2 + count * PHONE.w + (count - 1) * SCREEN_GAP,
-      h: SECTION_PAD * 2 + LABEL_H + PHONE.h,
+      w: SECTION_PAD * 2 + widest * PHONE.w + (widest - 1) * SCREEN_GAP,
+      h: SECTION_PAD * 2 + lines.length * lineH + (lines.length - 1) * ROW_GAP,
     };
 
-    const screens: PlacedScreen[] = section.screens.map((screen, i) => ({
-      ...screen,
-      sectionId: section.id,
-      rect: {
-        x: rect.x + SECTION_PAD + i * (PHONE.w + SCREEN_GAP),
-        y: rect.y + SECTION_PAD + LABEL_H,
-        w: PHONE.w,
-        h: PHONE.h,
-      },
-    }));
+    const screens: PlacedScreen[] = [];
+    const rows: PlacedSection["rows"] = [];
+    lines.forEach((line, r) => {
+      const top = rect.y + SECTION_PAD + r * (lineH + ROW_GAP);
+      if (named && line.label) rows.push({ label: line.label, x: rect.x + SECTION_PAD, y: top });
+      line.screens.forEach((screen, i) => {
+        screens.push({
+          ...screen,
+          sectionId: section.id,
+          rect: {
+            x: rect.x + SECTION_PAD + i * (PHONE.w + SCREEN_GAP),
+            y: top + (named ? ROW_LABEL_H : 0) + LABEL_H,
+            w: PHONE.w,
+            h: PHONE.h,
+          },
+        });
+      });
+    });
 
-    placedSections.push({ id: section.id, title: section.title, rect, screens });
+    placedSections.push({ id: section.id, title: section.title, rect, screens, rows });
     y += rect.h + SECTION_GAP;
   }
 
