@@ -16,6 +16,7 @@ import { Glass, type GlassName } from "../home/icons.tsx";
 import { Disc, Press } from "../home/parts.tsx";
 import { AppLogo, type LogoName } from "./logos.tsx";
 import "./setup.css";
+import { MemoryTally } from "./Tally.tsx";
 
 /**
  * First-time setup: the six screens between "account created" and Home.
@@ -273,14 +274,6 @@ const FOUND = [
   { ...others[0], x: 247, y: 199, size: 54, at: 44 },
 ];
 
-const SOURCES = [
-  { name: "Gmail", done: "2,340 emails read", from: 0, to: 45 },
-  { name: "WhatsApp", done: "86 chats read", from: 45, to: 85 },
-  { name: "Calendar", done: "112 events read", from: 85, to: 100 },
-];
-
-const TOTAL_PEOPLE = 1284;
-
 export function SetupBuilding() {
   const nav = useBoardNav();
   // On the board this screen holds still part-way through. Opened full screen it runs for real.
@@ -300,7 +293,6 @@ export function SetupBuilding() {
     const timer = window.setTimeout(() => nav.go("setup-found"), 900);
     return () => window.clearTimeout(timer);
   }, [nav, done]);
-  const count = Math.round((TOTAL_PEOPLE * progress) / 100).toLocaleString("en-US");
 
   return (
     <Shell
@@ -343,28 +335,12 @@ export function SetupBuilding() {
     >
       <div className="set-orbit-space" />
 
-      <p aria-live="polite" className="set-count">
-        <b className="tabular">{count}</b>
-        <span>people found so far</span>
-      </p>
       <h1 className="onb-title set-title-sm">{done ? "Your memory is ready" : "Building your memory"}</h1>
+      <p aria-live="polite" className="onb-lede set-lede-sm">
+        {done ? "Everything is linked up." : "Reading your apps and linking the same people, bills and plans."}
+      </p>
 
-      <div aria-label="Progress" aria-valuemax={100} aria-valuemin={0} aria-valuenow={progress} className="set-bar" role="progressbar">
-        <span style={{ width: `${progress}%` }} />
-      </div>
-
-      <ul className="set-sources">
-        {SOURCES.map((s) => {
-          const state = progress >= s.to ? "done" : progress >= s.from ? "now" : "wait";
-          return (
-            <li key={s.name} data-state={state}>
-              <i aria-hidden="true">{state === "done" ? <Check className="size-3" strokeWidth={3.4} /> : null}</i>
-              <b>{s.name}</b>
-              <span>{state === "done" ? s.done : state === "now" ? "Reading now" : "Up next"}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <MemoryTally progress={progress} />
     </Shell>
   );
 }

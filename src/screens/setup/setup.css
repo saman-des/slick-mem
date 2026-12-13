@@ -373,6 +373,17 @@
   box-shadow: 0 0 14px rgb(120 180 255 / 0.9);
   transition: width 200ms linear;
 }
+.set .set-lede-sm {
+  margin-top: 8px;
+  font-size: 14.5px;
+  text-align: center;
+  text-wrap: balance;
+}
+/* The bar and the list under it, shared by building and bringing back a memory. */
+.set-tally {
+  width: 100%;
+  text-align: left;
+}
 .set-sources {
   display: grid;
   gap: 2px;
@@ -382,7 +393,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
+  min-height: 33px;
   color: var(--ink-2);
   font-size: 14px;
 }

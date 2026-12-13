@@ -8,6 +8,7 @@ import "../home/home.css";
 import { Glass } from "../home/icons.tsx";
 import { Press } from "../home/parts.tsx";
 import "../setup/setup.css";
+import { MemoryTally } from "../setup/Tally.tsx";
 import { Silk, SilkStill } from "./art.tsx";
 import "./auth.css";
 import { LogoMark } from "./parts.tsx";
@@ -19,12 +20,6 @@ import { LogoMark } from "./parts.tsx";
  *   2. Unlock       Face ID (or passcode) every time the app opens
  *   3. SignInAlert  the notification their other phones get
  */
-
-const RESTORED = [
-  { total: 214, label: "people" },
-  { total: 86, label: "documents" },
-  { total: 1204, label: "facts" },
-];
 
 /** Bringing the memory to this phone. Moves on by itself when it is done. */
 export function Restoring() {
@@ -66,18 +61,7 @@ export function Restoring() {
           {done ? "Your memory is on this phone." : "Bringing your memory to this phone..."}
         </p>
 
-        <div aria-label="Progress" aria-valuemax={100} aria-valuemin={0} aria-valuenow={progress} className="set-bar onb-arrive__bar" role="progressbar">
-          <span style={{ width: `${progress}%` }} />
-        </div>
-
-        <ul className="onb-stats">
-          {RESTORED.map((item) => (
-            <li key={item.label}>
-              <b className="tabular">{Math.round((item.total * progress) / 100).toLocaleString("en-US")}</b>
-              <span>{item.label}</span>
-            </li>
-          ))}
-        </ul>
+        <MemoryTally progress={progress} />
 
         <span className="flex-1" />
         <p className="onb-hint text-center">Moves on by itself when done.</p>
