@@ -152,6 +152,8 @@ interface AppChoice {
   logo?: LogoName;
   /** Only on the Pro plan. */
   pro?: boolean;
+  /** Already on the phone, so it connects without a sign-in. Marked with a dot. */
+  onPhone?: boolean;
 }
 
 /** A sample list. Swap in the real set of apps the product supports. */
@@ -161,14 +163,14 @@ const APP_GROUPS: { title: string; apps: AppChoice[] }[] = [
     apps: [
       { id: "gmail", name: "Gmail", logo: "gmail" },
       { id: "outlook", name: "Outlook", logo: "outlook" },
-      { id: "apple-mail", name: "Apple Mail", logo: "apple" },
+      { id: "apple-mail", name: "Apple Mail", logo: "apple", onPhone: true },
       { id: "yahoo", name: "Yahoo Mail", logo: "yahoo" },
     ],
   },
   {
     title: "Chat",
     apps: [
-      { id: "imessage", name: "iMessage", logo: "imessage" },
+      { id: "imessage", name: "iMessage", logo: "imessage", onPhone: true },
       { id: "whatsapp", name: "WhatsApp", logo: "whatsapp" },
       { id: "slack", name: "Slack", logo: "slack" },
       { id: "discord", name: "Discord", logo: "discord" },
@@ -178,8 +180,8 @@ const APP_GROUPS: { title: string; apps: AppChoice[] }[] = [
     title: "Calendar & contacts",
     apps: [
       { id: "google-calendar", name: "Google Calendar", logo: "googleCalendar" },
-      { id: "apple-calendar", name: "Apple Calendar", logo: "apple" },
-      { id: "contacts", name: "Contacts", logo: "apple" },
+      { id: "apple-calendar", name: "Apple Calendar", logo: "apple", onPhone: true },
+      { id: "contacts", name: "Contacts", logo: "apple", onPhone: true },
     ],
   },
   {
@@ -187,7 +189,7 @@ const APP_GROUPS: { title: string; apps: AppChoice[] }[] = [
     apps: [
       { id: "notion", name: "Notion", logo: "notion" },
       { id: "drive", name: "Google Drive", logo: "googleDrive" },
-      { id: "apple-notes", name: "Apple Notes", logo: "apple" },
+      { id: "apple-notes", name: "Apple Notes", logo: "apple", onPhone: true },
       { id: "dropbox", name: "Dropbox", logo: "dropbox" },
     ],
   },
@@ -238,7 +240,10 @@ export function SetupApps() {
                     <span className="set-pick__logo">
                       {app.logo ? <AppLogo name={app.logo} size={20} /> : <Glass name="money" size={20} tone="dim" />}
                     </span>
-                    <span className="set-pick__name">{app.name}</span>
+                    <span className="set-pick__name">
+                      {app.name}
+                      {app.onPhone ? <span aria-label="already on your phone" className="set-dot" role="img" /> : null}
+                    </span>
                     {app.pro ? (
                       <em>Pro</em>
                     ) : (
@@ -251,6 +256,10 @@ export function SetupApps() {
           </section>
         ))}
       </div>
+      <p className="set-key">
+        <span aria-hidden="true" className="set-dot" />
+        Already on your phone, no sign-in needed
+      </p>
     </Shell>
   );
 }

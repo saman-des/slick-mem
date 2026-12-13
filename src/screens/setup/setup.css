@@ -530,9 +530,9 @@
 .set-groups {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: 8px;
   min-height: 0;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 .set-groups h2 {
   margin: 0 0 5px 2px;
@@ -583,12 +583,41 @@
   width: 20px;
   height: 20px;
 }
+/* The button underneath resizes any icon inside it to 16px and adds a margin,
+   which pushed the logos off centre. Put them back: 20px, no margin. */
+.sm .set-pick .set-pick__logo > *,
+.sm .set-pick .set-pick__logo svg {
+  display: block;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+}
 .set-pick__name {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 20px;
   white-space: nowrap;
+}
+/* A small dot: this app is already on the phone, so there is no sign-in. */
+.set-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5fe3a1;
+  box-shadow: 0 0 6px rgb(95 227 161 / 0.7);
+}
+.set-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 7px;
+  color: var(--ink-2);
+  font-size: 12.5px;
 }
 /* The tick: a small badge on the corner, only once the app is picked. */
 .set-pick i {
