@@ -27,7 +27,7 @@ export function Dock({ active }: { active: string }) {
       className="n-tab"
       onPress={nav.has(t.id) ? () => nav.go(t.id) : undefined}
     >
-      <Glass name={t.icon} size={26} tone={active === t.id ? "tint" : "dim"} />
+      <Glass name={t.icon} size={23} tone={active === t.id ? "tint" : "dim"} />
       <span className="n-tab__label">{t.label}</span>
     </Press>
   );
