@@ -513,3 +513,116 @@
   opacity: 0;
   animation: set-pulse 3.2s ease-out infinite;
 }
+
+/* ---- One quiet line under a list: the thing that is always true ---- */
+.set-pledge {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* ---- 3. Pick apps: chips, grouped by what they hold ---- */
+.set-picklede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.set-onphone {
+  display: inline-grid;
+  place-items: center;
+}
+/* One line, so the five groups below fit without scrolling. */
+.set .set-title-fit {
+  font-size: 27px;
+}
+.set-groups {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  margin-top: 14px;
+  overflow-y: auto;
+}
+.set-groups h2 {
+  margin-bottom: 5px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.set-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sm .set-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 200ms,
+    box-shadow 200ms;
+}
+.sm .set-pick[data-on] {
+  background: rgb(44 104 255 / 0.3);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(120 170 255 / 0.85),
+    0 4px 16px -6px rgb(44 104 255 / 0.8);
+}
+.sm .set-pick[data-disabled="true"] {
+  color: var(--ink-2);
+  opacity: 1;
+}
+.set-pick i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+.set-pick em {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 11px;
+  font-style: normal;
+}
+
+/* ---- 4. Building: four counts that climb with the bar ---- */
+.set-built {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+.set-built li {
+  display: grid;
+  gap: 1px;
+  padding: 12px 4px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.055);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  text-align: center;
+}
+.set-built b {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.set-built span {
+  color: var(--ink-2);
+  font-size: 12px;
+}
