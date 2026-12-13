@@ -5,16 +5,21 @@ import { useId } from "react";
 import {
   IconBell,
   IconCalendar,
+  IconCircleCheck,
   IconClipboardCheck,
   IconDeleteX,
   IconEnvelope,
   IconEye,
   IconEyeClosed,
   IconFaceGrin,
+  IconFile,
   IconFlag,
   IconHouse,
+  IconLink,
+  IconLocation,
   IconLock,
   IconMagnifier,
+  IconPen,
   IconPhone,
   IconSparkle,
   IconSquareGrid,
@@ -81,6 +86,11 @@ const NUCLEO = {
   phone: IconPhone,
   lock: IconLock,
   remove: IconDeleteX,
+  doc: IconFile,
+  place: IconLocation,
+  pen: IconPen,
+  link: IconLink,
+  done: IconCircleCheck,
 } satisfies Record<string, NucleoIcon>;
 
 export type GlassName = keyof typeof NUCLEO | "mic" | "add" | "key";

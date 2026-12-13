@@ -12,6 +12,8 @@ import { HomeC } from "../screens/home/HomeC.tsx";
 import { Home, HomeClear } from "../screens/home/Home.tsx";
 import { HomeEdit, HomePay, HomeWeek, HomeWhy } from "../screens/home/HomeDetail.tsx";
 import { HomeD } from "../screens/home/HomeD.tsx";
+import { Memory } from "../screens/memory/Memory.tsx";
+import { MemoryAsk, MemoryFact, MemoryLearned, MemoryPeople, MemoryPerson } from "../screens/memory/MemoryScreens.tsx";
 import { SetupApps, SetupBuilding, SetupFaceId, SetupFound, SetupNotify, SetupPromise } from "../screens/setup/Setup.tsx";
 
 export interface BoardScreen {
@@ -85,6 +87,18 @@ export const sections: BoardSection[] = [
     ],
   },
   {
+    id: "memory-section",
+    title: "Memory",
+    screens: [
+      { id: "memory", title: "Memory", row: "Look around", element: <Memory /> },
+      { id: "memory-people", title: "People", row: "Look around", element: <MemoryPeople /> },
+      { id: "memory-person", title: "One person", row: "Look around", element: <MemoryPerson /> },
+      { id: "memory-fact", title: "One fact", row: "Look around", element: <MemoryFact /> },
+      { id: "memory-ask", title: "Ask your past", row: "Ask and check", element: <MemoryAsk /> },
+      { id: "memory-learned", title: "New this week", row: "Ask and check", element: <MemoryLearned /> },
+    ],
+  },
+  {
     id: "home-explorations",
     title: "Home · earlier directions",
     screens: [
@@ -115,4 +129,8 @@ export const links: BoardLink[] = [
   { from: "home-why", to: "home-edit" },
   { from: "home-clear", to: "home-week" },
   { from: "first-time-setup", to: "home-section" },
+  { from: "home-section", to: "memory-section" },
+  { from: "memory", to: "memory-people" },
+  { from: "memory-people", to: "memory-person" },
+  { from: "memory-person", to: "memory-fact" },
 ];
