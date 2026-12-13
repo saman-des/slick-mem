@@ -31,10 +31,10 @@
     radial-gradient(120% 50% at 50% 0%, rgb(20 50 190 / 0.5) 0%, rgb(8 20 90 / 0.3) 50%, transparent 86%),
     var(--bg);
 }
+/* The stars belong to the globe: they scroll away with it, so no card ever passes over them. */
 .m-stars {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 460px;
+  inset: -90px -20px -50px;
   background-image:
     radial-gradient(rgb(210 228 255 / 0.55) 0.7px, transparent 1.2px),
     radial-gradient(rgb(210 228 255 / 0.32) 0.6px, transparent 1.1px);
@@ -44,9 +44,15 @@
   background-size:
     53px 61px,
     37px 43px;
-  -webkit-mask-image: radial-gradient(80% 64% at 50% 42%, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 100%);
-  mask-image: radial-gradient(80% 64% at 50% 42%, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(62% 52% at 50% 52%, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
+  mask-image: radial-gradient(62% 52% at 50% 52%, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
 }
+
+/*
+  A rule for every card here: light stays inside the card. A coloured glow
+  under one card shows through the glass of the card below it and reads as a
+  stain, so the shadow a card casts is always plain dark.
+*/
 
 /* ---- Top row ---- */
 .m-head {
@@ -200,7 +206,7 @@
     inset 0 1px 0 rgb(205 225 255 / 0.3),
     inset 0 0 0 1px rgb(150 185 255 / 0.2),
     0 0 0 4px rgb(44 104 255 / 0.1),
-    0 18px 36px -18px rgb(20 60 220 / 0.9);
+    0 16px 30px -20px rgb(0 0 0 / 0.9);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   color: var(--ink);
@@ -255,6 +261,77 @@
   font: 500 13.5px/1 var(--font), system-ui, sans-serif;
 }
 
+/* ---- A titled part of the tab. The gap above it is what separates one part from the next. ---- */
+.m-sec {
+  margin-top: 32px;
+}
+.m-sec > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 12px;
+}
+.m-sec > header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.m-sec > header span {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* A lucide icon inside a button, kept at the size it was given (see the note at the top). */
+.sm.mem .m-ic {
+  flex: none;
+  width: var(--s, 16px) !important;
+  height: var(--s, 16px) !important;
+  margin: 0 !important;
+}
+
+/* ---- Filter pills: one is always chosen ---- */
+.m-pick {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.m-pick::-webkit-scrollbar {
+  display: none;
+}
+.sm .m-pick__opt {
+  flex: none;
+  height: 38px;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
+  font: 600 13.5px/1 var(--font), system-ui, sans-serif;
+  transition:
+    background 200ms,
+    color 200ms;
+}
+.sm .m-pick__opt[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.11));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.m-pick__opt i {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.62;
+}
+
 /* ---- New this week: a small deck of cards waiting to be checked ---- */
 .sm .m-new {
   display: flex;
@@ -264,7 +341,6 @@
   align-items: center;
   justify-content: flex-start;
   gap: 14px;
-  margin-top: 22px;
   padding: 14px 14px 14px 16px;
   border-radius: 28px;
   background:
@@ -274,7 +350,7 @@
   box-shadow:
     inset 0 1px 0 rgb(200 222 255 / 0.3),
     inset 0 0 0 1px rgb(150 185 255 / 0.14),
-    0 20px 40px -24px rgb(20 60 220 / 0.8);
+    0 24px 48px -28px rgb(0 0 0 / 0.9);
   color: var(--ink);
   text-align: left;
 }
@@ -362,7 +438,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 10px;
 }
 .sm .m-tile {
   display: flex;
@@ -531,6 +606,21 @@
   filter: drop-shadow(0 0 3px rgb(90 150 255 / 0.95));
 }
 
+.m-io {
+  margin-top: 14px;
+}
+.m-io .b-chip {
+  width: 34px;
+  height: 34px;
+}
+.m-io .b-chip + .b-chip {
+  margin-left: -9px;
+}
+.m-share__logos .b-chip.m-io__more {
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+}
 .sm .m-share {
   flex-direction: row;
   align-items: center;
@@ -557,6 +647,11 @@
    ===================================================================== */
 .m-head {
   gap: 10px;
+}
+/* The line under a title wraps to the left here (Home centres it over its sky). */
+.mem .d-sub {
+  text-align: left;
+  line-height: 1.4;
 }
 .m-fine {
   margin: 12px 4px 0;
@@ -926,20 +1021,70 @@
 }
 
 /* ---- People ---- */
-.m-search {
+/* Search is the same lit glass as "Ask your past", so it reads as the way in, not a dead strip. */
+.sm .m-search {
   display: flex;
-  height: 50px;
+  flex-direction: row;
+  width: 100%;
+  height: 54px;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   margin-top: 16px;
-  padding: 0 16px;
+  padding: 0 8px 0 18px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.06));
+  background:
+    linear-gradient(180deg, rgb(150 185 255 / 0.2), rgb(110 140 255 / 0.07)),
+    rgb(4 8 30 / 0.6);
   box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px var(--hair);
+    inset 0 1px 0 rgb(205 225 255 / 0.3),
+    inset 0 0 0 1px rgb(150 185 255 / 0.2),
+    0 0 0 4px rgb(44 104 255 / 0.1),
+    0 16px 30px -20px rgb(0 0 0 / 0.9);
+  transition: box-shadow 200ms var(--ease-out);
+}
+.sm .m-search:focus-within {
+  box-shadow:
+    inset 0 1px 0 rgb(205 225 255 / 0.36),
+    inset 0 0 0 1.5px var(--blue-hi),
+    0 0 0 4px rgb(44 104 255 / 0.26),
+    0 16px 30px -20px rgb(0 0 0 / 0.9);
+}
+.sm .m-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font: 500 16px/1 var(--font), system-ui, sans-serif;
+  caret-color: var(--blue-hi);
+}
+.sm .m-search__input::placeholder {
   color: var(--ink-2);
-  font-size: 15px;
+}
+.m-search__count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.m-none {
+  padding: 22px 16px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: center;
 }
 .m-needs {
   display: grid;
@@ -1023,7 +1168,7 @@
   box-shadow:
     inset 0 1px 0 rgb(200 222 255 / 0.32),
     inset 0 0 0 1px rgb(150 185 255 / 0.14),
-    0 24px 48px -26px rgb(20 60 220 / 0.8);
+    0 24px 48px -28px rgb(0 0 0 / 0.9);
 }
 /* The dotted plane from Home, receding behind the name. */
 .m-who::before {

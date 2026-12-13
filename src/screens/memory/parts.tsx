@@ -5,6 +5,7 @@ import { PhoneFrame } from "../../components/PhoneFrame.tsx";
 import { BackButton } from "../auth/parts.tsx";
 import { Dock } from "../home/Dock.tsx";
 import { Glass } from "../home/icons.tsx";
+import { Press } from "../home/parts.tsx";
 import { AppLogo } from "../setup/logos.tsx";
 import { OWE_LABEL, type Origin, type Owe, type Person } from "./data.ts";
 
@@ -62,11 +63,7 @@ export function OweTag({ kind }: { kind: Owe }) {
 
 /** Quoted words, with the [[bracketed]] part highlighted: the exact words a fact was read from. */
 export function Marked({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/\[\[(.+?)\]\]/).map((part, i) => (i % 2 ? <mark key={part}>{part}</mark> : part))}
-    </>
-  );
+  return <>{text.split(/\[\[(.+?)\]\]/).map((part, i) => (i % 2 ? <mark key={part}>{part}</mark> : part))}</>;
 }
 
 /** The round mark of where something came from: the app's real logo, or an icon. */
@@ -76,6 +73,43 @@ export function Mark({ origin, size = 32 }: { origin: Origin; size?: number }) {
     <span className="b-chip" style={{ width: size, height: size }}>
       {origin.logo ? <AppLogo name={origin.logo} size={inner} /> : <Glass name={origin.icon ?? "doc"} size={inner} />}
     </span>
+  );
+}
+
+/** A titled part of a Memory screen. The title and the gap above it are what set one part off from the next. */
+export function Sec({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="m-sec">
+      <header>
+        <h2>{title}</h2>
+        {note ? <span>{note}</span> : null}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+/** Filter pills. One is always chosen. */
+export function Pick<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: { id: T; label: string; count?: number }[];
+  value: T;
+  onChange: (id: T) => void;
+}) {
+  return (
+    <div aria-label={label} className="m-pick" role="group">
+      {options.map((o) => (
+        <Press key={o.id} aria-pressed={value === o.id} className="m-pick__opt" onPress={() => onChange(o.id)}>
+          {o.label}
+          {o.count != null ? <i className="tabular">{o.count}</i> : null}
+        </Press>
+      ))}
+    </div>
   );
 }
 

@@ -1,5 +1,7 @@
 import { Fragment, useState } from "react";
 
+import { Input, TextField } from "@heroui/react";
+
 import "@fontsource-variable/manrope/index.css";
 import { ArrowLeftRight, Check, ChevronRight, X } from "lucide-react";
 
@@ -127,56 +129,92 @@ export function MemoryAsk() {
 export function MemoryPeople() {
   const nav = useBoardNav();
   const total = KINDS[0].count;
+  const [query, setQuery] = useState("");
+  const found = Object.values(PEOPLE).filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <MemPage back="memory">
       <h1 className="d-title">People</h1>
 
-      <div className="m-search">
-        <Glass name="search" size={20} tone="dim" />
-        <span>Search {total} people</span>
-      </div>
+      <TextField aria-label="Search people" className="m-search" value={query} onChange={setQuery}>
+        <Glass name="search" size={22} />
+        <Input className="m-search__input" placeholder={`Search ${total} people`} />
+        {query.trim() ? <span className="m-search__count tabular">{found.length} found</span> : null}
+      </TextField>
 
-      <section className="d-sec">
-        <h2>Waiting on you</h2>
-        <div className="m-needs">
-          {NEEDS_YOU.map((p) => (
-            <Press key={p.id} className="m-need" onPress={p.id === "raj" ? () => nav.go("memory-person") : undefined}>
-              <span className="m-need__top">
-                <Face person={p} size={52} tone="amber" />
-                {p.owe ? <OweTag kind={p.owe} /> : null}
-              </span>
-              <b>{p.name}</b>
-              <span className="m-need__line">{p.line}</span>
-            </Press>
-          ))}
-        </div>
-      </section>
-
-      <section className="d-sec">
-        <h2>Close to you</h2>
-        <div className="sm-glass m-list">
-          {CLOSE.map((p, i) => (
-            <Fragment key={p.id}>
-              {i > 0 ? <div className="sm-rule" /> : null}
-              <div className="m-row">
-                <Face person={p} size={42} />
-                <span className="min-w-0 flex-1">
+      {query.trim() ? (
+        <section className="d-sec">
+          <div className="sm-glass m-list">
+            {found.length ? (
+              found.map((p, i) => (
+                <Fragment key={p.id}>
+                  {i > 0 ? <div className="sm-rule" /> : null}
+                  <Press
+                    className="m-row m-row--press"
+                    onPress={p.id === "raj" ? () => nav.go("memory-person") : undefined}
+                  >
+                    <Face person={p} size={42} tone={p.owe === "you-owe" ? "amber" : "blue"} />
+                    <span className="min-w-0 flex-1">
+                      <b>{p.name}</b>
+                      <span>{p.line}</span>
+                    </span>
+                    {p.owe ? <OweTag kind={p.owe} /> : null}
+                  </Press>
+                </Fragment>
+              ))
+            ) : (
+              <p className="m-none">No one called “{query.trim()}” in your memory.</p>
+            )}
+          </div>
+        </section>
+      ) : (
+        <>
+          <section className="d-sec">
+            <h2>Waiting on you</h2>
+            <div className="m-needs">
+              {NEEDS_YOU.map((p) => (
+                <Press
+                  key={p.id}
+                  className="m-need"
+                  onPress={p.id === "raj" ? () => nav.go("memory-person") : undefined}
+                >
+                  <span className="m-need__top">
+                    <Face person={p} size={52} tone="amber" />
+                    {p.owe ? <OweTag kind={p.owe} /> : null}
+                  </span>
                   <b>{p.name}</b>
-                  <span>{p.line}</span>
-                </span>
-                {p.owe ? <OweTag kind={p.owe} /> : null}
-              </div>
-            </Fragment>
-          ))}
-        </div>
-        <p className="m-fine">The ring round a photo is how recently you talked.</p>
-      </section>
+                  <span className="m-need__line">{p.line}</span>
+                </Press>
+              ))}
+            </div>
+          </section>
 
-      <Press className="m-all">
-        All {total} people
-        <ChevronRight aria-hidden="true" className="size-4" />
-      </Press>
+          <section className="d-sec">
+            <h2>Close to you</h2>
+            <div className="sm-glass m-list">
+              {CLOSE.map((p, i) => (
+                <Fragment key={p.id}>
+                  {i > 0 ? <div className="sm-rule" /> : null}
+                  <div className="m-row">
+                    <Face person={p} size={42} />
+                    <span className="min-w-0 flex-1">
+                      <b>{p.name}</b>
+                      <span>{p.line}</span>
+                    </span>
+                    {p.owe ? <OweTag kind={p.owe} /> : null}
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+            <p className="m-fine">The ring round a photo is how recently you talked.</p>
+          </section>
+
+          <Press className="m-all">
+            All {total} people
+            <ChevronRight aria-hidden="true" className="size-4" />
+          </Press>
+        </>
+      )}
     </MemPage>
   );
 }
@@ -271,10 +309,24 @@ export function MemoryPerson() {
 
 /* ---- One fact ---- */
 
-const CONTROLS: { icon: GlassName; title: string; text: string; danger?: boolean }[] = [
+const CONTROLS: {
+  icon: GlassName;
+  title: string;
+  text: string;
+  danger?: boolean;
+}[] = [
   { icon: "pen", title: "Fix it", text: "Tell Slick what's actually true" },
-  { icon: "lock", title: "Make it private", text: "Only shows when you search for it" },
-  { icon: "remove", title: "Forget it", text: "Gone from memory and everywhere it was used", danger: true },
+  {
+    icon: "lock",
+    title: "Make it private",
+    text: "Only shows when you search for it",
+  },
+  {
+    icon: "remove",
+    title: "Forget it",
+    text: "Gone from memory and everywhere it was used",
+    danger: true,
+  },
 ];
 
 export function MemoryFact() {
@@ -420,7 +472,11 @@ export function MemoryLearned() {
       setTally(next);
       setLeaving(null);
       setAt((n) => n + 1);
-      Object.assign(review, { kept: next.keep, fixed: next.fix, forgotten: next.forget });
+      Object.assign(review, {
+        kept: next.keep,
+        fixed: next.fix,
+        forgotten: next.forget,
+      });
     }, 260);
   };
 
