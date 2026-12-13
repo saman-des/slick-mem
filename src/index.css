@@ -162,3 +162,27 @@ body {
   stroke: var(--accent);
   stroke-width: 2px;
 }
+
+/*
+  "Show interactions" (full-screen view): everything that can be pressed
+  flashes a blue outline every couple of seconds, like hotspots in Figma.
+  Buttons mark themselves with data-act only when they do something.
+*/
+.show-hot [data-act],
+.show-hot .device input,
+.show-hot .device textarea {
+  animation: hot-flash 2.6s ease-in-out infinite !important;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+@keyframes hot-flash {
+  0%,
+  45%,
+  100% {
+    outline-color: transparent;
+  }
+  12%,
+  28% {
+    outline-color: #4aa3ff;
+  }
+}

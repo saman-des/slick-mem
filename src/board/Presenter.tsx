@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Minimize } from "lucide-react";
 
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { PHONE, type PlacedScreen } from "./layout.ts";
+import { HotspotToggle, useHotspots } from "./hotspots.tsx";
 import { BoardNavContext } from "./nav.tsx";
 
 interface PresenterProps {
@@ -23,6 +24,7 @@ export function Presenter({ screens, id, onNavigate, onClose }: PresenterProps) 
   const prev = screens[index - 1];
   const next = screens[index + 1];
   const closeRef = useRef<HTMLButtonElement>(null);
+  const hot = useHotspots();
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
 
   useEffect(() => {
@@ -67,6 +69,7 @@ export function Presenter({ screens, id, onNavigate, onClose }: PresenterProps) 
             {index + 1} of {screens.length}
           </span>
         </p>
+        <HotspotToggle on={hot.on} toggle={hot.toggle} />
         <Button
           isIconOnly
           aria-label="Previous screen"
@@ -93,11 +96,15 @@ export function Presenter({ screens, id, onNavigate, onClose }: PresenterProps) 
         </Button>
       </div>
 
-      <div className="flex min-h-0 flex-1 items-center justify-center pb-4">
+      <div className={`flex min-h-0 flex-1 items-center justify-center pb-4 ${hot.className}`}>
         <div style={{ width: PHONE.w * scale, height: PHONE.h * scale }}>
           <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0", width: PHONE.w }}>
             <BoardNavContext.Provider
-              value={{ live: true, go: (target) => screens.some((s) => s.id === target) && onNavigate(target) }}
+              value={{
+                live: true,
+                go: (target) => screens.some((s) => s.id === target) && onNavigate(target),
+                has: (target) => screens.some((s) => s.id === target),
+              }}
             >
               <div key={screen.id}>{screen.element ?? <PhoneFrame />}</div>
             </BoardNavContext.Provider>

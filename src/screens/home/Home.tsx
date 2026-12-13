@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import "@fontsource-variable/manrope/index.css";
 import { Check, ChevronRight } from "lucide-react";
@@ -53,12 +53,20 @@ type CheckIn = "open" | "answered" | "hidden";
 export function Home({ start }: { start?: number }) {
   const nav = useBoardNav();
   /** How many decisions have been made, and how many of those were a yes. */
-  const [made, setMade] = useState(
-    () => start ?? (nav.live ? progress.made : 0),
-  );
-  const [yeses, setYeses] = useState(
-    () => start ?? (nav.live ? progress.yeses : 0),
-  );
+  // Coming back from one of its own screens, Home picks up where it was.
+  // Opened any other way (the screen list, the arrows), the day starts over.
+  const [made, setMade] = useState(() => start ?? (nav.live && progress.carry ? progress.made : 0));
+  const [yeses, setYeses] = useState(() => start ?? (nav.live && progress.carry ? progress.yeses : 0));
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    if (!progress.carry) {
+      progress.made = start ?? 0;
+      progress.yeses = start ?? 0;
+    }
+    progress.carry = false;
+  }, [start]);
   const [checkIn, setCheckIn] = useState<CheckIn>(start ? "hidden" : "open");
 
   const left = DECISIONS.length - made;
@@ -99,7 +107,7 @@ export function Home({ start }: { start?: number }) {
         <span className="min-w-0 flex-1">
           Noted. It&apos;s in your track record.
         </span>
-        <Press className="sm-link" onPress={() => nav.go("vibe")}>
+        <Press className="sm-link" onPress={nav.has("vibe") ? () => nav.go("vibe") : undefined}>
           See in Vibe
         </Press>
       </div>
@@ -215,9 +223,7 @@ export function Home({ start }: { start?: number }) {
                     {card.mid ? (
                       <Press
                         className="sm-btn sm-btn--dark"
-                        onPress={() =>
-                          card.id === "reply" ? nav.go("home-edit") : undefined
-                        }
+                        onPress={card.id === "reply" ? () => nav.go("home-edit") : undefined}
                       >
                         {card.mid}
                       </Press>

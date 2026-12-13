@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, List } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
+import { HotspotToggle, useHotspots } from "../board/hotspots.tsx";
 import { BoardNavContext } from "../board/nav.tsx";
 import { PhoneFrame } from "../components/PhoneFrame.tsx";
 import { shownSections as sections } from "../data/visible.ts";
@@ -47,7 +48,15 @@ export function Solo() {
   const all = useMemo(() => sections.flatMap((s) => s.screens), []);
   const index = all.findIndex((s) => s.id === id);
   const screen = all[index];
-  const nav = useMemo(() => ({ live: true, go: (target: string) => navigate(`/studio/s/${target}`) }), [navigate]);
+  const nav = useMemo(
+    () => ({
+      live: true,
+      go: (target: string) => navigate(`/studio/s/${target}`),
+      has: (target: string) => all.some((s) => s.id === target),
+    }),
+    [navigate, all],
+  );
+  const hot = useHotspots();
 
   useEffect(() => {
     document.title = screen ? `${screen.title} · SlickMem designs` : "SlickMem designs";
@@ -80,6 +89,7 @@ export function Solo() {
             {index + 1} of {all.length}
           </span>
         </p>
+        <HotspotToggle on={hot.on} toggle={hot.toggle} />
         {prev ? (
           <Link aria-label={`Previous: ${prev.title}`} className={step} to={`/studio/s/${prev.id}`}>
             <ChevronLeft aria-hidden="true" className="size-5" />
@@ -96,7 +106,7 @@ export function Solo() {
         )}
       </header>
 
-      <main className="flex flex-1 items-start justify-center overflow-hidden pb-3">
+      <main className={`flex flex-1 items-start justify-center overflow-hidden pb-3 ${hot.className}`}>
         <div style={{ width: FRAME.w * k, height: FRAME.h * k }}>
           <div style={{ width: FRAME.w, height: FRAME.h, transform: `scale(${k})`, transformOrigin: "0 0" }}>
             {/* The key gives each screen a fresh start, so typed text and toggles do not carry over. */}

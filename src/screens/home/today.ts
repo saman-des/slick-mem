@@ -119,10 +119,19 @@ export const WEEK = {
 /**
  * How far through today's decisions the user is. Kept outside the screens so
  * it survives moving between Home and the screens that open from it.
+ *
+ * `carry` is set only by those screens on their way back to Home. Opening Home
+ * any other way (the screen list, the arrows, after setup) starts the day over.
  */
-export const progress = { made: 0, yeses: 0 };
+export const progress = { made: 0, yeses: 0, carry: false };
 
 export function settle(yes: boolean) {
   progress.made = Math.min(progress.made + 1, DECISIONS.length);
   if (yes) progress.yeses += 1;
+}
+
+/** Back to Home, keeping today's progress. */
+export function backHome(nav: { go: (id: string) => void }) {
+  progress.carry = true;
+  nav.go("home");
 }

@@ -631,3 +631,10 @@
   gap: 10px;
   margin-top: 20px;
 }
+
+/* The button underneath shrinks any icon inside it and adds a margin. Tab icons keep the size they are given. */
+.sm .n-tab .sm-glyph svg {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}

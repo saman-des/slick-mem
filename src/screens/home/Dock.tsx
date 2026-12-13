@@ -25,9 +25,9 @@ export function Dock({ active }: { active: string }) {
       aria-current={active === t.id ? "page" : undefined}
       aria-label={t.label}
       className="n-tab"
-      onPress={() => nav.go(t.id)}
+      onPress={nav.has(t.id) ? () => nav.go(t.id) : undefined}
     >
-      <Glass name={t.icon} size={24} tone={active === t.id ? "tint" : "dim"} />
+      <Glass name={t.icon} size={26} tone={active === t.id ? "tint" : "dim"} />
       <span className="n-tab__label">{t.label}</span>
     </Press>
   );

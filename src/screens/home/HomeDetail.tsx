@@ -16,7 +16,7 @@ import { Origin } from "./Home.tsx";
 import "./home.css";
 import { Glass } from "./icons.tsx";
 import { Press } from "./parts.tsx";
-import { DECISIONS, DRAFT, WEEK, progress, settle } from "./today.ts";
+import { DECISIONS, DRAFT, WEEK, backHome, progress, settle } from "./today.ts";
 
 /**
  * The screens that open from Home:
@@ -41,7 +41,7 @@ function Sub({ title, sub, children, footer }: { title: string; sub?: ReactNode;
     <PhoneFrame backdrop={BACKDROP} className="sm home-a brief" floating={footer ? undefined : <Dock active="home" />}>
       <div className={footer ? "flex min-h-0 flex-1 flex-col px-5 pt-1" : "flex flex-col px-5 pb-40 pt-1"}>
         <header className="flex items-center">
-          <BackButton onPress={() => nav.go("home")} />
+          <BackButton onPress={() => backHome(nav)} />
         </header>
         <h1 className="d-title">{title}</h1>
         {sub ? <p className="d-sub">{sub}</p> : null}
@@ -60,7 +60,7 @@ export function HomeWhy() {
 
   const done = (yes: boolean) => {
     settle(yes);
-    nav.go("home");
+    backHome(nav);
   };
 
   return (
@@ -80,7 +80,7 @@ export function HomeWhy() {
             {card.no}
           </Press>
           {card.mid ? (
-            <Press className="sm-btn sm-btn--dark" onPress={() => (card.id === "reply" ? nav.go("home-edit") : undefined)}>
+            <Press className="sm-btn sm-btn--dark" onPress={card.id === "reply" ? () => nav.go("home-edit") : undefined}>
               {card.mid}
             </Press>
           ) : null}
@@ -120,7 +120,7 @@ export function HomeWhy() {
         <div className="sm-glass d-text d-limit">
           <Glass name="lock" size={18} tone="dim" />
           <span className="min-w-0 flex-1">{card.limit}</span>
-          <Press className="sm-link" onPress={() => nav.go("profile")}>
+          <Press className="sm-link" onPress={nav.has("profile") ? () => nav.go("profile") : undefined}>
             Change
           </Press>
         </div>
@@ -157,14 +157,14 @@ export function HomeEdit() {
   };
   const send = () => {
     settle(true);
-    nav.go("home");
+    backHome(nav);
   };
 
   return (
     <Sub
       footer={
         <>
-          <Press className="sm-btn sm-btn--dark" onPress={() => nav.go("home")}>
+          <Press className="sm-btn sm-btn--dark" onPress={() => backHome(nav)}>
             Save draft
           </Press>
           <Press className="sm-btn sm-btn--primary flex-1" isDisabled={text.trim() === ""} onPress={send}>
@@ -212,7 +212,7 @@ export function HomePay() {
   const nav = useBoardNav();
   const pay = () => {
     settle(true);
-    nav.go("home");
+    backHome(nav);
   };
 
   return (
@@ -254,7 +254,7 @@ export function HomePay() {
               <FaceIdGlyph />
               Confirm with Face ID
             </Press>
-            <Press className="sm-link p-cancel" onPress={() => nav.go("home")}>
+            <Press className="sm-link p-cancel" onPress={() => backHome(nav)}>
               Cancel
             </Press>
           </section>
@@ -321,7 +321,7 @@ export function HomeWeek() {
         <h2>Still waiting on you</h2>
         <div className="sm-glass d-text d-limit">
           <span className="min-w-0 flex-1">One check-in: the Austin job, 3 months on.</span>
-          <Press className="sm-link" onPress={() => nav.go("home")}>
+          <Press className="sm-link" onPress={() => backHome(nav)}>
             Answer
           </Press>
         </div>

@@ -16,7 +16,8 @@ import { Glass, type GlassName } from "./icons.tsx";
 
 /** Any pressable thing. HeroUI Button with its default look switched off. */
 export function Press(props: ComponentProps<typeof Button>) {
-  return <Button variant="ghost" {...props} />;
+  // data-act marks buttons that do something, for "Show interactions" in the full-screen view.
+  return <Button data-act={props.onPress && !props.isDisabled ? "" : undefined} variant="ghost" {...props} />;
 }
 
 interface DiscProps {
