@@ -583,14 +583,16 @@
   width: 20px;
   height: 20px;
 }
-/* The button underneath resizes any icon inside it to 16px and adds a margin,
-   which pushed the logos off centre. Put them back: 20px, no margin. */
-.sm .set-pick .set-pick__logo > *,
-.sm .set-pick .set-pick__logo svg {
-  display: block;
-  width: 20px !important;
-  height: 20px !important;
+/* The button underneath resizes any icon inside it to 16px and adds a margin.
+   Logos set their own size (see AppLogo); this covers the one plain icon. */
+.sm .set-pick .set-pick__logo .sm-glyph svg {
+  width: 100% !important;
+  height: 100% !important;
   margin: 0 !important;
+}
+.sm .set-pick .set-pick__logo .sm-glyph {
+  width: 18px !important;
+  height: 18px !important;
 }
 .set-pick__name {
   display: flex;
