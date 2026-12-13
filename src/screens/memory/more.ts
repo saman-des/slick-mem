@@ -69,10 +69,10 @@ export const DOCS: Doc[] = [
 
 /** The three with a date coming, as the page Slick read it from. [[Brackets]] mark the words. */
 export const SHEETS = [
-  { id: "geico", name: "Geico policy", text: "Your policy renews on [[01/14/2027]].", days: "33 days", what: "Renews Jan 14", soon: true, logo: "gmail" },
-  { id: "lease", name: "Lease.pdf", text: "This lease ends on [[February 28, 2027]].", days: "78 days", what: "Ends Feb 28", soon: false, logo: "googleDrive" },
-  { id: "passport", name: "Passport", text: "Date of expiry [[14 AUG 2029]]", days: "2 years", what: "Expires Aug 2029", soon: false, logo: "apple" },
-] as { id: string; name: string; text: string; days: string; what: string; soon: boolean; logo: LogoName }[];
+  { id: "geico", name: "Geico policy", text: "Your policy renews on [[01/14/2027]].", days: "33 days", what: "Renews Jan 14", near: 91, soon: true, logo: "gmail" },
+  { id: "lease", name: "Lease.pdf", text: "This lease ends on [[February 28, 2027]].", days: "78 days", what: "Ends Feb 28", near: 79, soon: false, logo: "googleDrive" },
+  { id: "passport", name: "Passport", text: "Date of expiry [[14 AUG 2029]]", days: "2 years", what: "Expires 2029", near: 14, soon: false, logo: "apple" },
+] as { id: string; name: string; text: string; days: string; what: string; near: number; soon: boolean; logo: LogoName }[];
 
 export const DOC_TOTAL = 86;
 

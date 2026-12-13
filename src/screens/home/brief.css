@@ -220,8 +220,8 @@
    The bottom bar.
      bar      full width, 16px from the phone's sides, 66px tall
      inset    6px between the bar's edge and what sits inside it
-     tabs     four equal tabs, 54px tall, 24px icons; the open one sits on a lighter pill
-     Slick    48px, dead centre, resting in a shallow well pressed into the bar
+     tabs     four equal tabs, 54px tall, 20px icons; the open one sits on a lighter pill
+     Slick    42px, dead centre, resting in a shallow well pressed into the bar
    ===================================================================== */
 .n-bar {
   display: flex;
@@ -275,9 +275,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  margin: -3px 6px;
+  width: 54px;
+  height: 54px;
+  margin: 0 8px;
   border-radius: 999px;
   background: linear-gradient(180deg, rgb(3 4 9 / 0.9) 0%, rgb(14 17 28 / 0.7) 100%);
   box-shadow:
@@ -287,9 +287,9 @@
     0 1px 0 rgb(255 255 255 / 0.13);
 }
 .sm .n-orb {
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
   margin: 0;
   transform: none;
   box-shadow:
@@ -632,8 +632,9 @@
   margin-top: 20px;
 }
 
-/* The button underneath shrinks any icon inside it and adds a margin. Tab icons keep the size they are given. */
-.sm .n-tab .sm-glyph svg {
+/* The button underneath shrinks any icon inside it and adds a margin. Tab icons and the Slick icon keep the size they are given, on every screen. */
+.sm .n-tab .sm-glyph svg,
+.sm .n-orb .sm-glyph svg {
   width: 100% !important;
   height: 100% !important;
   margin: 0 !important;

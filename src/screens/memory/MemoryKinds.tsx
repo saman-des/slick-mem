@@ -13,7 +13,7 @@ import { KINDS } from "./data.ts";
 import "./memory.css";
 import "./memory-more.css";
 import { DOCS, DOC_TOTAL, MONTH, PLACES, PLACE_TOTAL, PLANS, SHEETS, TRIP, type DocKind } from "./more.ts";
-import { Mark, Marked, MemPage, Pick } from "./parts.tsx";
+import { Mark, MemPage, Pick } from "./parts.tsx";
 
 /**
  * The other three kinds round the globe (People has its own file):
@@ -129,7 +129,6 @@ export function MemoryPlans() {
 /* ---- Documents ---- */
 
 const DOC_KINDS: DocKind[] = ["Home", "ID", "Car", "Money", "Health"];
-const TILT = [-2, 1.5, -1];
 
 export function MemoryDocuments() {
   const [kind, setKind] = useState<"All" | DocKind>("All");
@@ -140,31 +139,18 @@ export function MemoryDocuments() {
       <h1 className="d-title">Documents</h1>
       <p className="d-sub">{DOC_TOTAL} files. Three have a date coming up.</p>
 
-      {/* The pages themselves, each with the date Slick read on it. */}
-      <div className="m-sheets">
-        {SHEETS.map((s, i) => (
-          <figure key={s.id} className="m-sheet" data-soon={s.soon || undefined}>
-            <div className="m-sheet__lift" style={{ rotate: `${TILT[i]}deg` }}>
-              <div className="m-sheet__page">
-                <span className="m-sheet__logo">
-                  <AppLogo name={s.logo} size={13} />
-                </span>
-                <i className="m-sheet__head" style={{ width: "56%" }} />
-                <i style={{ width: "92%" }} />
-                <i style={{ width: "78%" }} />
-                <p>
-                  <Marked text={s.text} />
-                </p>
-                <i style={{ width: "88%" }} />
-                <i style={{ width: "62%" }} />
-              </div>
-            </div>
-            <figcaption>
-              <b className="tabular">{s.days}</b>
-              <span>{s.name}</span>
-              <em>{s.what}</em>
-            </figcaption>
-          </figure>
+      {/* The three with a date coming: how long is left, and a line that fills as the day gets close. */}
+      <div className="m-dates">
+        {SHEETS.map((s) => (
+          <div key={s.id} className="m-date" data-soon={s.soon || undefined}>
+            <Mark origin={{ logo: s.logo, from: "" }} size={34} />
+            <b className="tabular">{s.days}</b>
+            <span>{s.name}</span>
+            <em>{s.what}</em>
+            <i aria-hidden="true" className="m-meter">
+              <u style={{ width: `${s.near}%` }} />
+            </i>
+          </div>
         ))}
       </div>
 

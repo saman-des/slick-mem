@@ -192,6 +192,7 @@ export function MemorySharing() {
 
 /* ---- Connected apps ---- */
 
+const FEED_MOST = Math.max(...FEEDS.map((f) => f.things));
 const GROUPS: AppGroup[] = ["Mail", "Chat", "Work", "Life"];
 
 export function MemoryApps() {
@@ -210,29 +211,25 @@ export function MemoryApps() {
         {FEED_TOTAL} things remembered, from {FEEDS.length} apps.
       </p>
 
-      {/* The whole memory as one bar, cut by where each part of it came from. */}
+      {/* Each app has a line as long as its share of the memory. */}
       <section className="sm-glass m-feed">
-        <div aria-hidden="true" className="m-feed__bar">
-          {FEEDS.map((f) => (
-            <span key={f.id} data-stale={(f.stale && !fixed) || undefined} style={{ flexGrow: f.things }}>
-              <AppLogo name={f.logo} size={16} />
-            </span>
-          ))}
-        </div>
-        {FEEDS.map((f) => {
+        {FEEDS.map((f, i) => {
           const stale = f.stale && !fixed;
           return (
             <Fragment key={f.id}>
-              <div className="sm-rule" />
+              {i > 0 ? <div className="sm-rule" /> : null}
               <div className="m-row" data-soon={stale || undefined}>
                 <Mark origin={{ logo: f.logo, from: "" }} size={36} />
                 <span className="min-w-0 flex-1">
                   <b>{f.name}</b>
                   <span>
                     {stale
-                      ? "Stopped Wednesday. Sign in again."
+                      ? "Stopped Wednesday"
                       : `${f.things} things${f.stale ? ", catching up" : ""}`}
                   </span>
+                  <i aria-hidden="true" className="m-meter">
+                    <u style={{ width: `${Math.round((f.things / FEED_MOST) * 100)}%` }} />
+                  </i>
                 </span>
                 {stale ? (
                   <Press className="m-undo m-undo--amber" onPress={() => setFixed(true)}>

@@ -27,7 +27,7 @@ export function Dock({ active }: { active: string }) {
       className="n-tab"
       onPress={nav.has(t.id) ? () => nav.go(t.id) : undefined}
     >
-      <Glass name={t.icon} size={23} tone={active === t.id ? "tint" : "dim"} />
+      <Glass name={t.icon} size={20} tone={active === t.id ? "tint" : "dim"} />
       <span className="n-tab__label">{t.label}</span>
     </Press>
   );
@@ -39,7 +39,7 @@ export function Dock({ active }: { active: string }) {
         {/* Slick sits in a shallow well pressed into the bar. */}
         <span className="n-well">
           <Press isIconOnly aria-label="Ask or tell Slick" className="sm-orb n-orb">
-            <Glass name="assistant" size={26} tone="mono" />
+            <Glass name="assistant" size={21} tone="mono" />
           </Press>
         </span>
         <div className="n-side">{TABS.slice(2).map(tabButton)}</div>

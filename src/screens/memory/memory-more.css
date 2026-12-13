@@ -4,13 +4,13 @@
 
   Each screen has one drawing that carries its meaning:
     Plans      the month, lit where something is planned
-    Documents  the pages themselves, with the date marked on each
+    Documents  the three with a date coming, and a line that fills as it nears
     Places     a map with home in the middle
     Money      a circle per subscription; bills standing on a line of days
     Did        last week as stacks of dots, filled or hollow
     Packs      the month's runs as one ring
     Sharing    the memory, a wall, and the one gap in it
-    Apps       one bar for the whole memory, cut by where it came from
+    Apps       a line per app, as long as its share of the memory
 
   The rule from memory.css holds: light stays inside its card.
 */
@@ -265,112 +265,77 @@
 }
 
 /* =====================================================================
-   Documents: the pages
+   Documents: the three with a date coming
    ===================================================================== */
-.m-sheets {
-  display: flex;
-  gap: 14px;
-  margin: 18px -20px 0;
-  padding: 12px 20px 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.m-sheets::-webkit-scrollbar {
-  display: none;
-}
-.m-sheet {
-  flex: none;
-  width: 140px;
-  margin: 0;
-}
-/* The shadow sits on a wrapper, because the page itself is cut to shape. */
-.m-sheet__lift {
-  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.55));
-}
-/* A sheet of paper, 140 by 174, with its top right corner folded over. */
-.m-sheet__page {
-  position: relative;
-  height: 174px;
-  padding: 12px 13px;
-  background: linear-gradient(165deg, #ffffff 0%, #eef3ff 52%, #cddaf6 100%);
-  clip-path: path("M12 0H116L140 24V162a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12V12A12 12 0 0 1 12 0Z");
-  color: #0b1b4d;
-}
-.m-sheet__page::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 0 0 0 7px;
-  background: linear-gradient(225deg, transparent 50%, #a9bce8 50%, #dfe8fb 100%);
-}
-.m-sheet__logo {
+.m-dates {
   display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-bottom: 11px;
-  border-radius: 50%;
-  background: #0b1230;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 20px;
 }
-.m-sheet__page i {
-  display: block;
-  height: 5px;
-  margin-top: 7px;
-  border-radius: 3px;
-  background: rgb(11 27 77 / 0.13);
-}
-.m-sheet__page i.m-sheet__head {
-  height: 7px;
-  margin: 0 0 11px;
-  background: rgb(11 27 77 / 0.34);
-}
-.m-sheet__page p {
-  margin: 10px 0 3px;
-  color: #0b1b4d;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-}
-/* On paper the mark is a highlighter pen, not a light. */
-.mem .m-sheet__page mark {
-  margin: 0 -2px;
-  padding: 1px 2px;
-  border-radius: 4px;
-  background: rgb(44 104 255 / 0.26);
-  color: #0a1f86;
-}
-.mem .m-sheet[data-soon] .m-sheet__page mark {
-  background: rgb(255 184 77 / 0.62);
-  color: #452700;
-}
-.m-sheet figcaption {
+.m-date {
   display: grid;
-  gap: 1px;
-  margin-top: 14px;
-  padding-left: 2px;
+  min-width: 0;
+  padding: 12px 12px 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgb(132 170 255 / 0.15), rgb(110 140 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(190 215 255 / 0.22),
+    inset 0 0 0 1px rgb(150 185 255 / 0.1);
 }
-.m-sheet figcaption b {
-  font-size: 22px;
+.m-date > b {
+  margin-top: 12px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.1;
+  line-height: 1.15;
+  white-space: nowrap;
 }
-.m-sheet[data-soon] figcaption b {
+.m-date[data-soon] > b {
   color: var(--amber);
 }
-.m-sheet figcaption span {
-  margin-top: 2px;
-  font-size: 13.5px;
+.m-date > span {
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.m-sheet figcaption em {
+.m-date > em {
+  overflow: hidden;
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 12px;
   font-style: normal;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-date .m-meter {
+  margin-top: 12px;
+}
+
+/* A thin line that fills: how close a date is, or how much an app has brought in. */
+.m-meter {
+  display: block;
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.09);
+}
+.m-meter u {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2c68ff, #a9caff);
+  text-decoration: none;
+}
+[data-soon] > .m-meter u,
+[data-soon] .m-meter u {
+  background: linear-gradient(90deg, rgb(255 184 77 / 0.55), var(--amber));
 }
 
 /* =====================================================================
@@ -468,9 +433,16 @@
 .m-tabs[data-at="1"] .sm-switch__thumb {
   transform: translateX(100%);
 }
+/* Two equal halves, so the lit thumb always sits exactly behind its word. */
+.m-tabs {
+  width: 232px;
+}
 .sm .m-tabs .sm-switch__opt {
+  width: 100%;
   min-width: 0;
-  padding: 0 16px;
+  padding: 0;
+  justify-content: center;
+  text-align: center;
 }
 .m-money h1 {
   font-size: 56px;
@@ -952,35 +924,10 @@ i[data-by="own"] {
    ===================================================================== */
 .sm .m-feed {
   margin-top: 20px;
-  padding: 16px 14px 4px;
+  padding: 4px 14px;
 }
-.m-feed__bar {
-  display: flex;
-  gap: 3px;
-  height: 46px;
-  margin: 0 2px 14px;
-}
-.m-feed__bar span {
-  display: grid;
-  flex: 1 1 0;
-  min-width: 28px;
-  place-items: center;
-  border-radius: 9px;
-  background: linear-gradient(180deg, rgb(150 185 255 / 0.3), rgb(110 140 255 / 0.12));
-  box-shadow:
-    inset 0 1px 0 rgb(215 230 255 / 0.4),
-    inset 0 0 0 1px rgb(150 185 255 / 0.16),
-    inset 0 -8px 12px -8px rgb(60 130 255 / 0.55);
-}
-.m-feed__bar span:first-child {
-  border-radius: 23px 9px 9px 23px;
-}
-.m-feed__bar span:last-child {
-  border-radius: 9px 23px 23px 9px;
-}
-.m-feed__bar span[data-stale] {
-  background: repeating-linear-gradient(135deg, rgb(255 184 77 / 0.24) 0 4px, rgb(255 184 77 / 0.08) 4px 8px);
-  box-shadow: inset 0 0 0 1px rgb(255 184 77 / 0.45);
+.m-feed .m-row {
+  padding: 12px 0 14px;
 }
 .m-live {
   flex: none;
