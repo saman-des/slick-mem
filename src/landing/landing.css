@@ -1140,6 +1140,20 @@
   max-width: 780px;
   margin-inline: auto;
 }
+/* Under the plans: two cards, lined up with the two plans above them. */
+.lp-fair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 780px;
+  margin: 16px auto 0;
+}
+.lp-fair .lp-vow {
+  padding: 22px 24px 24px 22px;
+}
+.lp-fair p {
+  line-height: 1.5;
+}
 .lp-plan {
   display: flex;
 }
@@ -2188,6 +2202,7 @@
     position: static;
   }
   .lp-plans,
+  .lp-fair,
   .lp-promises {
     grid-template-columns: 1fr;
   }

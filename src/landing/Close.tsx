@@ -55,6 +55,19 @@ const PLANS: {
   },
 ];
 
+const FAIR: { icon: GlassName; title: string; text: string }[] = [
+  {
+    icon: "assistant",
+    title: "Your choice of AI",
+    text: "Slick works with several AI models, and you pick the one it uses. Choose by your preferences, your budget and the laws where you live.",
+  },
+  {
+    icon: "earth",
+    title: "A fair price where you live",
+    text: "Pricing is set by region, so Pro costs what makes sense in your country.",
+  },
+];
+
 export function Pricing() {
   const [yearly, setYearly] = useState(false);
   const go = useGo();
@@ -131,6 +144,20 @@ export function Pricing() {
               </Reveal>
             );
           })}
+        </div>
+        {/* Two things that hold on either plan: you choose the AI, and the price fits where you live. */}
+        <div className="lp-fair">
+          {FAIR.map((f, i) => (
+            <Reveal key={f.title} className="lp-flat lp-vow" delay={0.1 + i * 0.1}>
+              <span className="lp-vow__icon">
+                <Glass name={f.icon} size={24} />
+              </span>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
