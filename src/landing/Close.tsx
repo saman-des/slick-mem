@@ -13,7 +13,6 @@ import { Glass, type GlassName } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
 import { Logo, StoreBadge } from "./brands.tsx";
 import { Device } from "./Device.tsx";
-import { Fair } from "./Fair.tsx";
 import { EASE, Reveal, Words, useGo } from "./fx.tsx";
 import { GetSlick } from "./Waitlist.tsx";
 
@@ -133,7 +132,6 @@ export function Pricing() {
             );
           })}
         </div>
-        <Fair />
       </div>
     </section>
   );

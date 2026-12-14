@@ -296,7 +296,7 @@ export function Integrations() {
   );
 }
 
-/* ---- Trust: four promises the product makes ---- */
+/* ---- Trust: six promises the product makes, three each side of the lock ---- */
 
 const PROMISES: { icon: GlassName; title: string; text: string }[] = [
   {
@@ -319,7 +319,21 @@ const PROMISES: { icon: GlassName; title: string; text: string }[] = [
     title: "Delete anytime",
     text: "Everything Slick knows about you, gone in one tap.",
   },
+  {
+    icon: "assistant",
+    title: "Your choice of AI",
+    text: "Pick the model Slick uses, by preference, budget or local law.",
+  },
+  {
+    icon: "earth",
+    title: "A fair price where you live",
+    text: "Pricing is set by region, so Pro makes sense in your country.",
+  },
 ];
+
+/** The privacy promises sit in the top two rows; the last row is the two about choice. */
+const LEFT = [PROMISES[0], PROMISES[1], PROMISES[4]];
+const RIGHT = [PROMISES[2], PROMISES[3], PROMISES[5]];
 
 export function Promises() {
   const promise = (p: (typeof PROMISES)[number], i: number) => (
@@ -344,7 +358,7 @@ export function Promises() {
           </Reveal>
         </header>
         <div className="lp-vault">
-          <div className="lp-vault__col">{PROMISES.slice(0, 2).map(promise)}</div>
+          <div className="lp-vault__col">{LEFT.map(promise)}</div>
           <Reveal className="lp-vault__mid">
             <div aria-hidden="true" className="lp-hub lp-hub--big">
               <span className="lp-hub__halo" />
@@ -357,7 +371,7 @@ export function Promises() {
               Encrypted, and only Slick reads it
             </p>
           </Reveal>
-          <div className="lp-vault__col">{PROMISES.slice(2).map((p, i) => promise(p, i + 2))}</div>
+          <div className="lp-vault__col">{RIGHT.map((p, i) => promise(p, i + LEFT.length))}</div>
         </div>
       </div>
     </section>
