@@ -1,1 +1,12 @@
-[]
+[
+  "log-in",
+  "login-code",
+  "login-restore",
+  "sign-up",
+  "signin-alert",
+  "splash",
+  "text-code",
+  "unlock",
+  "welcome",
+  "your-name"
+]
