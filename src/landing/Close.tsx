@@ -282,7 +282,7 @@ const COLUMNS: { title: string; links: { label: string; to?: string; path?: stri
   },
   {
     title: "Company",
-    links: [{ label: "About" }, { label: "Waitlist", path: "/waitlist" }],
+    links: [{ label: "About", path: "/about" }, { label: "Waitlist", path: "/waitlist" }],
   },
   {
     title: "Legal",

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 
 import { Navigate, Route, Routes } from "react-router";
 
+import { About } from "./landing/About.tsx";
 import { Join } from "./landing/Join.tsx";
 import { Landing } from "./landing/Landing.tsx";
 import { Legal } from "./landing/Legal.tsx";
@@ -58,6 +59,7 @@ export function App() {
       <Routes>
         <Route element={<Landing />} path="/" />
         <Route element={<Join />} path="/waitlist" />
+        <Route element={<About />} path="/about" />
         {LEGAL_DOCS.map((doc) => (
           <Route key={doc.slug} element={<Legal key={doc.slug} doc={doc} />} path={`/${doc.slug}`} />
         ))}

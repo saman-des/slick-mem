@@ -299,7 +299,7 @@ export function Integrations() {
 
 /* ---- Trust: six promises the product makes, three each side of the lock ---- */
 
-const PROMISES: { icon: GlassName; title: string; text: string }[] = [
+export const PROMISES: { icon: GlassName; title: string; text: string }[] = [
   {
     icon: "lock",
     title: "Encrypted",

@@ -34,23 +34,16 @@ export function useLenis() {
       instance.raf(time);
       frame = requestAnimationFrame(loop);
     });
-    // Dragging the browser's own scrollbar while a wheel glide is still easing
-    // makes the two fight, which shows as a jitter. So the glide lets go for as
-    // long as the scrollbar is held, and picks up from wherever the page ends up.
+    // Grabbing the browser's own scrollbar while a wheel glide is still easing
+    // makes the two fight. So the glide is dropped on the spot and the scrollbar
+    // takes over. (Do not use instance.stop() here: it hides the scrollbar.)
     const onDown = (e: PointerEvent) => {
       const onScrollbar = e.clientX >= document.documentElement.clientWidth;
-      if (onScrollbar) instance.stop();
-    };
-    const onUp = () => {
-      if (instance.isStopped) instance.start();
+      if (onScrollbar) instance.scrollTo(window.scrollY, { immediate: true, force: true });
     };
     window.addEventListener("pointerdown", onDown, true);
-    window.addEventListener("pointerup", onUp, true);
-    window.addEventListener("blur", onUp);
     return () => {
       window.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("pointerup", onUp, true);
-      window.removeEventListener("blur", onUp);
       cancelAnimationFrame(frame);
       instance.destroy();
       lenis.current = null;

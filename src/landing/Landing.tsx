@@ -159,9 +159,6 @@ function Hero() {
         <motion.div className="lp-hero__get" {...rise(0.7)}>
           <GetSlick />
         </motion.div>
-        <motion.p className="lp-hero__note" {...rise(0.8)}>
-          Free to start. Encrypted, never sold, never used to train AI.
-        </motion.p>
       </div>
 
       <div aria-hidden="true" className="lp-stage">

@@ -1,0 +1,974 @@
+/*
+  The extra website pages: /waitlist and /about.
+  Same look as the landing page (landing.css); only what these pages add is here.
+*/
+
+/* ---- TEMPORARY: the floating switch between versions of a page ---- */
+.pg-pick {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 0 6px 0 20px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: rgb(12 16 30 / 0.84);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px var(--hair),
+    0 18px 40px -16px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pg-pick span {
+  margin-right: 10px;
+}
+.pg-pick button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  font:
+    700 13.5px/1 var(--font),
+    system-ui,
+    sans-serif;
+}
+.pg-pick button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #6aa6ff, #2459f5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+
+/* =====================================================================
+   /waitlist
+   ===================================================================== */
+.jn {
+  position: relative;
+  padding: 150px 0 0;
+  overflow: clip;
+}
+.jn__glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1500px, 150%);
+  height: 680px;
+  translate: -50% 0;
+  background: radial-gradient(50% 62% at 50% 0%, rgb(44 104 255 / 0.5), rgb(20 54 196 / 0.16) 55%, transparent 76%);
+  pointer-events: none;
+}
+.jn__centre {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.jn__title {
+  font-size: clamp(44px, 6vw, 80px);
+}
+.jn .lp-lede {
+  max-width: 470px;
+}
+.jn__form {
+  width: min(100%, 480px);
+}
+.jn__form--left .lp-get-slick,
+.jn__form--left .lp-waitform {
+  justify-items: start;
+}
+.jn__form--left .lp-consent {
+  padding-left: 22px;
+}
+.lp-notice[data-done] {
+  background: linear-gradient(180deg, rgb(130 175 255 / 0.5), rgb(44 104 255 / 0.3));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 0 0 1px rgb(150 195 255 / 0.55),
+    0 0 44px -8px rgb(70 130 255 / 0.9),
+    0 18px 40px -20px rgb(0 0 0 / 0.8);
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* ---- 1. Lock screen: a phone rising over a horizon ---- */
+.jn1__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  height: 450px;
+  margin-top: 48px;
+  overflow: hidden;
+}
+.jn1__stage .lp-stage__halo {
+  top: 30px;
+  width: 720px;
+  height: 720px;
+}
+.jn1__phone {
+  position: relative;
+}
+.lp-phone--jn1 {
+  --s: 0.82;
+}
+.jn1 .lp-lockscreen__stack {
+  margin-top: 26px;
+  padding-bottom: 0;
+}
+.jn1__ground {
+  position: relative;
+  padding: 46px 0 96px;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(180deg, #060b22, var(--bg) 70%);
+}
+/* The lit edge of the horizon. */
+.jn1__ground::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(880px, 88%);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgb(170 205 255 / 0.95), transparent);
+  box-shadow: 0 0 46px 8px rgb(44 104 255 / 0.55);
+}
+.jn1__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.jn1__steps li {
+  padding: 0 28px;
+  border-left: 1px solid var(--hair);
+}
+.jn1__steps li:first-child {
+  border-left: 0;
+}
+.jn1__step {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+.jn1__step i,
+.jn2__path i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #25346e, #121a40);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.jn1__step b {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.jn1__step span {
+  max-width: 250px;
+}
+
+/* ---- 2. Path: Slick's face, and a line of light through the steps ---- */
+.jn2 {
+  padding: 112px 0 130px;
+}
+.jn2 .jn__title {
+  font-size: clamp(40px, 5.2vw, 68px);
+}
+.jn2__orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: 6px 0 36px;
+}
+.jn2__orb .onb-mark {
+  position: relative;
+}
+.jn2__halo {
+  position: absolute;
+  inset: -80px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(70 130 255 / 0.6), rgb(44 104 255 / 0.16) 55%, transparent);
+}
+.jn2__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(150 195 255 / 0.7);
+  animation: jn2-ping 4.5s linear infinite;
+}
+.jn2__ring:nth-child(2) {
+  animation-delay: -1.5s;
+}
+.jn2__ring:nth-child(3) {
+  animation-delay: -3s;
+}
+@keyframes jn2-ping {
+  from {
+    opacity: 0.85;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.6;
+  }
+}
+.jn2__pathwrap {
+  width: min(100%, 940px);
+  margin-top: 40px;
+}
+.jn2__path {
+  --gap: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.jn2__path::before,
+.jn2__path::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: calc((100% - 2 * var(--gap)) / 6);
+  height: 2px;
+  border-radius: 2px;
+}
+.jn2__path::before {
+  right: calc((100% - 2 * var(--gap)) / 6);
+  background: rgb(255 255 255 / 0.13);
+}
+.jn2__path::after {
+  width: 0;
+  background: linear-gradient(90deg, #2c68ff, #9cc2ff);
+  box-shadow: 0 0 14px rgb(70 130 255 / 0.95);
+  transition: width 1.2s var(--ease-out) 0.35s;
+}
+.jn2__path[data-joined]::after {
+  width: calc((100% - 2 * var(--gap)) / 6 + var(--gap) / 2);
+}
+.jn2__path li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 16px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+.jn2__path li span {
+  max-width: 250px;
+}
+.jn2__path b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.jn2__path i {
+  transition:
+    background 400ms,
+    box-shadow 400ms;
+}
+.jn2__path li[data-done] i {
+  background: linear-gradient(180deg, #6aa6ff, #2459f5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 0 0 7px rgb(44 104 255 / 0.2),
+    0 0 30px rgb(70 130 255 / 0.95);
+}
+
+/* ---- 3. Messages: one silk panel, the steps arrive as notifications ---- */
+.jn3 {
+  padding: 112px 0 90px;
+}
+.jn3__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 48px;
+  min-height: 640px;
+  padding: 64px 68px;
+  overflow: hidden;
+  border-radius: 44px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.jn3__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.jn3__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(1 3 12 / 0.82) 0%, rgb(1 3 12 / 0.42) 52%, rgb(1 3 12 / 0.08) 100%),
+    linear-gradient(to top, rgb(1 3 12 / 0.55), transparent 45%);
+}
+.jn3__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 22px;
+  text-align: left;
+}
+.jn3__stack {
+  display: grid;
+  gap: 12px;
+  justify-self: center;
+  width: min(100%, 400px);
+}
+.jn3__stack .lp-notice {
+  min-height: 96px;
+}
+
+@media (max-width: 900px) {
+  .jn3__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 48px 22px 28px;
+    border-radius: 34px;
+  }
+  .jn3__copy {
+    justify-items: center;
+    text-align: center;
+  }
+  .jn3 .jn__form--left .lp-get-slick,
+  .jn3 .jn__form--left .lp-waitform {
+    justify-items: center;
+  }
+  .jn3 .jn__form--left .lp-consent {
+    padding-left: 0;
+  }
+  .jn3__shade {
+    background: linear-gradient(to bottom, rgb(1 3 12 / 0.78) 0%, rgb(1 3 12 / 0.5) 55%, rgb(1 3 12 / 0.2) 100%);
+  }
+}
+@media (max-width: 700px) {
+  .jn {
+    padding-top: 112px;
+  }
+  .lp-phone--jn1 {
+    --s: 0.68;
+  }
+  .jn1__stage {
+    height: 372px;
+    margin-top: 36px;
+  }
+  .jn1__ground {
+    padding: 8px 0 90px;
+  }
+  .jn1__steps {
+    grid-template-columns: 1fr;
+  }
+  .jn1__steps li {
+    padding: 26px 0;
+    border-top: 1px solid var(--hair);
+    border-left: 0;
+  }
+  .jn1__steps li:first-child {
+    border-top: 0;
+  }
+  .jn2 {
+    padding: 96px 0 110px;
+  }
+  .jn2__path {
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+  .jn2__path::before,
+  .jn2__path::after {
+    display: none;
+  }
+  .jn2__path li {
+    grid-template-columns: 40px 1fr;
+    justify-items: start;
+    gap: 16px;
+    padding-bottom: 28px;
+    text-align: left;
+  }
+  .jn2__path li:last-child {
+    padding-bottom: 0;
+  }
+  /* The line runs down the side instead. */
+  .jn2__path li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 44px;
+    bottom: 4px;
+    left: 19px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.13);
+  }
+  .jn2__path li[data-done]:not(:last-child)::after {
+    background: linear-gradient(180deg, #9cc2ff, rgb(44 104 255 / 0.2));
+  }
+  .jn3 {
+    padding: 96px 0 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jn2__ring {
+    animation: none;
+    opacity: 0.4;
+  }
+  .jn2__ring:nth-child(2) {
+    scale: 1.8;
+  }
+  .jn2__ring:nth-child(3) {
+    scale: 2.6;
+    opacity: 0.2;
+  }
+}
+
+/* =====================================================================
+   /about
+   ===================================================================== */
+.ab__hero {
+  position: relative;
+  padding: 176px 0 0;
+  overflow: clip;
+}
+.ab__heroIn {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+.ab__heroIn .lp-lede {
+  max-width: 620px;
+}
+.ab__sec {
+  position: relative;
+  padding: clamp(92px, 10vw, 150px) 0 0;
+}
+.ab__sec--last {
+  padding-bottom: clamp(92px, 10vw, 140px);
+}
+/* Something only the company can supply. Dashed, so it is never mistaken for final content. */
+.ab__todo {
+  width: min(100%, 520px);
+  padding: 14px 18px;
+  border: 1px dashed rgb(255 184 77 / 0.45);
+  border-radius: 18px;
+  background: rgb(255 184 77 / 0.06);
+  color: rgb(255 255 255 / 0.82);
+  font-size: 15px;
+  text-align: left;
+}
+.ab__people {
+  display: grid;
+  justify-items: center;
+}
+
+/* ---- What we believe, three ways ---- */
+.ab__belief h3 {
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
+.ab__belief p {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ab__belief i {
+  background: linear-gradient(180deg, #a9c8ff, rgb(44 104 255 / 0.12));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+/* Rows: a large numeral, the belief, and what it means. */
+.ab__beliefs--rows {
+  max-width: 1020px;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--hair);
+}
+.ab__beliefs--rows li {
+  border-top: 1px solid var(--hair);
+}
+.ab__beliefs--rows .ab__belief {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  padding: 36px 0;
+  text-align: left;
+}
+.ab__beliefs--rows i {
+  font-size: 112px;
+}
+/* Cards: lit glass, one icon each. */
+.ab__beliefs--cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.ab__beliefs--cards li {
+  display: grid;
+}
+.ab__beliefs--cards .ab__belief {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 30px 28px 34px;
+}
+.ab__beliefs--cards .ab__belief > * {
+  position: relative;
+}
+.ab__beliefs--cards .ab__belief h3 {
+  font-size: 22px;
+}
+.ab__beliefs--cards .ab__belief h3 + p {
+  margin-top: 0;
+  font-size: 15.5px;
+}
+.ab__beliefIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 1px var(--hair);
+}
+/* Columns: three beliefs side by side, a numeral above each. */
+.ab__beliefs--cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.ab__beliefs--cols li {
+  padding: 4px 34px;
+  border-left: 1px solid var(--hair);
+}
+.ab__beliefs--cols li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.ab__beliefs--cols li:last-child {
+  padding-right: 0;
+}
+.ab__beliefs--cols .ab__belief {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.ab__beliefs--cols .ab__belief h3 {
+  font-size: 20px;
+}
+.ab__beliefs--cols i {
+  margin-bottom: 14px;
+  font-size: 72px;
+}
+
+/* ---- The four promises ---- */
+.ab__vows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.ab__vows li {
+  display: grid;
+}
+.ab__vow {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 22px 26px;
+}
+.ab__vow .lp-vow__icon {
+  margin-bottom: 16px;
+}
+
+/* ---- Closing: the waitlist ---- */
+.ab__reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 20px;
+  padding: 76px 28px 44px;
+  text-align: center;
+}
+.ab__reach > * {
+  position: relative;
+}
+.ab__reachForm {
+  width: min(100%, 480px);
+  margin-top: 6px;
+}
+.ab__reach .ab__todo {
+  margin-top: 22px;
+}
+
+/* ---- The belief, large ---- */
+.ab__say .lp-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  text-align: center;
+}
+.ab__sayBig {
+  max-width: 1000px;
+  font-size: clamp(26px, 3.5vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.ab__say .lp-lede {
+  max-width: 560px;
+}
+
+/* ---- 1. Manifesto ---- */
+.ab1__story {
+  padding: clamp(70px, 9vw, 130px) 0 0;
+}
+.ab1__text {
+  display: grid;
+  gap: 1.05em;
+  max-width: 960px;
+  font-size: clamp(25px, 3.7vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-align: left;
+}
+
+/* ---- 2. Gathering ---- */
+.ab2__scene {
+  position: relative;
+  height: 260vh;
+}
+.ab2__stick {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  min-height: 600px;
+  padding: 124px 0 96px;
+  overflow: clip;
+}
+.ab2__head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.ab2__head .lp-h1 {
+  font-size: clamp(38px, 5.4vw, 72px);
+}
+.ab2__space {
+  position: relative;
+}
+.ab2__tile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: -31px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #1c2550, #0d1330);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 14px 28px -14px rgb(0 0 0 / 0.9);
+}
+.ab2__orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  margin: -64px;
+}
+.ab2__orb .onb-mark {
+  position: relative;
+}
+.ab2__halo {
+  position: absolute;
+  inset: -120px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(70 130 255 / 0.75), rgb(44 104 255 / 0.2) 55%, transparent);
+}
+.ab2__caps {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.ab2__caps p {
+  grid-area: 1 / 1;
+  max-width: 640px;
+  color: var(--ink);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.ab2__scene[data-still] {
+  height: auto;
+}
+.ab2__scene[data-still] .ab2__stick {
+  position: relative;
+}
+.ab2__scene[data-still] .ab2__caps p {
+  grid-area: auto;
+  opacity: 1 !important;
+}
+
+/* ---- 3. Two halves ---- */
+.ab3__heroIn {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 56px;
+  text-align: left;
+}
+.ab3__heroIn .lp-lede {
+  padding-bottom: 14px;
+}
+.ab3__pairSec {
+  padding-top: 68px;
+}
+.ab3__pair {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 40px;
+  background: #04071a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px var(--hair);
+}
+/* The right half is switched on. */
+.ab3__light {
+  position: absolute;
+  inset: 0 0 0 50%;
+  z-index: -1;
+  border-left: 1px solid rgb(150 195 255 / 0.45);
+  background:
+    radial-gradient(90% 70% at 55% 0%, rgb(70 130 255 / 0.62), transparent 72%),
+    linear-gradient(180deg, #10226e, #0a1444);
+}
+.ab3__hinge {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  z-index: 1;
+  translate: -50% 0;
+  filter: drop-shadow(0 0 22px rgb(70 130 255 / 0.95));
+}
+.ab3__pair h2 {
+  padding: 46px 44px 30px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-align: center;
+}
+.ab3__pair h2.ab3__off {
+  color: var(--ink-3);
+}
+.ab3__row {
+  display: contents;
+}
+.ab3__row p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 21px 44px;
+  border-top: 1px solid var(--hair);
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.ab3__row:last-child p {
+  padding-bottom: 34px;
+}
+.ab3__row p.ab3__off {
+  color: var(--ink-3);
+}
+.ab3__row p.ab3__on {
+  border-top-color: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-weight: 500;
+}
+.ab3__row i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.ab3__off i {
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-3);
+}
+.ab3__on i {
+  background: linear-gradient(180deg, #6aa6ff, #2459f5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 4px 14px -4px rgb(44 104 255 / 0.95);
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .ab__vows {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ab3__heroIn {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .ab3__heroIn .lp-lede {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 820px) {
+  .ab__hero {
+    padding-top: 128px;
+  }
+  .ab__beliefs--rows .ab__belief {
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 16px;
+    padding: 28px 0;
+  }
+  .ab__beliefs--rows i {
+    grid-row: span 2;
+    font-size: 64px;
+  }
+  .ab__beliefs--rows p {
+    grid-column: 2;
+  }
+  .ab__beliefs--cards {
+    grid-template-columns: 1fr;
+  }
+  .ab__beliefs--cols {
+    grid-template-columns: 1fr;
+  }
+  .ab__beliefs--cols li,
+  .ab__beliefs--cols li:first-child,
+  .ab__beliefs--cols li:last-child {
+    padding: 28px 0;
+    border-top: 1px solid var(--hair);
+    border-left: 0;
+  }
+  .ab__beliefs--cols li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ab__beliefs--cols i {
+    margin-bottom: 6px;
+    font-size: 56px;
+  }
+  .ab__reach {
+    padding: 56px 18px 32px;
+  }
+  .ab2__tile {
+    width: 46px;
+    height: 46px;
+    margin: -23px;
+  }
+  .ab2__tile svg {
+    width: 20px;
+    height: 20px;
+  }
+  .ab2__stick {
+    padding: 108px 0 92px;
+  }
+  .ab3__pairSec {
+    padding-top: 44px;
+  }
+  /* Stacked: the dark half first, then the lit half. */
+  .ab3__pair {
+    grid-template-columns: 1fr;
+    border-radius: 30px;
+  }
+  .ab3__light,
+  .ab3__hinge {
+    display: none;
+  }
+  .ab3__off {
+    order: 1;
+  }
+  .ab3__on {
+    order: 2;
+    background: #0d1c5c;
+  }
+  .ab3__pair h2 {
+    padding: 30px 22px 22px;
+    text-align: left;
+  }
+  .ab3__pair h2.ab3__on {
+    background: radial-gradient(120% 140% at 50% 0%, rgb(70 130 255 / 0.6), #0d1c5c 80%);
+  }
+  .ab3__row p {
+    padding: 16px 22px;
+    font-size: 15.5px;
+  }
+  .ab3__row:last-child p {
+    padding-bottom: 16px;
+  }
+  .ab3__row:last-child p.ab3__on {
+    padding-bottom: 28px;
+  }
+}
+@media (max-width: 560px) {
+  .ab__vows {
+    grid-template-columns: 1fr;
+  }
+}

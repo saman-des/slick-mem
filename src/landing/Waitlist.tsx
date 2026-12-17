@@ -1,6 +1,9 @@
+import type { CSSProperties } from "react";
+
 import { useId, useState } from "react";
 
 import { Check } from "lucide-react";
+import { motion } from "motion/react";
 import { Link } from "react-router";
 
 import { Press } from "../screens/home/parts.tsx";
@@ -13,6 +16,9 @@ import { Press } from "../screens/home/parts.tsx";
  * only shows the confirmation. Before sharing the page with real visitors, send
  * the value (and the time consent was given) to a real list in `submit` below.
  */
+/** Angles of the small sparks that fly off the tick when someone joins. */
+const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
+
 export function GetSlick({ onJoined }: { onJoined?: () => void }) {
   const id = useId();
   const [value, setValue] = useState("");
@@ -39,14 +45,37 @@ export function GetSlick({ onJoined }: { onJoined?: () => void }) {
   if (state === "done") {
     return (
       <div className="lp-get-slick">
-        <p className="lp-field lp-field--done" role="status">
+        <motion.p
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          className="lp-field lp-field--done"
+          initial={{ opacity: 0, scale: 0.82, y: 10 }}
+          role="status"
+          transition={{ type: "spring", duration: 0.75, bounce: 0.45 }}
+        >
+          <span aria-hidden="true" className="lp-done__sweep" />
           <i aria-hidden="true">
-            <Check className="size-4" strokeWidth={3.2} />
+            <span className="lp-done__ring" />
+            <span className="lp-done__ring lp-done__ring--late" />
+            {SPARKS.map((deg) => (
+              <span key={deg} className="lp-done__spark" style={{ "--a": `${deg}deg` } as CSSProperties} />
+            ))}
+            <svg fill="none" height="16" viewBox="0 0 24 24" width="16">
+              <motion.path
+                animate={{ pathLength: 1 }}
+                d="M5 12.5l4.6 4.6L19 7.4"
+                initial={{ pathLength: 0 }}
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="3.4"
+                transition={{ duration: 0.42, delay: 0.28, ease: "easeOut" }}
+              />
+            </svg>
           </i>
-          <span>
+          <motion.span animate={{ opacity: 1, x: 0 }} initial={{ opacity: 0, x: -8 }} transition={{ duration: 0.5, delay: 0.3 }}>
             You&apos;re on the waitlist. We&apos;ll {isEmail ? "email" : "text"} you when Slick opens.
-          </span>
-        </p>
+          </motion.span>
+        </motion.p>
       </div>
     );
   }

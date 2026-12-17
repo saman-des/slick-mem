@@ -230,11 +230,6 @@
   padding: 0 28px;
   font-size: 16px;
 }
-.lp-hero__note {
-  margin-top: -6px;
-  color: var(--ink-3);
-  font-size: 13px;
-}
 
 /* The stage: a phone rising over a lit horizon, with pieces of the app around it. */
 .lp-stage {
@@ -1132,6 +1127,10 @@
 .lp-bill {
   width: 300px;
   margin-top: 8px;
+}
+.lp-bill .lp-space__opt {
+  padding: 0 12px;
+  white-space: nowrap;
 }
 .lp-plans {
   display: grid;
@@ -2312,8 +2311,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .lp-bill {
-    width: 100%;
-    max-width: 300px;
+    width: min(300px, calc(100vw - 48px));
   }
 }
 
@@ -2324,6 +2322,8 @@
 /* ---- "Get Slick": one field for a phone number or an email ---- */
 .lp-get-slick {
   display: grid;
+  /* minmax(0, ...) so the field can never push wider than its container on a phone. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 8px;
   width: 100%;
@@ -2382,14 +2382,42 @@
   font-size: 15.5px;
 }
 .lp-field--done {
+  position: relative;
   justify-content: center;
   gap: 12px;
   padding: 7px 24px 7px 14px;
+  background: linear-gradient(180deg, rgb(120 165 255 / 0.26), rgb(44 104 255 / 0.1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 0 0 1px rgb(140 185 255 / 0.5),
+    0 22px 46px -24px rgb(0 0 0 / 0.9);
   font-size: 15px;
   font-weight: 500;
   text-align: left;
+  animation: lp-done-glow 1.5s var(--ease-out) both;
+}
+.lp-field--done > span:last-child {
+  position: relative;
+}
+/* A band of light that crosses the pill once. */
+.lp-done__sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.lp-done__sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.34), transparent);
+  translate: -120% 0;
+  animation: lp-done-sweep 1s 0.25s var(--ease-out) both;
 }
 .lp-field--done i {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -2401,6 +2429,91 @@
     inset 0 1px 0 rgb(255 255 255 / 0.5),
     0 4px 12px -4px rgb(44 104 255 / 0.9);
   color: #fff;
+  animation: lp-done-tick 0.6s 0.1s var(--ease-out) both;
+}
+.lp-field--done i svg {
+  position: relative;
+  display: block;
+}
+.lp-done__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgb(140 185 255 / 0.9);
+  opacity: 0;
+  animation: lp-done-ring 0.9s 0.2s var(--ease-out) both;
+}
+.lp-done__ring--late {
+  animation-delay: 0.42s;
+}
+.lp-done__spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: #b9d3ff;
+  opacity: 0;
+  rotate: var(--a);
+  animation: lp-done-spark 0.75s 0.3s var(--ease-out) both;
+}
+@keyframes lp-done-glow {
+  0% {
+    filter: drop-shadow(0 0 0 rgb(70 130 255 / 0));
+  }
+  30% {
+    filter: drop-shadow(0 0 26px rgb(70 130 255 / 0.85));
+  }
+  100% {
+    filter: drop-shadow(0 0 12px rgb(70 130 255 / 0.28));
+  }
+}
+@keyframes lp-done-sweep {
+  to {
+    translate: 330% 0;
+  }
+}
+@keyframes lp-done-tick {
+  0% {
+    scale: 0.3;
+  }
+  60% {
+    scale: 1.18;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes lp-done-ring {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.5;
+  }
+}
+@keyframes lp-done-spark {
+  0% {
+    opacity: 1;
+    transform: translateX(14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-field--done,
+  .lp-field--done i,
+  .lp-done__sweep::before,
+  .lp-done__ring,
+  .lp-done__spark {
+    animation: none;
+  }
 }
 .lp-field__err {
   color: #ffb1b1;
@@ -3482,6 +3595,7 @@
 /* The field and its consent box, stacked. */
 .lp-waitform {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 14px;
   width: min(100%, 480px);
@@ -3576,93 +3690,7 @@
   translate: 3px 0;
 }
 
-/* ---- /waitlist ---- */
-.lp-join__hero {
-  position: relative;
-  padding: 140px 0 40px;
-  overflow: clip;
-}
-.lp-join__grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: 48px;
-}
-.lp-join__copy {
-  display: grid;
-  justify-items: start;
-  gap: 22px;
-  text-align: left;
-}
-.lp-join__title {
-  font-size: clamp(44px, 6vw, 80px);
-}
-.lp-join__copy .lp-lede {
-  max-width: 470px;
-  text-align: left;
-}
-.lp-join__form {
-  width: min(100%, 480px);
-}
-.lp-join__form .lp-get-slick {
-  justify-items: start;
-}
-.lp-join__next {
-  display: grid;
-  gap: 10px;
-  width: min(100%, 480px);
-  margin-top: 10px;
-}
-.lp-join__step {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 0 0 1px var(--hair);
-  color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.45;
-}
-.lp-join__step i {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgb(120 160 255 / 0.32), rgb(60 100 255 / 0.14));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24);
-  color: #fff;
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 700;
-}
-.lp-join__step b {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-.lp-join__phone {
-  position: relative;
-  display: grid;
-  justify-items: center;
-}
-.lp-join__phone .lp-stage__halo {
-  top: 50%;
-  width: 640px;
-  height: 640px;
-  translate: -50% -50%;
-}
-.lp-phone--join {
-  --s: 0.74;
-}
+/* ---- /waitlist: the page's own styles are in pages.css ---- */
 
 /* The phone's lock screen. */
 .lp-lockscreen > .device-chrome .tabular {
@@ -3726,43 +3754,4 @@
 }
 .lp-notice__top b {
   font-weight: 600;
-}
-
-@media (max-width: 1000px) {
-  .lp-join__grid {
-    grid-template-columns: 1fr;
-    gap: 56px;
-  }
-  .lp-join__copy {
-    justify-items: center;
-    text-align: center;
-  }
-  .lp-join__copy .lp-lede {
-    text-align: center;
-  }
-  .lp-join__form .lp-get-slick {
-    justify-items: center;
-  }
-}
-@media (max-width: 640px) {
-  .lp-join__hero {
-    padding-top: 110px;
-  }
-  .lp-phone--join {
-    --s: 0.66;
-  }
-}
-.lp-join__form .lp-waitform {
-  justify-items: start;
-}
-.lp-join__form .lp-consent {
-  padding-left: 22px;
-}
-@media (max-width: 1000px) {
-  .lp-join__form .lp-waitform {
-    justify-items: center;
-  }
-  .lp-join__form .lp-consent {
-    padding-left: 0;
-  }
 }

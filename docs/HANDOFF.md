@@ -26,6 +26,12 @@ Last updated 2026-12-17. `CLAUDE.md` holds the standing rules; this file holds t
 - The designer sends the board link, design system link and repo link, sets the build order and runs the walkthrough themselves.
 - Everything above is pushed. Working tree was clean at the last push (`a09528c`).
 
+**Website pages: versions waiting for the designer to choose (2026-12-17, not pushed)**
+- `/waitlist` has three versions (`?v=1..3`, or the pill at the bottom): 1 Lock screen, 2 Path, 3 Messages. Code in `src/landing/Join.tsx`.
+- `/about` has three versions: 1 Manifesto, 2 Gathering, 3 Two halves. Code in `src/landing/About.tsx`. The company name, people, photos and contact email are dashed "To be completed" notes; nothing is invented.
+- Shared frame and the temporary version picker are in `src/landing/Page.tsx`; styles in `src/landing/pages.css`. **Once a version is chosen, delete the other two, `useVersion` and `Pick`.**
+- Also done for SM-188/189: price switch padding on phones, hero note removed, footer About link, scrollbar no longer vanishes when clicked, join confirmation has a pop animation.
+
 ## Not built yet
 
 In the agreed order: **Slick chat, Packs, Vibe, lock screen, Profile.** Brief for each is in the mockup PDFs (see the memory note on viewing PDFs) and `docs/mockup-outline.txt`.
@@ -45,7 +51,7 @@ Because Slick chat does not exist, some things lead nowhere: other talks in Chat
 - Back from "Ask your past" (opened from Chats) returns to Memory, not Chats.
 - Design system side list highlights "Accessibility" a little early near the bottom.
 - HeroUI Native component names in the design system come from `docs/native-rulebook.md`, matched by name; not re-verified against the live HeroUI tools.
-- Landing: the waitlist form (hero, closing section, `/waitlist` page) now has a consent box but still saves nothing; legal pages (Privacy, Terms) are unreviewed drafts; the Security page is removed; plan prices are samples. The footer "About" link goes nowhere yet.
+- Landing: the waitlist form (hero, closing section, `/waitlist` page) now has a consent box but still saves nothing; legal pages (Privacy, Terms) are unreviewed drafts; the Security page is removed; plan prices are samples.
 - Jira (manishghimire2012.atlassian.net, project SM, board 36): Sprint 1 holds only landing and sign-up/log-in work. The landing stories are being merged into one main Landing page story plus one story per extra page; replaced stories are titled "[To be Deleted]".
 - The last two privacy cards are about choice and price, not privacy. The designer was told; no change asked.
 
