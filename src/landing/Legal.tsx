@@ -12,7 +12,7 @@ import { Nav } from "./Landing.tsx";
 import { type Block, LEGAL_DOCS, type LegalDoc } from "./legalText.ts";
 
 /**
- * One layout for the Privacy, Terms and Security pages: the same top bar and
+ * One layout for the Privacy and Terms pages: the same top bar and
  * footer as the landing page, a short "in plain words" card, a list of
  * sections that follows you down the page, and the text itself.
  *

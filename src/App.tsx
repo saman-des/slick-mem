@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 
 import { Navigate, Route, Routes } from "react-router";
 
+import { Join } from "./landing/Join.tsx";
 import { Landing } from "./landing/Landing.tsx";
 import { Legal } from "./landing/Legal.tsx";
 import { LEGAL_DOCS } from "./landing/legalText.ts";
@@ -10,7 +11,8 @@ import { LEGAL_DOCS } from "./landing/legalText.ts";
  * Addresses.
  *
  *   /                  the landing page: the public face, safe to send to anyone
- *   /privacy, /terms, /security   the website's legal pages
+ *   /privacy, /terms   the website's legal pages
+ *   /waitlist          join the waitlist
  *   /studio            the design board with every app screen
  *   /studio/s/<id>     one screen on its own, at true size
  *   /studio/system     the design system: colours, type, components, for the developer
@@ -55,6 +57,7 @@ export function App() {
     <Suspense fallback={null}>
       <Routes>
         <Route element={<Landing />} path="/" />
+        <Route element={<Join />} path="/waitlist" />
         {LEGAL_DOCS.map((doc) => (
           <Route key={doc.slug} element={<Legal key={doc.slug} doc={doc} />} path={`/${doc.slug}`} />
         ))}

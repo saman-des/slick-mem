@@ -282,14 +282,13 @@ const COLUMNS: { title: string; links: { label: string; to?: string; path?: stri
   },
   {
     title: "Company",
-    links: [{ label: "About" }, { label: "Blog" }, { label: "Careers" }, { label: "Contact" }],
+    links: [{ label: "About" }, { label: "Waitlist", path: "/waitlist" }],
   },
   {
     title: "Legal",
     links: [
       { label: "Privacy Policy", path: "/privacy" },
       { label: "Terms of Service", path: "/terms" },
-      { label: "Security", path: "/security" },
     ],
   },
 ];

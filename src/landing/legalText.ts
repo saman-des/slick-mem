@@ -1,5 +1,5 @@
 /**
- * The words on the Privacy, Terms and Security pages.
+ * The words on the Privacy and Terms pages.
  *
  * IMPORTANT: this is a first draft written from what the product does. It has
  * not been reviewed by a lawyer and must be before launch. Every line marked
@@ -17,7 +17,7 @@ export interface LegalSection {
 }
 
 export interface LegalDoc {
-  slug: "privacy" | "terms" | "security";
+  slug: "privacy" | "terms";
   title: string;
   summary: string;
   updated: string;
@@ -137,7 +137,7 @@ export const PRIVACY: LegalDoc = {
       id: "security",
       title: "Security",
       blocks: [
-        "We use technical and organisational measures to protect your information. No system is perfectly secure, and we will tell you if something happens that affects your information. More detail is on the Security page.",
+        "We use technical and organisational measures to protect your information. No system is perfectly secure, and we will tell you if something happens that affects your information.",
       ],
     },
     {
@@ -308,83 +308,4 @@ export const TERMS: LegalDoc = {
   ],
 };
 
-export const SECURITY: LegalDoc = {
-  slug: "security",
-  title: "Security",
-  summary: "An assistant that knows this much has to earn it. These are the rules SlickMem is built on.",
-  updated: UPDATED,
-  short: [
-    "Nothing is sent, paid or posted without your approval.",
-    "You choose which apps it reads, and can disconnect any of them.",
-    "Personal and Work are separate. Your team never sees Personal.",
-    "Every fact shows where it came from.",
-  ],
-  sections: [
-    {
-      id: "approval",
-      title: "Built around your approval",
-      blocks: [
-        "The assistant prepares; it does not act alone. Before any message, payment, order or post goes out, you see the exact text or amount and approve it. Money actions ask for Face ID as well.",
-      ],
-    },
-    {
-      id: "control",
-      title: "You choose what it reads",
-      blocks: [
-        "SlickMem reads only the apps you connect, within the permissions you grant. Disconnect an app and it stops reading from it.",
-      ],
-    },
-    {
-      id: "spaces",
-      title: "Personal and Work never mix",
-      blocks: [
-        "The two spaces are kept apart, and the line between them is always visible in the app. What is in Personal is never visible to your team. In a Work space, the owner decides who can see and do what.",
-      ],
-    },
-    {
-      id: "sources",
-      title: "Every fact has a source",
-      blocks: [
-        "Nothing in your memory is a guess you cannot check. Each fact links back to the message, email or event it came from, so you can see for yourself.",
-      ],
-    },
-    {
-      id: "people",
-      title: "Careful with who is who",
-      blocks: [
-        "A name alone is never enough to treat two people as the same person. When SlickMem does join two records, you can undo it.",
-      ],
-    },
-    {
-      id: "ai",
-      title: "Other AI assistants",
-      blocks: [
-        "You can let another AI assistant read your memory. That is always your choice, and the connection is limited to what you allow.",
-      ],
-    },
-    {
-      id: "money",
-      title: "Your money stays where it is",
-      blocks: [
-        "SlickMem can help you see and act on money matters, but it never holds your money, and what it tells you is information, not advice.",
-      ],
-    },
-    {
-      id: "technical",
-      title: "Technical safeguards",
-      blocks: [
-        { todo: "How information is encrypted, where it is stored, who can access it, and any independent audits. To be written with the engineering team." },
-      ],
-    },
-    {
-      id: "report",
-      title: "Reporting a problem",
-      blocks: [
-        "If you find a security problem, please tell us so we can fix it.",
-        { todo: "Security contact email." },
-      ],
-    },
-  ],
-};
-
-export const LEGAL_DOCS = [PRIVACY, TERMS, SECURITY];
+export const LEGAL_DOCS = [PRIVACY, TERMS];

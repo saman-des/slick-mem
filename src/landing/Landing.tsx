@@ -42,7 +42,7 @@ const LINKS = [
   ["faq", "FAQ"],
 ] as const;
 
-/** The top bar. Also used on the Privacy, Terms and Security pages. */
+/** The top bar. Also used on the Privacy, Terms and Waitlist pages. */
 export function Nav() {
   const go = useGo();
   const [stuck, setStuck] = useState(false);

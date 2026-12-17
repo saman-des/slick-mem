@@ -45,7 +45,8 @@ Because Slick chat does not exist, some things lead nowhere: other talks in Chat
 - Back from "Ask your past" (opened from Chats) returns to Memory, not Chats.
 - Design system side list highlights "Accessibility" a little early near the bottom.
 - HeroUI Native component names in the design system come from `docs/native-rulebook.md`, matched by name; not re-verified against the live HeroUI tools.
-- Landing: the waitlist form shows a thank-you but saves nothing; legal pages are unreviewed drafts; plan prices are samples.
+- Landing: the waitlist form (hero, closing section, `/waitlist` page) now has a consent box but still saves nothing; legal pages (Privacy, Terms) are unreviewed drafts; the Security page is removed; plan prices are samples. The footer "About" link goes nowhere yet.
+- Jira (manishghimire2012.atlassian.net, project SM, board 36): Sprint 1 holds only landing and sign-up/log-in work. The landing stories are being merged into one main Landing page story plus one story per extra page; replaced stories are titled "[To be Deleted]".
 - The last two privacy cards are about choice and price, not privacy. The designer was told; no change asked.
 
 ## How the designer reviews
