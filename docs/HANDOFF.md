@@ -26,11 +26,13 @@ Last updated 2026-12-17. `CLAUDE.md` holds the standing rules; this file holds t
 - The designer sends the board link, design system link and repo link, sets the build order and runs the walkthrough themselves.
 - Everything above is pushed. Working tree was clean at the last push (`a09528c`).
 
-**Website pages: versions waiting for the designer to choose (2026-12-17, not pushed)**
-- `/waitlist` has three versions (`?v=1..3`, or the pill at the bottom): 1 Lock screen, 2 Path, 3 Messages. Code in `src/landing/Join.tsx`.
-- `/about` has three versions: 1 Manifesto, 2 Gathering, 3 Two halves. Code in `src/landing/About.tsx`. The company name, people, photos and contact email are dashed "To be completed" notes; nothing is invented.
-- Shared frame and the temporary version picker are in `src/landing/Page.tsx`; styles in `src/landing/pages.css`. **Once a version is chosen, delete the other two, `useVersion` and `Pick`.**
-- Also done for SM-188/189: price switch padding on phones, hero note removed, footer About link, scrollbar no longer vanishes when clicked, join confirmation has a pop animation.
+**Website pages (decided 2026-12-17, not pushed)**
+- `/waitlist` (`src/landing/Join.tsx`): Slick's face with soft waves and dotted orbits (`Beacon`), the form, three numbered steps. Joining ticks step 1.
+- `/about` (`src/landing/About.tsx`): 1 Gathering (real app logos drift into Slick on scroll; the designer loved this, "expect more like this"), 2 three lit numerals, 3 the vault (lock, two orbits, four promises pinned to the ring), 4 waitlist on moving silk. The "people" section is built but hidden (`SHOW_PEOPLE`) until the company supplies names and real photos.
+- Shared frame in `src/landing/Page.tsx`; styles in `src/landing/pages.css`.
+- Designer feedback to remember: no rows of icon-plus-text cards (overused), no flat pitch-black sections; real multi-colour logos from `src/screens/setup/logos.tsx`, never the one-colour simple-icons marks.
+- Also done: price switch padding on phones, hero note removed, hero silk moves faster, footer About link and back-to-top arrow, scrollbar no longer vanishes when clicked, join confirmation pop, weekly card no longer overlaps its text on phones, policy page glow fades at the sides.
+- Open: the landing page's scrolling app strip still uses one-colour simple-icons marks.
 
 ## Not built yet
 

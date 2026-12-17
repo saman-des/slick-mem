@@ -10,7 +10,7 @@ import { GrainGradient, Warp } from "@paper-design/shaders-react";
  */
 
 /** Slow, marbled blue silk. Used as the backdrop. */
-export function Silk({ style, dim = 1 }: { style?: CSSProperties; dim?: number }) {
+export function Silk({ style, dim = 1, speed = 0.22 }: { style?: CSSProperties; dim?: number; speed?: number }) {
   return (
     <Warp
       colors={["#01030f", "#06155c", "#1b49ea", "#74adff"]}
@@ -21,7 +21,7 @@ export function Silk({ style, dim = 1 }: { style?: CSSProperties; dim?: number }
       shape="checks"
       shapeScale={0.08}
       softness={1}
-      speed={0.22}
+      speed={speed}
       style={{ position: "absolute", inset: 0, opacity: dim, ...style }}
       swirl={0.86}
       swirlIterations={11}

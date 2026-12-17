@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowUp, Check, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router";
 import { siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
@@ -348,6 +348,7 @@ export function Footer() {
         <div className="lp-foot__bar">
           <span>© 2026 SlickMem. All rights reserved.</span>
           <a
+            className="lp-foot__top"
             href="#top"
             onClick={(e) => {
               e.preventDefault();
@@ -355,6 +356,9 @@ export function Footer() {
             }}
           >
             Back to top
+            <i aria-hidden="true">
+              <ArrowUp className="size-3.5" strokeWidth={2.6} />
+            </i>
           </a>
         </div>
       </div>

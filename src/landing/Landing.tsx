@@ -145,7 +145,7 @@ function Hero() {
   return (
     <section ref={ref} className="lp-hero" id="top">
       <motion.div aria-hidden="true" className="lp-hero__sky" style={{ y: skyY }}>
-        <Silk dim={0.9} />
+        <Silk dim={0.9} speed={0.5} />
         <span className="lp-hero__dots" />
         <span className="sm-grain" />
       </motion.div>
