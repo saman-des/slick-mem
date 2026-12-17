@@ -14,7 +14,7 @@ import { Home } from "../screens/home/Home.tsx";
 import { Glass } from "../screens/home/icons.tsx";
 import { Press } from "../screens/home/parts.tsx";
 import { Bento } from "./Bento.tsx";
-import { APPS, Logo } from "./brands.tsx";
+import { APPS, AppMark } from "./brands.tsx";
 import { Download, Faq, Footer, Pricing } from "./Close.tsx";
 import { Device } from "./Device.tsx";
 import { EASE, GoContext, Reveal, Words, useGo, useLenis, usePhase, useTyped } from "./fx.tsx";
@@ -253,7 +253,7 @@ function AppsStrip() {
         <div className="lp-marquee__track">
           {[...APPS, ...APPS].map((app, i) => (
             <span key={`${app.name}-${i}`} className="lp-marquee__cell">
-              <Logo icon={app.icon} size={20} />
+              <AppMark app={app} size={20} />
               {app.name}
             </span>
           ))}

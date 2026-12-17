@@ -32,7 +32,7 @@ Last updated 2026-12-17. `CLAUDE.md` holds the standing rules; this file holds t
 - Shared frame in `src/landing/Page.tsx`; styles in `src/landing/pages.css`.
 - Designer feedback to remember: no rows of icon-plus-text cards (overused), no flat pitch-black sections; real multi-colour logos from `src/screens/setup/logos.tsx`, never the one-colour simple-icons marks.
 - Also done: price switch padding on phones, hero note removed, hero silk moves faster, footer About link and back-to-top arrow, scrollbar no longer vanishes when clicked, join confirmation pop, weekly card no longer overlaps its text on phones, policy page glow fades at the sides.
-- Open: the landing page's scrolling app strip still uses one-colour simple-icons marks.
+- Logos: every app logo on the website now comes from `src/screens/setup/logos.tsx` (full colour), or is a one-colour mark in its brand colour where that is the real logo (HubSpot, QuickBooks, Telegram). Zoom was swapped for Slack in the strip (its wordmark was unreadable small). Still one-colour: footer social icons and the Google Play badge; the colour versions are not in the project.
 
 ## Not built yet
 

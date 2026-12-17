@@ -3,8 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { useId } from "react";
 
 import { useReducedMotion } from "motion/react";
-import { siGmail, siGooglecalendar, siWhatsapp } from "simple-icons";
 
+import { AppLogoSvg } from "../screens/setup/logos.tsx";
 import { Reveal, Words } from "./fx.tsx";
 
 /**
@@ -142,9 +142,9 @@ function FlatMark() {
 /* ---- 1. Slick speaks first: work from your apps, gathered into one brief ---- */
 function ArtConnect() {
   const apps = [
-    { icon: siGmail, x: 62, y: 92, to: "M62 92 C 100 96, 120 112, 150 126" },
-    { icon: siWhatsapp, x: 300, y: 118, to: "M300 118 C 268 122, 240 132, 212 142" },
-    { icon: siGooglecalendar, x: 58, y: 206, to: "M58 206 C 92 204, 116 190, 146 176" },
+    { logo: "gmail" as const, x: 62, y: 92, to: "M62 92 C 100 96, 120 112, 150 126" },
+    { logo: "whatsapp" as const, x: 300, y: 118, to: "M300 118 C 268 122, 240 132, 212 142" },
+    { logo: "googleCalendar" as const, x: 58, y: 206, to: "M58 206 C 92 204, 116 190, 146 176" },
   ];
 
   return (
@@ -152,7 +152,7 @@ function ArtConnect() {
       <Paints />
       <ellipse cx="180" cy="226" fill="url(#lp-pool)" rx="150" ry="52" />
       {apps.map((app, i) => (
-        <g key={app.icon.slug}>
+        <g key={app.logo}>
           <path d={app.to} stroke="rgb(140 170 255 / 0.3)" strokeDasharray="3 5" strokeLinecap="round" />
           <Spark begin={i * 0.7} dur={2.4} path={app.to} />
         </g>
@@ -168,9 +168,9 @@ function ArtConnect() {
         </Slab>
       </g>
       {apps.map((app, i) => (
-        <g key={app.icon.slug} className="lp-bob" style={bob(i * 0.6, 6)}>
+        <g key={app.logo} className="lp-bob" style={bob(i * 0.6, 6)}>
           <circle cx={app.x} cy={app.y} fill="rgb(14 22 62)" r="19" stroke="rgb(160 190 255 / 0.4)" />
-          <path d={app.icon.path} fill="#fff" transform={`translate(${app.x - 9} ${app.y - 9}) scale(0.75)`} />
+          <AppLogoSvg name={app.logo} size={20} x={app.x} y={app.y} />
         </g>
       ))}
     </svg>

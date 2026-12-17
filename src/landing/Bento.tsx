@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { Check } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { type SimpleIcon, siGmail, siGooglecalendar, siWhatsapp } from "simple-icons";
 
 import { LogoMark } from "../screens/auth/parts.tsx";
 import { people } from "../screens/home/data.ts";
 import { Glass } from "../screens/home/icons.tsx";
 import { Disc } from "../screens/home/parts.tsx";
-import { Logo } from "./brands.tsx";
+import type { LogoName } from "../screens/setup/logos.tsx";
+import { AppLogo } from "../screens/setup/logos.tsx";
 import { EASE, Reveal, Words, usePhase, useTyped } from "./fx.tsx";
 
 /**
@@ -28,10 +28,10 @@ import { EASE, Reveal, Words, usePhase, useTyped } from "./fx.tsx";
 /* ---- 1. Say it once: Slick fills in the rest ---- */
 
 const SAY = "Dinner with JT, Friday";
-const SAY_FACTS: { icon: SimpleIcon; text: string; from: string }[] = [
-  { icon: siGmail, text: "JT's office is at 2nd & Market", from: "email signature" },
-  { icon: siGooglecalendar, text: "You're both free at 7:30", from: "calendars" },
-  { icon: siWhatsapp, text: "JT loved Thai last time", from: "WhatsApp, Sept" },
+const SAY_FACTS: { icon: LogoName; text: string; from: string }[] = [
+  { icon: "gmail", text: "JT's office is at 2nd & Market", from: "email signature" },
+  { icon: "googleCalendar", text: "You're both free at 7:30", from: "calendars" },
+  { icon: "whatsapp", text: "JT loved Thai last time", from: "WhatsApp, Sept" },
 ];
 const SAY_TIMES = [2400, 800, 3600, 2400] as const;
 
@@ -78,7 +78,7 @@ function SayDemo({ active }: { active: boolean }) {
                     initial={{ opacity: 0, x: -10 }}
                     transition={{ duration: 0.4, delay: 0.25 + i * 0.45, ease: EASE }}
                   >
-                    <Logo color="brand" icon={f.icon} size={13} />
+                    <AppLogo name={f.icon} size={14} />
                     <span>{f.text}</span>
                     <small>{f.from}</small>
                   </motion.li>
@@ -118,11 +118,11 @@ function SayDemo({ active }: { active: boolean }) {
 /* ---- 2. One memory: one person, facts from every app ---- */
 
 const JT = people[0];
-const JT_FACTS: { id: string; icon: SimpleIcon; fact: string; from: string }[] = [
-  { id: "owes", icon: siWhatsapp, fact: "Owes you $40", from: "Ski trip · WhatsApp" },
-  { id: "bday", icon: siGooglecalendar, fact: "Birthday March 12", from: "Calendar" },
-  { id: "open", icon: siGmail, fact: "Waiting on the Q4 deck", from: "Work email · Gmail" },
-  { id: "likes", icon: siWhatsapp, fact: "Likes Thai and climbing", from: "WhatsApp, Sept" },
+const JT_FACTS: { id: string; icon: LogoName; fact: string; from: string }[] = [
+  { id: "owes", icon: "whatsapp", fact: "Owes you $40", from: "Ski trip · WhatsApp" },
+  { id: "bday", icon: "googleCalendar", fact: "Birthday March 12", from: "Calendar" },
+  { id: "open", icon: "gmail", fact: "Waiting on the Q4 deck", from: "Work email · Gmail" },
+  { id: "likes", icon: "whatsapp", fact: "Likes Thai and climbing", from: "WhatsApp, Sept" },
 ];
 const JT_TIMES = JT_FACTS.map(() => 2400);
 
@@ -153,7 +153,7 @@ function MemoryDemo({ active }: { active: boolean }) {
               transition={{ duration: 0.7, ease: EASE }}
             >
               <span className="lp-row__logo">
-                <Logo color="brand" icon={f.icon} size={17} />
+                <AppLogo name={f.icon} size={18} />
               </span>
               <span className="lp-row__text">
                 <b>{f.fact}</b>

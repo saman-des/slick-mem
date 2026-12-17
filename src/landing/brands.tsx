@@ -1,36 +1,43 @@
 import type { SimpleIcon } from "simple-icons";
 
+import type { LogoName } from "../screens/setup/logos.tsx";
+import { AppLogo } from "../screens/setup/logos.tsx";
+
 import {
   siApple,
-  siGmail,
-  siGooglecalendar,
-  siGoogledrive,
   siGoogleplay,
   siHubspot,
-  siMessenger,
-  siNotion,
   siQuickbooks,
   siTelegram,
-  siWhatsapp,
-  siZoom,
 } from "simple-icons";
 
 /**
  * Other companies' logos, used to show which apps SlickMem reads from.
  * The list is a sample: swap it for the real set of supported apps.
+ *
+ * Always the real mark in its real colours. Logos with more than one colour
+ * (Gmail, Google Calendar, Google Drive, Messenger) come from the app's own
+ * set in screens/setup/logos.tsx. The rest are one-colour marks by design, so
+ * they are drawn in the brand's own colour (`icon`).
  */
-export const APPS: { name: string; icon: SimpleIcon }[] = [
-  { name: "Gmail", icon: siGmail },
-  { name: "WhatsApp", icon: siWhatsapp },
-  { name: "Google Calendar", icon: siGooglecalendar },
-  { name: "Google Drive", icon: siGoogledrive },
+export const APPS: { name: string; logo?: LogoName; icon?: SimpleIcon }[] = [
+  { name: "Gmail", logo: "gmail" },
+  { name: "WhatsApp", logo: "whatsapp" },
+  { name: "Google Calendar", logo: "googleCalendar" },
+  { name: "Google Drive", logo: "googleDrive" },
   { name: "HubSpot", icon: siHubspot },
   { name: "QuickBooks", icon: siQuickbooks },
   { name: "Telegram", icon: siTelegram },
-  { name: "Zoom", icon: siZoom },
-  { name: "Notion", icon: siNotion },
-  { name: "Messenger", icon: siMessenger },
+  { name: "Slack", logo: "slack" },
+  { name: "Notion", logo: "notion" },
+  { name: "Messenger", logo: "messenger" },
 ];
+
+/** One app's real logo, in a square box `size` wide. */
+export function AppMark({ app, size = 20 }: { app: (typeof APPS)[number]; size?: number }) {
+  if (app.logo) return <AppLogo name={app.logo} size={size} />;
+  return app.icon ? <Logo color="brand" icon={app.icon} size={Math.round(size * 0.9)} /> : null;
+}
 
 /** A logo in one colour: `color="brand"` uses the company's own colour (black ones turn white). */
 export function Logo({ icon, size = 20, color }: { icon: SimpleIcon; size?: number; color?: "brand" }) {

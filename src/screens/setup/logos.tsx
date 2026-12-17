@@ -66,3 +66,23 @@ export function AppLogo({ name, size = 20 }: { name: LogoName; size?: number }) 
     </span>
   );
 }
+
+/**
+ * The same logo for use inside an <svg> drawing: centred on (x, y) in a box
+ * `size` wide, keeping its own shape.
+ */
+export function AppLogoSvg({ name, x, y, size }: { name: LogoName; x: number; y: number; size: number }) {
+  const logo: { w: number; h: number; fit: number; body: string; color?: string } = LOGOS[name];
+  const px = size * logo.fit;
+  return (
+    <svg
+      dangerouslySetInnerHTML={{ __html: logo.body }}
+      height={px}
+      style={{ color: logo.color }}
+      viewBox={`0 0 ${logo.w} ${logo.h}`}
+      width={px}
+      x={x - px / 2}
+      y={y - px / 2}
+    />
+  );
+}

@@ -22,7 +22,7 @@ import { Link } from "react-router";
 
 import { LogoMark } from "../screens/auth/parts.tsx";
 import { Glass, type GlassName } from "../screens/home/icons.tsx";
-import { APPS, Logo } from "./brands.tsx";
+import { APPS, AppMark } from "./brands.tsx";
 import { EASE, Reveal, Words, usePhase, useTyped } from "./fx.tsx";
 
 /* ---- Control: what Slick may do alone, and what always waits for you ---- */
@@ -263,7 +263,7 @@ export function Integrations() {
   const app = (a: (typeof APPS)[number], i: number) => (
     <div key={a.name} className="lp-app" style={{ "--i": i } as CSSProperties}>
       <span className="lp-app__disc">
-        <Logo color="brand" icon={a.icon} size={26} />
+        <AppMark app={a} size={26} />
       </span>
       <small>{a.name}</small>
     </div>
